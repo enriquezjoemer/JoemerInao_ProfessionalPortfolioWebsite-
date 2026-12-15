@@ -33,7 +33,7 @@ const CONFIG = {
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
   projects: [
-    { title: 'Portfolio Website', image: 'assets/projects/portfoliowebsite.png', text: 'A web development portfolio showcasing my technical skills, projects and qualifications for prospective employers and clients.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/Joemer-Inao-Portfolio/', code: 'https://github.com/enriquezjoemer/Joemer-Inao-Portfolio', g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
+    { title: 'Portfolio Website', image: 'assets/projects/portfoliowebsite.png', text: 'A web development portfolio showcasing my technical skills, projects and qualifications for prospective employers and clients.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/Joemer-Inao-Portfolio', g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
     { title: 'TaskFlow Manager', text: 'Describe what you built and what you learned while making it.', tags: ['React', 'TypeScript'], live: '', code: '', g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
     { title: 'SpendWise Tracker', text: 'Add a full-stack project here, even a simple one. Finished work counts.', tags: ['Laravel', 'MySQL'], live: '', code: '', g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
