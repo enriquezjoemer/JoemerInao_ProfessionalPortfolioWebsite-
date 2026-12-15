@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joemer Inao | Web &amp; Software Developer</title>
+  <meta name="description" content="Joemer Inao is a web developer building fast, accessible and maintainable products.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/images/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="bar">
+      <a href="#top" class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" font-family="Fira Sans,sans-serif">JI</text></svg>Joemer Inao</a>
+      <nav aria-label="Main">
+        <ul class="nav" id="nav">
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark mode"><span class="theme-ico" aria-hidden="true"></span></button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+            <div class="hero-copy">
+        <h1>Web developer, problem solver, and lifelong learner</h1>
+        <p class="lede">I build maintainable, fast and accessible web software from the Philippines, and I keep sharpening my engineering skills with every project.</p>
+        <p class="status"><i class="dot" aria-hidden="true"></i> Open for freelance work</p>
+        <p class="cta">
+          <a class="btn" href="#projects">View my work<i data-ico="arrow"></i></a>
+          <a class="btn btn-ghost" href="assets/CV/Joemer-Inao-CV.docx" download>Download my CV<i data-ico="download"></i></a>
+        </p>
+      </div>
+      <figure class="hero-photo" data-cursor="Hi, I'm Joemer">
+        <span class="blob" aria-hidden="true"></span>
+        <span class="dots" aria-hidden="true"></span>
+        <img src="assets/images/hero.webp" alt="Portrait of Joemer Inao smiling, wearing a dark suit and striped tie" width="900" height="1000" fetchpriority="high">
+        <span class="chip c1" aria-hidden="true"><i data-ico="layers"></i>React</span>
+        <span class="chip c2" aria-hidden="true"><i data-ico="code"></i>TypeScript</span>
+        <span class="chip c3" aria-hidden="true"><i data-ico="user"></i>Accessible</span>
+      </figure>
+    </section>
+
+    <div class="marquee" aria-label="Technologies and tools I work with"><div class="track" id="marquee"></div></div>
+
+    <section id="featured" class="block featured">
+      <div class="feat-main">
+        <p class="eyebrow">Featured project</p>
+        <h2 id="feat-title"></h2>
+        <p class="feat-text" id="feat-text"></p>
+        <div class="progress"><span class="segs" id="segs" aria-hidden="true"></span><span id="seg-label"></span></div>
+        <p class="feat-links" id="feat-links"></p>
+      </div>
+      <ol class="numlist" id="skill-grid" aria-label="Skills"></ol>
+    </section>
+
+    <section id="projects" class="block">
+      <h2><i data-ico="code"></i>Selected Projects</h2>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section id="about" class="block narrow">
+      <h2><i data-ico="user"></i>About</h2>
+      <p>I'm a web and software developer who turns ideas into fast, accessible and maintainable products. I enjoy building across the stack, from interfaces in React to back ends in Django and Laravel.</p>
+      <p>I write clean, well-structured code and grow through every project I ship. I'm open to freelance clients where I can deliver value from day one.</p>
+      <ul class="tools" id="tools" aria-label="Technologies and tools I work with"></ul>
+      <h3>Hobbies and interests</h3>
+      <ul class="hobbies" id="hobby-grid"></ul>
+    </section>
+
+    <section id="education" class="block narrow">
+      <h2><i data-ico="cap"></i>Education</h2>
+      <ol class="timeline" id="edu-list"></ol>
+      <button class="text-link" id="diploma-btn" type="button"><i data-ico="cap"></i>View my college diploma</button>
+      <ul class="chips" id="edu-highlights"></ul>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="band-in">
+        <h2><i data-ico="mail"></i>Get in touch</h2>
+        <form id="contact-form" class="form" novalidate>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name"><span class="error" id="name-error"></span></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="error" id="email-error"></span></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="How can I help?"></textarea><span class="error" id="message-error"></span></div>
+          <button class="btn btn-teal" type="submit">Send message<i data-ico="send"></i></button>
+          <p class="note" id="form-status" role="status">Replies come straight to your inbox. No spam.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024&ndash;<span id="year"></span> Joemer Inao</p>
+    <ul class="icons" id="contact-info"></ul>
+  </footer>
+
+  <button id="top-btn" class="top-btn" type="button" aria-label="Back to top"><i data-ico="up"></i></button>
+
+  <dialog id="lightbox" class="lightbox">
+    <button class="icon-btn" id="lb-close" type="button" aria-label="Close">✕</button>
+    <img id="lb-img" alt="College diploma">
+  </dialog>
+  <script src="script.js" defer></script>
+</body>
+</html>
