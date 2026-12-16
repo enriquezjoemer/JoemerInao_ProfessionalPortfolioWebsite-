@@ -33,9 +33,9 @@ const CONFIG = {
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
   projects: [
-    { title: 'Portfolio Website', image: 'assets/projects/portfoliowebsite.png', text: 'A web development portfolio showcasing my technical skills, projects and qualifications for prospective employers and clients.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/Joemer-Inao-Portfolio', g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
-    { title: 'TaskFlow Manager', text: 'Describe what you built and what you learned while making it.', tags: ['React', 'TypeScript'], live: '', code: '', g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
-    { title: 'SpendWise Tracker', text: 'Add a full-stack project here, even a simple one. Finished work counts.', tags: ['Laravel', 'MySQL'], live: '', code: '', g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
+    { title: 'Portfolio Website', image: 'assets/projects/portfoliowebsite.png', text: 'A focused portfolio that brings my work, skills, and development approach together for prospective employers and clients.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/Joemer-Inao-Portfolio', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'Make it easy to understand my strengths, explore selected work, and get in touch.', problem: 'A portfolio needs to communicate more than a list of tools. Visitors need a clear path from first impression to evidence of skills and a next step.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
+    { title: 'TaskFlow Manager', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], status: 'Project concept', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
+    { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], status: 'Project concept', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
   contact: { email: 'joemerinao024@gmail.com', location: 'Brgy. Sangke, Hinoba-an, Negros Occidental, Philippines', github: 'https://github.com/enriquezjoemer', linkedin: 'https://linkedin.com/in/joemer-inao-348a303b6' }
 };
@@ -45,49 +45,104 @@ const $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const root = document.documentElement;
 root.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P = {arrow:'M5 12h14M13 6l6 6-6 6',download:'M12 4v11M7 11l5 5 5-5M5 20h14',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',up:'M12 19V5M5 12l7-7 7 7',code:'M16 18l6-6-6-6M8 6l-6 6 6 6',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',cap:'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5',mail:'M3 5h18v14H3zM3 7l9 6 9-6',sun:'M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',layers:'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',server:'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',cloud:'M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z',ext:'M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',game:'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.1l-1.5 7A3 3 0 0 0 4.2 19c.9 0 1.7-.5 2.1-1.2L7.4 16h9.2l1.1 1.8c.4.7 1.2 1.2 2.1 1.2a3 3 0 0 0 2.9-3.9l-1.5-7A4 4 0 0 0 17.3 5z',music:'M9 18V5l12-2v13M3 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 16a3 3 0 1 0 6 0 3 3 0 1 0-6 0',book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',pulse:'M22 12h-4l-3 9L9 3l-3 9H2',cam:'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM9 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0'};
+const P = {arrow:'M5 12h14M13 6l6 6-6 6',down:'M12 5v14m-7-7 7 7 7-7',download:'M12 4v11M7 11l5 5 5-5M5 20h14',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',up:'M12 19V5M5 12l7-7 7 7',code:'M16 18l6-6-6-6M8 6l-6 6 6 6',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',cap:'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5',mail:'M3 5h18v14H3zM3 7l9 6 9-6',sun:'M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',layers:'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',server:'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',cloud:'M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z',ext:'M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',spark:'m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z',cycle:'M20 7h-5l2.2-2.2A8 8 0 0 0 4.5 8M4 17h5l-2.2 2.2A8 8 0 0 0 19.5 16M20 7l-2-2M4 17l2 2',paint:'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.6-3.2 1.5 1.5 0 0 1 1.2-2.4H18a3 3 0 0 0 3-3c0-5.2-4-9.4-9-9.4zM7.5 11h.01M10 7.5h.01M15 8h.01M17 11h.01',info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-14v.01M12 11v5',check:'M20 6 9 17l-5-5',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.3-4.3',pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z'};
 const ico = n => `<svg class="ico i-${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const fill = () => $$('i[data-ico]').forEach(i => { i.outerHTML = ico(i.dataset.ico); });
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const safe = fn => { try { fn(); } catch (e) { /* storage may be blocked */ } };
 
 fill();
-$('.theme-ico').innerHTML = ico('sun') + ico('moon');
-/* Theme */
-$('#theme-toggle').addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next; safe(() => localStorage.setItem('theme', next));
-});
+/* Editable appearance: light/dark/system plus a saved accent palette */
+const savedMode = localStorage.getItem('theme-mode') || localStorage.getItem('theme') || 'system';
+const savedAccent = localStorage.getItem('theme-accent') || 'teal';
+function setMode(mode) {
+  const resolved = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+  root.dataset.theme = resolved; root.dataset.mode = mode;
+  $$('.mode-options [data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  safe(() => localStorage.setItem('theme-mode', mode));
+}
+function setAccent(accent) {
+  root.dataset.accent = accent;
+  $$('.swatches button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.accent === accent)));
+  safe(() => localStorage.setItem('theme-accent', accent));
+}
+function setNavSide(side) {
+  const position = side === 'left' ? 'left' : 'right';
+  root.dataset.navSide = position;
+  $$('[data-nav-side]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.navSide === position)));
+  safe(() => localStorage.setItem('nav-side', position));
+}
+setMode(savedMode); setAccent(savedAccent); setNavSide(localStorage.getItem('nav-side') || 'right');
+const themePanel = $('#theme-panel'), themePicker = $('#theme-picker');
+function showThemePanel(open) { themePanel.hidden = !open; themePicker.setAttribute('aria-expanded', String(open)); }
+themePicker.addEventListener('click', () => showThemePanel(themePanel.hidden));
+$('#theme-close').addEventListener('click', () => showThemePanel(false));
+$$('.mode-options [data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+$$('.swatches button').forEach(b => b.addEventListener('click', () => setAccent(b.dataset.accent)));
+$$('[data-nav-side]').forEach(b => b.addEventListener('click', () => setNavSide(b.dataset.navSide)));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (root.dataset.mode === 'system') setMode('system'); });
 
-/* Mobile menu */
-const menuBtn = $('#menu-toggle'), nav = $('#nav');
-const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); menuBtn.firstElementChild.textContent = open ? '✕' : '☰'; };
-menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-$$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+/* Navigation helpers */
+const sideNav = $('.side-nav');
+$$('a', sideNav).forEach(a => a.addEventListener('click', () => showThemePanel(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') showThemePanel(false); });
 $('#year').textContent = new Date().getFullYear();
 
-/* Featured project = first project; numbered list = skill groups */
+/* Featured case study: describe the problem and a visible path to the outcome */
 const feat = CONFIG.projects[0], c = CONFIG.contact;
 $('#feat-title').textContent = feat.title;
 $('#feat-text').textContent = feat.text;
-const done = CONFIG.projects.filter(p => p.live || p.code).length;
-$('#segs').innerHTML = CONFIG.projects.map((p, i) => `<i class="${i < done ? 'on' : ''}" style="--k:${i}"></i>`).join('');
-$('#seg-label').textContent = `${done} of ${CONFIG.projects.length} projects published`;
-$('#feat-links').innerHTML = (feat.live ? `<a href="${esc(feat.live)}">See the project &rarr;</a>` : '') + (feat.code ? `<a href="${esc(feat.code)}">View source &rarr;</a>` : '');
-$('#skill-grid').innerHTML = CONFIG.skills.map((g, i) => `<li><b>${i + 1}</b><span><span class="t">${ico(['layers','server','db','cloud'][i % 4])}${esc(g.group)}</span><small>${g.items.map(esc).join(', ')}</small></span></li>`).join('');
+$('#feat-role').innerHTML = `<span class="status-pill">${ico('check')} ${esc(feat.status)}</span><span class="audience-pill">For ${esc(feat.audience)}</span>`;
+$('#feat-tags').innerHTML = feat.tags.map((t,i)=>`<span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${CONFIG.tech.find(x=>x.name.toLowerCase()===t.toLowerCase())?.icon||'javascript/javascript-original'}.svg" alt="" loading="lazy">${esc(t)}</span>`).join('');
+$('#feat-problem-title').textContent = 'Make the story easy to follow';
+$('#feat-problem').textContent = feat.problem;
+$('#feat-flow').innerHTML = feat.steps.map((s,i)=>`<button type="button" class="flow-step" style="--step:${i}" aria-label="${esc(s[0])}: ${esc(s[2])}"><span class="flow-icon">${ico(['spark','code','layers','arrow'][i%4])}</span><span class="flow-index">0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="flow-step-pop">${esc(s[2])}</span>${i<feat.steps.length-1?'<i class="flow-arrow" data-ico="arrow"></i>':''}</button>`).join('');fill();
+$('#feat-outcome').innerHTML = `<b>Why it matters</b><span>${esc(feat.why)}</span>`;
+$('#feat-links').innerHTML = (feat.live ? `<a href="${esc(feat.live)}">View live project ${ico('ext')}</a>` : '') + (feat.code ? `<a href="${esc(feat.code)}">Explore the source ${ico('code')}</a>` : '');
 
 /* Selected projects */
-$('#project-grid').innerHTML = CONFIG.projects.map(p => {
+$('#project-grid').innerHTML = CONFIG.projects.map((p,i) => {
   const href = p.live || p.code;
-  const inner = `<div class="thumb" style="--g:${p.g}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : esc(p.title[0])}${href ? `<span class="go">${ico('ext')}</span>` : ''}</div><p class="meta">${p.tags.map(esc).join(', ')}</p><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>`;
-  return href ? `<a class="card" href="${esc(href)}">${inner}</a>` : `<div class="card">${inner}</div>`;
+  return `<article class="project-case" style="--project:${i}">
+    <div class="project-left"><div class="project-visual" style="--g:${p.g}">${p.image?`<img src="${esc(p.image)}" alt="Preview of ${esc(p.title)}" loading="lazy" onerror="this.remove()">`:`<span class="project-glyph" aria-hidden="true">${ico(['check','cycle','pulse'][i])}</span>`}<span class="project-status">${esc(p.status)}</span></div>
+      <div class="project-title-row"><div><p class="meta">${p.tags.map(esc).join(' · ')}</p><h3>${esc(p.title)}</h3></div>${href?`<a class="project-open" href="${esc(href)}" aria-label="Open ${esc(p.title)}">${ico('ext')}</a>`:''}</div>
+      <p class="project-summary">${esc(p.text)}</p><div class="project-tech">${p.tags.map((t,j)=>`<span><b>0${j+1}</b>${esc(t)}</span>`).join('')}</div>
+      <div class="project-links">${p.live?`<a href="${esc(p.live)}">Live preview ${ico('ext')}</a>`:''}${p.code?`<a href="${esc(p.code)}">Source code ${ico('code')}</a>`:''}</div>
+    </div>
+    <div class="project-right"><p class="eyebrow">${ico('spark')} The problem and approach</p><h4>${esc(p.problem)}</h4><div class="project-flow">${p.steps.map((s,j)=>`<button type="button" class="project-flow-step" aria-label="${esc(s[0])}: ${esc(s[2])}"><span>${String(j+1).padStart(2,'0')}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><i class="project-arrow">${ico('arrow')}</i><span class="project-step-pop">${esc(s[2])}</span></button>`).join('')}</div><div class="project-why"><b>Who it helps</b><span>${esc(p.audience)}</span><b>Why build it</b><span>${esc(p.why)}</span></div></div>
+  </article>`;
 }).join('');
 
 /* About, education */
-const techItems = CONFIG.tech.map(t => `<span><img class="${t.inv ? 'inv' : ''}" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${t.icon}.svg" alt="" width="26" height="26">${esc(t.name)}</span>`).join('');
-$('#marquee').innerHTML = techItems + `<span class="dup" aria-hidden="true" style="display:contents">${techItems}</span>`;
-$('#tools').innerHTML = CONFIG.tech.map(t => `<li><img class="${t.inv ? 'inv' : ''}" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${t.icon}.svg" alt="" width="16" height="16" loading="lazy">${esc(t.name)}</li>`).join('');
+$('#stack-flow').innerHTML = ['Plan','Choose','Build','Review','Deliver'].map((s,i)=>`<div class="stack-flow-step"><span>0${i+1}</span><b>${s}</b>${i<4?'<i aria-hidden="true">→</i>':''}</div>`).join('');
+$('#stack-groups').innerHTML = CONFIG.skills.map((g,i)=>`<article class="stack-group"><div class="stack-group-head">${ico(['code','server','db','cloud'][i])}<div><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(g.group)}</h3></div></div><div class="stack-items">${g.items.map(name=>{const t=CONFIG.tech.find(x=>x.name===name||x.name.replace(' and ',' & ')===name);return `<span class="stack-item">${t?`<img class="${t.inv?'inv':''}" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${t.icon}.svg" alt="" loading="lazy">`:ico('layers')}${esc(name)}</span>`}).join('')}</div></article>`).join('');
+
+/* Selectable SDLC and sequential Waterfall process diagrams */
+const sdlcStages = [
+  ['Discover','Understand the people affected, observe how the current process works, and find the real need.','Who is this for? What is difficult today?'],
+  ['Define','Write a focused problem statement, agree on scope, and describe what success should look like.','What must the first useful version do?'],
+  ['Design','Sketch the information, user journey, and technical approach before committing to code.','Can someone understand the flow at a glance?'],
+  ['Develop','Build a small, working slice with the simplest tools that fit the project.','What is the smallest complete feature?'],
+  ['Test','Check behavior, accessibility, edge cases, and whether the solution meets its goal.','Does it work for the people who need it?'],
+  ['Deliver & learn','Release the work, gather feedback, and use what is learned to guide the next cycle.','What should improve in the next iteration?']
+];
+const sdlcHost = $('#sdlc-flow'), sdlcDetail = $('#sdlc-detail');
+function showSdlc(i){const [title,body,prompt]=sdlcStages[i];sdlcHost.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));sdlcDetail.innerHTML=`<span class="detail-kicker">STEP 0${i+1} · ${esc(title)}</span><p>${esc(body)}</p><b>${esc(prompt)}</b>`}
+sdlcHost.innerHTML = sdlcStages.map((s,i)=>`<button class="orbit-node" style="--angle:${i*60}deg;--reverse-angle:${-i*60}deg" type="button" aria-pressed="false"><span class="orbit-icon">${ico(['search','pen','layers','code','check','cycle'][i])}</span><span class="orbit-number">0${i+1}</span><b>${esc(s[0])}</b><span class="orbit-pop">${esc(s[2])}</span></button>`).join('');
+sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showSdlc(i)));showSdlc(0);
+const waterStages=[
+  ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
+  ['Design','Plan the experience, components, data, and architecture.','A reviewed design and technical plan'],
+  ['Implementation','Build the agreed solution in structured, manageable parts.','A complete implementation'],
+  ['Verification','Check the work against requirements, usability, and quality expectations.','A reviewed, corrected release candidate'],
+  ['Release','Prepare the finished product and make it available to its intended users.','A documented release']
+];
+const waterHost=$('#waterfall-flow'), waterDetail=$('#waterfall-detail');
+function showWaterfall(i){const [title,body,deliverable]=waterStages[i];waterHost.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));waterDetail.innerHTML=`<span class="detail-kicker">PHASE 0${i+1} · ${esc(title)}</span><p>${esc(body)}</p><b>Review output: ${esc(deliverable)}</b>`}
+waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button type="button" class="water-step" aria-pressed="false"><i>${ico(['search','layers','code','check','cloud'][i])}</i><span>0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></button>${i<waterStages.length-1?'<span class="water-arrow" aria-hidden="true">↓</span>':''}</div>`).join('');
+waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i)));showWaterfall(0);
+const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
+processTabs.forEach(tab=>tab.addEventListener('click',()=>{processTabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));processViews.forEach(v=>v.hidden=v.id!==tab.getAttribute('aria-controls'));}));
 $('#hobby-grid').innerHTML = CONFIG.hobbies.map((h, i) => `<li><span class="hob">${ico(['code','game','music','book','pulse','cam'][i % 6])}</span><div><h4>${esc(h.title)}</h4><p>${esc(h.text)}</p></div></li>`).join('');
 $('#edu-list').innerHTML = CONFIG.education.map(e => `<li><span class="when">${esc(e.years)}</span><div><h4>${esc(e.school)}</h4><p>${esc(e.level)}. ${esc(e.detail)}</p></div></li>`).join('');
 $('#edu-highlights').innerHTML = CONFIG.educationHighlights.map(h => `<li>${esc(h)}</li>`).join('');
@@ -104,7 +159,7 @@ $('#contact-info').innerHTML = [['Email', 'mailto:' + c.email, ic.mail], ['GitHu
 
 /* Nav highlight */
 const spy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) $$('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  if (e.isIntersecting) $$('.side-nav a[href^="#"]').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-40% 0px -55% 0px' });
 $$('main section[id]').forEach(s => spy.observe(s));
 
@@ -159,13 +214,13 @@ if (matchMedia('(pointer: fine)').matches && !reduced) {
   const labelFor = t => {
     if (t.closest('[data-cursor]')) return t.closest('[data-cursor]').dataset.cursor;
     if (t.closest('#diploma-btn')) return 'Zoom';
-    if (t.closest('#theme-toggle')) return 'Theme';
+    if (t.closest('#theme-picker')) return 'Appearance';
     if (t.closest('#top-btn')) return 'Top';
     if (t.closest('.card')) return 'View';
     if (t.closest('.icons a')) return t.closest('a').getAttribute('aria-label');
     if (t.closest('[download]')) return 'Download';
     if (t.closest('button[type=submit]')) return 'Send';
-    if (t.closest('.nav a')) return 'Go';
+    if (t.closest('.side-nav a')) return 'Go';
     if (t.closest('a[href^="#"]')) return 'Go';
     if (t.closest('a')) return 'Open';
     if (t.closest('button,label')) return 'Click';

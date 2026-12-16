@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joemer Inao | Web &amp; Software Developer</title>
   <meta name="description" content="Joemer Inao is a web developer building fast, accessible and maintainable products.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8faf9">
   <link rel="icon" href="assets/images/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+  <script>const m=localStorage.getItem('theme-mode')||'system';document.documentElement.dataset.mode=m;document.documentElement.dataset.theme=m==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.accent=localStorage.getItem('theme-accent')||'teal';document.documentElement.dataset.navSide=localStorage.getItem('nav-side')||'right'</script>
 </head>
 <body>
   <div id="progress" aria-hidden="true"></div>
@@ -20,18 +20,26 @@
 
   <header class="header">
     <div class="bar">
-      <a href="#top" class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" font-family="Fira Sans,sans-serif">JI</text></svg>Joemer Inao</a>
-      <nav aria-label="Main">
-        <ul class="nav" id="nav">
-          <li><a href="#featured">Featured</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <a href="#top" class="brand" aria-label="Joemer Inao home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" font-family="Fira Sans,sans-serif">JI</text></svg><span>Joemer Inao</span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="profile-link" href="#top" aria-label="Joemer Inao, home"><span class="profile-mark">JI</span><span class="nav-tip">Joemer Inao</span></a>
+        <a href="#featured" aria-label="Featured project"><i data-ico="spark"></i><span class="nav-tip">Featured</span></a>
+        <a href="#process" aria-label="Development process"><i data-ico="cycle"></i><span class="nav-tip">Process</span></a>
+        <a href="#stack" aria-label="Technology stack"><i data-ico="layers"></i><span class="nav-tip">Tech stack</span></a>
+        <a href="#projects" aria-label="Selected projects"><i data-ico="code"></i><span class="nav-tip">Projects</span></a>
+        <a href="#about" aria-label="About"><i data-ico="user"></i><span class="nav-tip">About</span></a>
+        <a href="#education" aria-label="Education"><i data-ico="cap"></i><span class="nav-tip">Education</span></a>
+        <a href="#contact" aria-label="Contact"><i data-ico="mail"></i><span class="nav-tip">Contact</span></a>
+        <div class="nav-spacer"></div>
+        <button id="theme-picker" class="theme-picker icon-btn" type="button" aria-label="Customize website appearance" aria-expanded="false" aria-controls="theme-panel"><i data-ico="paint"></i><span class="nav-tip">Appearance</span></button>
       </nav>
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark mode"><span class="theme-ico" aria-hidden="true"></span></button>
-      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
+      <section id="theme-panel" class="theme-panel" aria-label="Appearance settings" hidden>
+        <div class="theme-panel-head"><b>Make it yours</b><button id="theme-close" class="panel-close" type="button" aria-label="Close appearance settings">×</button></div>
+        <span class="theme-label">Color mode</span><div class="mode-options" role="group" aria-label="Color mode"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div>
+        <span class="theme-label">Navigation position</span><div class="mode-options position-options" role="group" aria-label="Desktop and tablet navigation position"><button type="button" data-nav-side="left">Left rail</button><button type="button" data-nav-side="right">Right rail</button></div>
+        <span class="theme-label">Accent color</span><div class="swatches" role="group" aria-label="Accent color"><button type="button" data-accent="teal" aria-label="Teal accent"></button><button type="button" data-accent="blue" aria-label="Blue accent"></button><button type="button" data-accent="violet" aria-label="Violet accent"></button><button type="button" data-accent="amber" aria-label="Amber accent"></button></div>
+        <span class="theme-note">Your choices are saved on this device. On phones, navigation stays at the bottom.</span>
+      </section>
     </div>
   </header>
 
@@ -47,26 +55,46 @@
         </p>
       </div>
       <figure class="hero-photo" data-cursor="Hi, I'm Joemer">
-        <span class="blob" aria-hidden="true"></span>
-        <span class="dots" aria-hidden="true"></span>
+        <span class="bracket-frame" aria-hidden="true"><span>&lt;</span><span>/</span><span>&gt;</span></span>
         <img src="assets/images/hero.webp" alt="Portrait of Joemer Inao smiling, wearing a dark suit and striped tie" width="900" height="1000" fetchpriority="high">
-        <span class="chip c1" aria-hidden="true"><i data-ico="layers"></i>React</span>
-        <span class="chip c2" aria-hidden="true"><i data-ico="code"></i>TypeScript</span>
-        <span class="chip c3" aria-hidden="true"><i data-ico="user"></i>Accessible</span>
+        <span class="hero-caption"><i class="online-dot" aria-hidden="true"></i> Thoughtful software. Built with care.</span>
       </figure>
+      <a class="scroll-cue" href="#featured"><span>Explore my work</span><i data-ico="down"></i></a>
     </section>
-
-    <div class="marquee" aria-label="Technologies and tools I work with"><div class="track" id="marquee"></div></div>
 
     <section id="featured" class="block featured">
       <div class="feat-main">
-        <p class="eyebrow">Featured project</p>
+        <p class="eyebrow"><i data-ico="spark"></i> Featured case study</p>
         <h2 id="feat-title"></h2>
+        <p class="feat-role" id="feat-role"></p>
         <p class="feat-text" id="feat-text"></p>
-        <div class="progress"><span class="segs" id="segs" aria-hidden="true"></span><span id="seg-label"></span></div>
+        <div class="feat-tags" id="feat-tags"></div>
         <p class="feat-links" id="feat-links"></p>
       </div>
-      <ol class="numlist" id="skill-grid" aria-label="Skills"></ol>
+      <div class="solution-card">
+        <div class="solution-heading"><span class="eyebrow">The challenge</span><span class="solution-status">Problem → solution</span></div>
+        <h3 id="feat-problem-title"></h3><p class="solution-intro" id="feat-problem"></p>
+        <div class="solution-flow" id="feat-flow"></div>
+        <p class="solution-outcome" id="feat-outcome"></p>
+      </div>
+    </section>
+
+    <section id="process" class="block process-block">
+      <div class="section-intro"><p class="eyebrow">A clear path from idea to delivery</p><h2><i data-ico="cycle"></i>How I approach a problem</h2><p>Before I open the editor, I make sure I understand the people, the problem, and what a useful result should do.</p></div>
+      <div class="process-switch" role="tablist" aria-label="Development approaches"><button id="sdlc-tab" role="tab" aria-selected="true" aria-controls="sdlc-view">My development cycle</button><button id="waterfall-tab" role="tab" aria-selected="false" aria-controls="waterfall-view">Waterfall approach</button></div>
+      <div id="sdlc-view" class="process-view" role="tabpanel" aria-labelledby="sdlc-tab">
+        <div class="process-orbit"><div class="orbit-track" aria-hidden="true"></div><div class="orbit-core"><span>Understand</span><b>→</b><span>Build</span></div><div class="orbit-nodes" id="sdlc-flow"></div></div>
+        <div class="process-detail" id="sdlc-detail" aria-live="polite"></div>
+      </div>
+      <div id="waterfall-view" class="process-view" role="tabpanel" aria-labelledby="waterfall-tab" hidden>
+        <div class="waterfall-layout"><div class="waterfall-flow" id="waterfall-flow"></div><aside class="waterfall-note"><i data-ico="info"></i><h3>Clear stages. Deliberate reviews.</h3><p>Waterfall moves through defined phases in order. Each stage has a review point before the next begins. It works best when requirements are stable and the delivery path is understood.</p><p class="muted-note">If new information changes an earlier decision, the plan is reviewed and updated before work continues.</p></aside></div><div class="waterfall-detail" id="waterfall-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="stack" class="block stack-block">
+      <div class="section-intro"><p class="eyebrow">Tools for turning plans into products</p><h2><i data-ico="layers"></i>Technology stack</h2><p>I choose tools based on the project’s needs, then use them to build, test, and ship a maintainable result.</p></div>
+      <div class="stack-flow" id="stack-flow" aria-label="How technology supports my development process"></div>
+      <div class="stack-groups" id="stack-groups"></div>
     </section>
 
     <section id="projects" class="block">
@@ -78,7 +106,6 @@
       <h2><i data-ico="user"></i>About</h2>
       <p>I'm a web and software developer who turns ideas into fast, accessible and maintainable products. I enjoy building across the stack, from interfaces in React to back ends in Django and Laravel.</p>
       <p>I write clean, well-structured code and grow through every project I ship. I'm open to freelance clients where I can deliver value from day one.</p>
-      <ul class="tools" id="tools" aria-label="Technologies and tools I work with"></ul>
       <h3>Hobbies and interests</h3>
       <ul class="hobbies" id="hobby-grid"></ul>
     </section>
