@@ -336,6 +336,7 @@ html[data-nav-side=left] .side-nav a:hover .nav-tip,html[data-nav-side=left] .si
 html[data-nav-side=left] .theme-panel{left:5.5rem;right:auto}
 html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem;margin-right:0}
 @media(max-width:44rem){html[data-nav-side=left] .side-nav{left:0;right:0}html[data-nav-side=left] .side-nav>a:hover,html[data-nav-side=left] .side-nav>a.active,html[data-nav-side=left] .side-nav>.theme-picker:hover,html[data-nav-side=left] .side-nav>.theme-picker[aria-expanded=true]{transform:translateY(-2px)}html[data-nav-side=left] .theme-panel{left:auto;right:.6rem}html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:0;margin-right:0}}
+@media(max-width:44rem){.header{display:block;height:0;overflow:visible;position:static}.bar{display:contents}.header .brand{display:none}}
 
 /* hero photo composition (works in light and dark) */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:2rem;padding-inline:clamp(1.25rem,10.4vw,12.5rem);padding-top:0;background:radial-gradient(60rem 36rem at 78% 55%,color-mix(in srgb,var(--teal) 14%,transparent),transparent 70%),var(--bg);min-height:0}
