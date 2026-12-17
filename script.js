@@ -5,6 +5,7 @@ const CONFIG = {
     { name: 'JavaScript', icon: 'javascript/javascript-original' }, { name: 'Git', icon: 'git/git-original' },
     { name: 'GitHub', icon: 'github/github-original', inv: true }, { name: 'React', icon: 'react/react-original' },
     { name: 'TypeScript', icon: 'typescript/typescript-original' }, { name: 'Python', icon: 'python/python-original' },
+    { name: 'Node.js', icon: 'nodejs/nodejs-original' },
     { name: 'Django', icon: 'django/django-plain', inv: true }, { name: 'PHP', icon: 'php/php-original' },
     { name: 'Laravel', icon: 'laravel/laravel-original' }, { name: 'MySQL', icon: 'mysql/mysql-original' },
     { name: 'PostgreSQL', icon: 'postgresql/postgresql-original' }, { name: 'Bootstrap', icon: 'bootstrap/bootstrap-original' },
@@ -28,7 +29,7 @@ const CONFIG = {
   ],
   skills: [
     { group: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Bootstrap'] },
-    { group: 'Backend', items: ['Python', 'Django', 'PHP', 'Laravel'] },
+    { group: 'Backend', items: ['Node.js', 'Python', 'Django', 'PHP', 'Laravel'] },
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
