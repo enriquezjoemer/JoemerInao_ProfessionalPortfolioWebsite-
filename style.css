@@ -354,9 +354,9 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 /* Hero proof points and floating stack */
 .hero-copy{max-width:48rem}
 .hero h1{font-size:clamp(3rem,6vw,5.6rem);letter-spacing:-.055em}
-.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1.45rem 0 1.1rem;max-width:33rem}
+.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1.45rem 0 1.1rem;max-width:38rem}
 .proof-card{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:.55rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:.8rem;background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 8px 22px rgb(0 0 0/.035);backdrop-filter:blur(8px)}
-.proof-card strong{grid-row:span 2;color:var(--teal);font-size:3.15rem;font-weight:600;letter-spacing:-.06em;line-height:.95}
+.proof-card strong{grid-row:span 2;color:var(--teal);font-size:3.8rem;font-weight:600;letter-spacing:-.06em;line-height:.95}
 .proof-card .proof-phrase{font-size:1.18rem;letter-spacing:-.035em;line-height:1.1;align-self:center}
 .proof-card span{font-size:.76rem;font-weight:500}.proof-card small{color:var(--muted);font-size:.63rem;line-height:1.25}
 .hero-proof-note{margin:-.4rem 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
@@ -398,7 +398,7 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 @keyframes hobby-rally{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(2px,-3px) rotate(12deg)}65%{transform:translate(-2px,1px) rotate(-10deg)}}
 @keyframes hobby-camera{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.1) rotate(-5deg)}50%{transform:scale(1.1) rotate(-5deg)}65%{transform:scale(1) rotate(5deg)}}
 @media(max-width:54rem){.proof-grid{max-width:38rem}.floating-tech{font-size:.68rem}.ft-1{left:0}.ft-2{right:0}.ft-3{left:0}.ft-4{right:0}.ft-5{right:0}}
-@media(max-width:44rem){.proof-grid{gap:.45rem;margin:.9rem 0}.proof-card{padding:.6rem}.proof-card strong{font-size:2.3rem}.proof-card .proof-phrase{font-size:.95rem}.proof-card span{font-size:.7rem}.proof-card small{font-size:.58rem}.floating-tech{padding:.38rem .55rem;font-size:.62rem}.floating-tech img{width:.9rem;height:.9rem}.ft-1{left:-1%;top:17%}.ft-2{right:-1%;top:27%}.ft-3{left:-1%;bottom:28%}.ft-4{right:-1%;bottom:20%}.ft-5{right:2%;top:50%}.hero-role{font-size:.82rem}.hero-proof-note{font-size:.8rem}.motion-controls{margin:-.5rem 0 .5rem}.motion-state{font-size:.67rem}.water-arrow{transform:none}}
+@media(max-width:44rem){.proof-grid{gap:.45rem;margin:.9rem 0}.proof-card{padding:.6rem}.proof-card strong{font-size:2.85rem}.proof-card .proof-phrase{font-size:.95rem}.proof-card span{font-size:.7rem}.proof-card small{font-size:.58rem}.floating-tech{padding:.38rem .55rem;font-size:.62rem}.floating-tech img{width:.9rem;height:.9rem}.ft-1{left:-1%;top:17%}.ft-2{right:-1%;top:27%}.ft-3{left:-1%;bottom:28%}.ft-4{right:-1%;bottom:20%}.ft-5{right:2%;top:50%}.hero-role{font-size:.82rem}.hero-proof-note{font-size:.8rem}.motion-controls{margin:-.5rem 0 .5rem}.motion-state{font-size:.67rem}.water-arrow{transform:none}}
 @media(prefers-reduced-motion:reduce){.floating-tech,.guide-buddy,.phase-buddy,.hob .ico{animation:none!important}.orbit-guide{transition:none!important}}
 
 /* hero photo composition (works in light and dark) */
