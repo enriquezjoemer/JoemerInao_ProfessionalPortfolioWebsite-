@@ -88,6 +88,11 @@ $$('a', sideNav).forEach(a => a.addEventListener('click', () => showThemePanel(f
 addEventListener('keydown', e => { if (e.key === 'Escape') showThemePanel(false); });
 $('#year').textContent = new Date().getFullYear();
 
+/* Data-backed portfolio proof points. Years are counted from the 2022 CS degree. */
+const proofCounts={years:Math.max(new Date().getFullYear()-2022,0),projects:CONFIG.projects.filter(p=>p.live).length,tech:CONFIG.tech.length,focus:CONFIG.skills.length};
+const proofObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,key=el.dataset.proof,target=proofCounts[key];proofObserver.unobserve(el);if(reduced){el.textContent=key==='years'?`${target}+`:target;return}const start=performance.now(),duration=1050;function tick(now){const t=Math.min((now-start)/duration,1),value=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=key==='years'&&value>=target?`${value}+`:value;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}),{threshold:.45});
+$$('[data-proof]').forEach(el=>proofObserver.observe(el));
+
 /* Featured case study: describe the problem and a visible path to the outcome */
 const feat = CONFIG.projects[0], c = CONFIG.contact;
 $('#feat-title').textContent = feat.title;
@@ -127,9 +132,11 @@ const sdlcStages = [
   ['Deliver & learn','Release the work, gather feedback, and use what is learned to guide the next cycle.','What should improve in the next iteration?']
 ];
 const sdlcHost = $('#sdlc-flow'), sdlcDetail = $('#sdlc-detail');
-function showSdlc(i){const [title,body,prompt]=sdlcStages[i];sdlcHost.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));sdlcDetail.innerHTML=`<span class="detail-kicker">STEP 0${i+1} · ${esc(title)}</span><p>${esc(body)}</p><b>${esc(prompt)}</b>`}
-sdlcHost.innerHTML = sdlcStages.map((s,i)=>`<button class="orbit-node" style="--angle:${i*60}deg;--reverse-angle:${-i*60}deg" type="button" aria-pressed="false"><span class="orbit-icon">${ico(['search','pen','layers','code','check','cycle'][i])}</span><span class="orbit-number">0${i+1}</span><b>${esc(s[0])}</b><span class="orbit-pop">${esc(s[2])}</span></button>`).join('');
-sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showSdlc(i)));showSdlc(0);
+let sdlcIndex=0,waterIndex=0,processVisible=false;
+const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
+function showSdlc(i,announce=false){sdlcIndex=(i+sdlcStages.length)%sdlcStages.length;const [title,body,prompt]=sdlcStages[sdlcIndex];sdlcHost.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===sdlcIndex));b.classList.toggle('is-current',j===sdlcIndex)});$('.orbit-guide').style.setProperty('--guide-angle',`${sdlcIndex*60}deg`);sdlcDetail.setAttribute('aria-live',announce?'polite':'off');sdlcDetail.innerHTML=`<span class="detail-kicker">STEP 0${sdlcIndex+1} · ${esc(title)}</span><p>${esc(body)}</p><b>${esc(prompt)}</b>`}
+sdlcHost.innerHTML = sdlcStages.map((s,i)=>`<button class="orbit-node" style="--angle:${i*60}deg;--reverse-angle:${-i*60}deg" type="button" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} ${esc(s[2])}"><span class="phase-buddy" aria-hidden="true"><i></i><i></i></span><span class="orbit-icon">${ico(['search','pen','layers','code','check','cycle'][i])}</span><span class="orbit-number">0${i+1}</span><b>${esc(s[0])}</b><span class="orbit-pop">${esc(s[2])}</span></button>`).join('');
+sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showSdlc(i,true)));showSdlc(0);
 const waterStages=[
   ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
   ['Design','Plan the experience, components, data, and architecture.','A reviewed design and technical plan'],
@@ -138,12 +145,20 @@ const waterStages=[
   ['Release','Prepare the finished product and make it available to its intended users.','A documented release']
 ];
 const waterHost=$('#waterfall-flow'), waterDetail=$('#waterfall-detail');
-function showWaterfall(i){const [title,body,deliverable]=waterStages[i];waterHost.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));waterDetail.innerHTML=`<span class="detail-kicker">PHASE 0${i+1} · ${esc(title)}</span><p>${esc(body)}</p><b>Review output: ${esc(deliverable)}</b>`}
-waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button type="button" class="water-step" aria-pressed="false"><i>${ico(['search','layers','code','check','cloud'][i])}</i><span>0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></button>${i<waterStages.length-1?'<span class="water-arrow" aria-hidden="true">↓</span>':''}</div>`).join('');
-waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i)));showWaterfall(0);
+function showWaterfall(i,announce=false){waterIndex=(i+waterStages.length)%waterStages.length;const [title,body,deliverable]=waterStages[waterIndex];waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,j)=>{wrap.classList.toggle('is-current',j===waterIndex);const b=$('button',wrap);b.setAttribute('aria-pressed',String(j===waterIndex))});waterDetail.setAttribute('aria-live',announce?'polite':'off');waterDetail.innerHTML=`<span class="detail-kicker">PHASE 0${waterIndex+1} · ${esc(title)}</span><p>${esc(body)}</p><b>Review output: ${esc(deliverable)}</b>`}
+waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button type="button" class="water-step" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} Review output: ${esc(s[2])}"><span class="phase-buddy" aria-hidden="true"><i></i><i></i></span><i>${ico(['search','layers','code','check','cloud'][i])}</i><span>0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></button>${i<waterStages.length-1?'<span class="water-arrow" aria-hidden="true">↓</span>':''}</div>`).join('');
+waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i,true)));showWaterfall(0);
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
-processTabs.forEach(tab=>tab.addEventListener('click',()=>{processTabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));processViews.forEach(v=>v.hidden=v.id!==tab.getAttribute('aria-controls'));}));
-$('#hobby-grid').innerHTML = CONFIG.hobbies.map((h, i) => `<li><span class="hob">${ico(['code','game','music','book','pulse','cam'][i % 6])}</span><div><h4>${esc(h.title)}</h4><p>${esc(h.text)}</p></div></li>`).join('');
+function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
+function stopProcessTimers(){Object.keys(motionTimers).forEach(k=>{clearInterval(motionTimers[k]);motionTimers[k]=null})}
+function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?`Auto-playing ${kind==='sdlc'?'the development cycle':'the Waterfall phases'} · 3.6 seconds per step`:'Paused · select a step or press Play'}
+function startProcessTimer(kind){clearInterval(motionTimers[kind]);motionTimers[kind]=null;if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;motionTimers[kind]=setInterval(()=>{if(kind==='sdlc'){showSdlc(sdlcIndex+1);return}if(waterIndex>=waterStages.length-1){autoPlay.waterfall=false;updateMotionControl('waterfall');refreshProcessTimers();return}showWaterfall(waterIndex+1)},3600)}
+function refreshProcessTimers(){stopProcessTimers();startProcessTimer(activeProcess())}
+['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
+processTabs.forEach(tab=>tab.addEventListener('click',()=>{processTabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));processViews.forEach(v=>v.hidden=v.id!==tab.getAttribute('aria-controls'));refreshProcessTimers()}));
+new IntersectionObserver(es=>{processVisible=es.some(e=>e.isIntersecting);refreshProcessTimers()},{threshold:.18}).observe($('#process'));
+document.addEventListener('visibilitychange',refreshProcessTimers);
+$('#hobby-grid').innerHTML = CONFIG.hobbies.map((h, i) => `<li style="--hobby-delay:${i*110}ms"><span class="hob">${ico(['code','game','music','book','pulse','cam'][i % 6])}</span><div><h4>${esc(h.title)}</h4><p>${esc(h.text)}</p></div></li>`).join('');
 $('#edu-list').innerHTML = CONFIG.education.map(e => `<li><span class="when">${esc(e.years)}</span><div><h4>${esc(e.school)}</h4><p>${esc(e.level)}. ${esc(e.detail)}</p></div></li>`).join('');
 $('#edu-highlights').innerHTML = CONFIG.educationHighlights.map(h => `<li>${esc(h)}</li>`).join('');
 

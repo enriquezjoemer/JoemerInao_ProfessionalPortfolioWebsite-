@@ -46,9 +46,14 @@
   <main id="main">
     <section id="top" class="hero">
             <div class="hero-copy">
-        <h1>Web developer, problem solver, and lifelong learner</h1>
+        <h1>Web developer</h1>
         <p class="lede">I build maintainable, fast and accessible web software from the Philippines, and I keep sharpening my engineering skills with every project.</p>
-        <p class="status"><i class="dot" aria-hidden="true"></i> Open for freelance work</p>
+        <div class="proof-grid" aria-label="Portfolio proof points">
+          <div class="proof-card"><strong data-proof="years">0</strong><span>years since CS degree</span><small>B.S. Computer Science · 2022</small></div>
+          <div class="proof-card"><strong data-proof="projects">0</strong><span>published project</span><small>Live portfolio work</small></div>
+          <div class="proof-card"><strong data-proof="tech">0</strong><span>technologies</span><small>Across four skill areas</small></div>
+          <div class="proof-card"><strong data-proof="focus">0</strong><span>areas of focus</span><small>Frontend to deployment</small></div>
+        </div>
         <p class="cta">
           <a class="btn" href="#projects">View my work<i data-ico="arrow"></i></a>
           <a class="btn btn-ghost" href="assets/CV/Joemer-Inao-CV.docx" download>Download my CV<i data-ico="download"></i></a>
@@ -57,7 +62,11 @@
       <figure class="hero-photo" data-cursor="Hi, I'm Joemer">
         <span class="bracket-frame" aria-hidden="true"><span>&lt;</span><span>/</span><span>&gt;</span></span>
         <img src="assets/images/hero.webp" alt="Portrait of Joemer Inao smiling, wearing a dark suit and striped tie" width="900" height="1000" fetchpriority="high">
-        <span class="hero-caption"><i class="online-dot" aria-hidden="true"></i> Thoughtful software. Built with care.</span>
+        <span class="floating-tech ft-1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React</span>
+        <span class="floating-tech ft-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">TypeScript</span>
+        <span class="floating-tech ft-3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="">JavaScript</span>
+        <span class="floating-tech ft-4"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="">HTML</span>
+        <span class="floating-tech ft-5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="">CSS</span>
       </figure>
       <a class="scroll-cue" href="#featured"><span>Explore my work</span><i data-ico="down"></i></a>
     </section>
@@ -83,11 +92,13 @@
       <div class="section-intro"><p class="eyebrow">A clear path from idea to delivery</p><h2><i data-ico="cycle"></i>How I approach a problem</h2><p>Before I open the editor, I make sure I understand the people, the problem, and what a useful result should do.</p></div>
       <div class="process-switch" role="tablist" aria-label="Development approaches"><button id="sdlc-tab" role="tab" aria-selected="true" aria-controls="sdlc-view">My development cycle</button><button id="waterfall-tab" role="tab" aria-selected="false" aria-controls="waterfall-view">Waterfall approach</button></div>
       <div id="sdlc-view" class="process-view" role="tabpanel" aria-labelledby="sdlc-tab">
-        <div class="process-orbit"><div class="orbit-track" aria-hidden="true"></div><div class="orbit-core"><span>Understand</span><b>→</b><span>Build</span></div><div class="orbit-nodes" id="sdlc-flow"></div></div>
-        <div class="process-detail" id="sdlc-detail" aria-live="polite"></div>
+        <div class="motion-controls"><span id="sdlc-state" class="motion-state" aria-live="polite">Auto-playing the development cycle</span><button id="sdlc-motion" type="button" aria-pressed="true" aria-label="Pause the development cycle"></button></div>
+        <div class="process-orbit"><div class="orbit-track" aria-hidden="true"></div><div class="orbit-guide" aria-hidden="true"><span class="guide-buddy"><i></i><i></i></span></div><div class="orbit-core"><span>Understand</span><b>→</b><span>Build</span></div><div class="orbit-nodes" id="sdlc-flow"></div></div>
+        <div class="process-detail" id="sdlc-detail" aria-live="off"></div>
       </div>
       <div id="waterfall-view" class="process-view" role="tabpanel" aria-labelledby="waterfall-tab" hidden>
-        <div class="waterfall-layout"><div class="waterfall-flow" id="waterfall-flow"></div><aside class="waterfall-note"><i data-ico="info"></i><h3>Clear stages. Deliberate reviews.</h3><p>Waterfall moves through defined phases in order. Each stage has a review point before the next begins. It works best when requirements are stable and the delivery path is understood.</p><p class="muted-note">If new information changes an earlier decision, the plan is reviewed and updated before work continues.</p></aside></div><div class="waterfall-detail" id="waterfall-detail" aria-live="polite"></div>
+        <div class="motion-controls"><span id="waterfall-state" class="motion-state" aria-live="polite">Auto-playing the Waterfall phases</span><button id="waterfall-motion" type="button" aria-pressed="true" aria-label="Pause the Waterfall phases"></button></div>
+        <div class="waterfall-layout"><div class="waterfall-flow" id="waterfall-flow"></div><aside class="waterfall-note"><i data-ico="info"></i><h3>Clear stages. Deliberate reviews.</h3><p>Waterfall moves through defined phases in order. Each stage has a review point before the next begins. It works best when requirements are stable and the delivery path is understood.</p><p class="muted-note">If new information changes an earlier decision, the plan is reviewed and updated before work continues.</p></aside></div><div class="waterfall-detail" id="waterfall-detail" aria-live="off"></div>
       </div>
     </section>
 
