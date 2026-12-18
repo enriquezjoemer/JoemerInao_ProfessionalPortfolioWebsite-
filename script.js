@@ -5,7 +5,7 @@ const CONFIG = {
     { name: 'JavaScript', icon: 'javascript/javascript-original' }, { name: 'Git', icon: 'git/git-original' },
     { name: 'GitHub', icon: 'github/github-original', inv: true }, { name: 'React', icon: 'react/react-original' },
     { name: 'TypeScript', icon: 'typescript/typescript-original' }, { name: 'Python', icon: 'python/python-original' },
-    { name: 'Node.js', icon: 'nodejs/nodejs-original' },
+    { name: 'Node.js', icon: 'nodejs/nodejs-original' }, { name: 'Express', icon: 'express/express-original', inv: true },
     { name: 'Django', icon: 'django/django-plain', inv: true }, { name: 'PHP', icon: 'php/php-original' },
     { name: 'Laravel', icon: 'laravel/laravel-original' }, { name: 'MySQL', icon: 'mysql/mysql-original' },
     { name: 'PostgreSQL', icon: 'postgresql/postgresql-original' }, { name: 'Bootstrap', icon: 'bootstrap/bootstrap-original' },
@@ -29,7 +29,7 @@ const CONFIG = {
   ],
   skills: [
     { group: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Bootstrap'] },
-    { group: 'Backend', items: ['Node.js', 'Python', 'Django', 'PHP', 'Laravel'] },
+    { group: 'Backend', items: ['Node.js', 'Express', 'Python', 'Django', 'PHP', 'Laravel'] },
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
@@ -90,10 +90,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if
 const sideNav = $('.side-nav');
 $$('a', sideNav).forEach(a => a.addEventListener('click', () => showThemePanel(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') showThemePanel(false); });
-$('#year').textContent = new Date().getFullYear();
 
 /* Animate evidence-backed portfolio project and engineering-area counts. */
-const proofCounts={projects:CONFIG.projects.filter(p=>p.live).length,freelance:2,focus:CONFIG.skills.length};
+const proofCounts={projects:CONFIG.projects.filter(p=>p.live).length,freelance:1,focus:CONFIG.skills.length};
 const proofObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,key=el.dataset.proof,target=proofCounts[key];proofObserver.unobserve(el);if(reduced){el.textContent=target;return}const start=performance.now(),duration=1050;function tick(now){const t=Math.min((now-start)/duration,1),value=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=value;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}),{threshold:.45});
 $$('[data-proof]').forEach(el=>proofObserver.observe(el));
 
@@ -114,7 +113,7 @@ $('#project-grid').innerHTML = CONFIG.projects.map((p,i) => {
   const href = p.live || p.code;
   return `<article class="project-case" style="--project:${i}">
     <div class="project-left"><div class="project-visual" style="--g:${p.g}">${p.image?`<img src="${esc(p.image)}" alt="Preview of ${esc(p.title)}" loading="lazy" onerror="this.remove()">`:`<span class="project-glyph" aria-hidden="true">${ico(['check','cycle','pulse'][i])}</span>`}<span class="project-status">${esc(p.status)}</span></div>
-      <div class="project-title-row"><div><p class="meta">${p.tags.map(esc).join(' · ')}</p><h3>${esc(p.title)}</h3></div>${href?`<a class="project-open" href="${esc(href)}" aria-label="Open ${esc(p.title)}">${ico('ext')}</a>`:''}</div>
+      <div class="project-title-row"><h3>${esc(p.title)}</h3>${href?`<a class="project-open" href="${esc(href)}" aria-label="Open ${esc(p.title)}">${ico('ext')}</a>`:''}</div>
       <p class="project-summary">${esc(p.text)}</p><div class="project-tech">${p.tags.map((t,j)=>`<span><b>0${j+1}</b>${esc(t)}</span>`).join('')}</div>
       <div class="project-links">${p.live?`<a href="${esc(p.live)}">Live preview ${ico('ext')}</a>`:''}${p.code?`<a href="${esc(p.code)}">Source code ${ico('code')}</a>`:''}</div>
     </div>
