@@ -127,124 +127,66 @@ $('#stack-groups').innerHTML = CONFIG.skills.map((g,i)=>`<article class="stack-g
 
 /* Selectable SDLC and sequential Waterfall process diagrams */
 const sdlcStages = [
-  ['Discover','Understand the people affected, observe how the current process works, and find the real need.','Who is this for? What is difficult today?'],
-  ['Define','Write a focused problem statement, agree on scope, and describe what success should look like.','What must the first useful version do?'],
-  ['Design','Sketch the information, user journey, and technical approach before committing to code.','Can someone understand the flow at a glance?'],
-  ['Develop','Build a small, working slice with the simplest tools that fit the project.','What is the smallest complete feature?'],
-  ['Test','Check behavior, accessibility, edge cases, and whether the solution meets its goal.','Does it work for the people who need it?'],
-  ['Deliver & learn','Release the work, gather feedback, and use what is learned to guide the next cycle.','What should improve in the next iteration?']
+  ['Planning','I identify the people, goals, constraints, and risks before choosing a direction.','Outcome: a clear problem statement and project scope.'],
+  ['Requirements','I turn user needs into prioritized features and acceptance criteria so the work has a measurable goal.','Outcome: a focused feature list and success criteria.'],
+  ['Design','I map user journeys, sketch interfaces, and plan the data and system structure before coding.','Outcome: interface sketches and a technical plan.'],
+  ['Development','I build features in small, reviewable pieces, connecting the interface, server, and data where needed.','Outcome: working features tracked in version control.'],
+  ['Testing','I check expected behavior, edge cases, accessibility, and integration against the acceptance criteria.','Outcome: verified features and documented fixes.'],
+  ['Deployment & maintenance','I prepare the release, check it in its target environment, and use feedback to prioritize improvements.','Outcome: a deployed release and a plan for follow-up work.']
 ];
-const sdlcHost = $('#sdlc-flow'), sdlcDetail = $('#sdlc-detail');
+const sdlcHost=$('#sdlc-flow'), cyclePath=$('#cycle-path'), cycleMarker=$('#cycle-marker');
 let sdlcIndex=0,cyclePosition=0,waterIndex=0,processVisible=false;
 const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
-const cyclePath=$('#cycle-path');
-const cycleRoute=$('#cycle-route'), cycleMarker=$('#cycle-marker');
-let cycleLength=0, cycleStops=[], cycleMoveFrame=null;
-function positionCycleArrow(){
-  if(!cycleLength || !cycleStops.length)return;
-  const count=sdlcStages.length;
-  const position=reduced?Math.round(cyclePosition):cyclePosition;
-  const whole=Math.floor(position), fraction=position-whole;
-  const index=((whole%count)+count)%count;
-  const start=cycleStops[index], end=index===count-1?cycleLength:cycleStops[index+1];
-  const distance=start+(end-start)*fraction*fraction*(3-2*fraction);
-  const point=cycleRoute.getPointAtLength(distance);
-  const before=cycleRoute.getPointAtLength((distance-1+cycleLength)%cycleLength);
-  const after=cycleRoute.getPointAtLength((distance+1)%cycleLength);
-  const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
-  cycleMarker.setAttribute('transform','translate('+point.x+' '+point.y+') rotate('+angle+')');
-}
-function buildCycleRoute(){
+let cyclePoints=[];
+function buildCyclePoints(){
   const bounds=cyclePath.getBoundingClientRect();
   if(!bounds.width || !bounds.height)return;
-  const cards=[...sdlcHost.querySelectorAll('button')].map(b=>{
-    const r=b.getBoundingClientRect();
-    return {left:r.left-bounds.left,right:r.right-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top};
+  cyclePoints=[...sdlcHost.querySelectorAll('.cycle-tile')].map(tile=>{
+    const r=tile.getBoundingClientRect();
+    return {x:r.right-bounds.left+17,y:r.top-bounds.top+r.height/2};
   });
-  if(!cards.length)return;
-  const rows=[];
-  cards.forEach(c=>{
-    let row=rows.find(r=>Math.abs(r.top-c.top)<2);
-    if(!row){row={top:c.top,cards:[]};rows.push(row)}
-    row.cards.push(c);
-  });
-  const margin=12, left=Math.min(...cards.map(c=>c.left))-margin, right=Math.max(...cards.map(c=>c.right))+margin;
-  const anchors=rows.map((row,r)=>row.cards.map(c=>({x:(c.left+c.right)/2,y:r%2===0?c.top-margin:c.bottom+margin})));
-  const points=[anchors[0][0]];
-  anchors.forEach((row,r)=>{
-    if(r){
-      const side=(r-1)%2===0?right:left;
-      points.push({x:side,y:points[points.length-1].y},{x:side,y:row[0].y});
-    }
-    points.push(...(r?row:row.slice(1)));
-  });
-  const side=(rows.length-1)%2===0?right:left;
-  points.push({x:side,y:points[points.length-1].y},{x:side,y:points[0].y},points[0]);
-  let d='M'+points[0].x+' '+points[0].y;
-  for(let i=1;i<points.length-1;i++){
-    const a=points[i-1], b=points[i], c=points[i+1];
-    const ab=Math.hypot(b.x-a.x,b.y-a.y), bc=Math.hypot(c.x-b.x,c.y-b.y);
-    if(!ab || !bc)continue;
-    const radius=Math.min(12,ab/2,bc/2);
-    const x1=b.x+(a.x-b.x)*radius/ab, y1=b.y+(a.y-b.y)*radius/ab;
-    const x2=b.x+(c.x-b.x)*radius/bc, y2=b.y+(c.y-b.y)*radius/bc;
-    d+=' L'+x1+' '+y1+' Q'+b.x+' '+b.y+' '+x2+' '+y2;
-  }
-  d+=' L'+points[0].x+' '+points[0].y;
-  $('.cycle-motion-layer',cyclePath).setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);
-  cycleRoute.setAttribute('d',d);
-  cycleLength=cycleRoute.getTotalLength();
-  if(!cycleLength)return;
-  const targets=anchors.flat();
-  const best=targets.map(()=>({distance:0,error:Infinity}));
-  const samples=Math.max(800,Math.ceil(cycleLength));
-  for(let i=0;i<=samples;i++){
-    const distance=cycleLength*i/samples, p=cycleRoute.getPointAtLength(distance);
-    targets.forEach((t,j)=>{
-      const error=Math.hypot(p.x-t.x,p.y-t.y);
-      if(error<best[j].error)best[j]={distance,error};
-    });
-  }
-  cycleStops=best.map(b=>b.distance);
-  cycleStops[0]=0;
-  cyclePath.classList.add('has-route');
   positionCycleArrow();
+}
+function positionCycleArrow(){
+  if(!cyclePoints.length)return;
+  const count=cyclePoints.length, whole=Math.floor(cyclePosition);
+  const index=((whole%count)+count)%count, fraction=cyclePosition-whole;
+  const a=cyclePoints[index], b=cyclePoints[(index+1)%count];
+  const ease=fraction*fraction*(3-2*fraction);
+  let x=a.x,y=a.y,opacity=1;
+  if(index===count-1 && !reduced){
+    // Fade at the end and reappear at the start without tracing a return guide.
+    const t=fraction<.5?fraction*2:(fraction-.5)*2;
+    opacity=fraction<.5?1-t:t;
+    if(fraction>=.5){x=b.x;y=b.y}
+  }else if(!reduced){
+    x=a.x+(b.x-a.x)*ease;y=a.y+(b.y-a.y)*ease;
+  }
+  cycleMarker.style.transform='translate3d('+(x-12)+'px,'+(y-12)+'px,0)';
+  cycleMarker.style.opacity=String(opacity);
 }
 function showSdlc(i,announce=false){
   sdlcIndex=((i%sdlcStages.length)+sdlcStages.length)%sdlcStages.length;
-  const [title,body,prompt]=sdlcStages[sdlcIndex];
-  sdlcHost.querySelectorAll('button').forEach((b,j)=>{
-    const current=j===sdlcIndex;
-    b.setAttribute('aria-pressed',String(current));b.classList.toggle('is-current',current);
-    if(current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  sdlcHost.querySelectorAll('.cycle-row').forEach((row,j)=>{
+    const current=j===sdlcIndex, button=$('button',row);
+    row.classList.toggle('is-current',current);
+    button.setAttribute('aria-pressed',String(current));
+    if(current)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
   });
   positionCycleArrow();
-  sdlcDetail.setAttribute('aria-live',announce?'polite':'off');
-  sdlcDetail.innerHTML='<span class="cycle-detail-count">Step '+(sdlcIndex+1)+' of '+sdlcStages.length+'</span><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="cycle-prompt">'+esc(prompt)+'</p>';
+  if(announce)$('#sdlc-state').textContent='Paused · '+sdlcStages[sdlcIndex][0];
 }
 sdlcHost.innerHTML=sdlcStages.map((s,i)=>
-  '<button class="cycle-step" type="button" aria-pressed="false" aria-label="'+esc(s[0])+'. '+esc(s[1])+' '+esc(s[2])+'"><span class="cycle-step-icon">'+ico(['search','pen','layers','code','check','cycle'][i])+'</span><span class="cycle-step-content"><span class="cycle-step-number">0'+(i+1)+'</span><b>'+esc(s[0])+'</b></span></button>'
+  '<article class="cycle-row"><button class="cycle-tile" type="button" aria-label="Select '+esc(s[0])+'" aria-pressed="false">'+ico(['search','pen','layers','code','check','cycle'][i])+'</button><div class="cycle-copy"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><p class="cycle-outcome">'+esc(s[2])+'</p></div></article>'
 ).join('');
-sdlcHost.querySelectorAll('button').forEach((b,i)=>{
-  b.addEventListener('click',()=>{
-    autoPlay.sdlc=false;refreshProcessTimers();updateMotionControl('sdlc');
-    const count=sdlcStages.length, from=cyclePosition;
-    const target=i+Math.round((from-i)/count)*count;
-    showSdlc(i,true);
-    if(reduced){cyclePosition=target;positionCycleArrow();return}
-    let start=null;
-    const move=now=>{
-      if(start===null)start=now;
-      const t=Math.min(1,(now-start)/650);
-      cyclePosition=from+(target-from)*t*t*(3-2*t);
-      positionCycleArrow();
-      if(t<1)cycleMoveFrame=requestAnimationFrame(move);else cycleMoveFrame=null;
-    };
-    cycleMoveFrame=requestAnimationFrame(move);
+sdlcHost.querySelectorAll('button').forEach((button,i)=>{
+  button.addEventListener('click',()=>{
+    autoPlay.sdlc=false;refreshProcessTimers();cyclePosition=i;
+    updateMotionControl('sdlc');showSdlc(i,true);
   });
-  b.addEventListener('keydown',event=>{
+  button.addEventListener('keydown',event=>{
     const count=sdlcStages.length;
-    const next=event.key==='ArrowRight'||event.key==='ArrowDown'?(i+1)%count:event.key==='ArrowLeft'||event.key==='ArrowUp'?(i-1+count)%count:event.key==='Home'?0:event.key==='End'?count-1:null;
+    const next=event.key==='ArrowDown'||event.key==='ArrowRight'?(i+1)%count:event.key==='ArrowUp'||event.key==='ArrowLeft'?(i-1+count)%count:event.key==='Home'?0:event.key==='End'?count-1:null;
     if(next===null)return;
     event.preventDefault();const target=sdlcHost.querySelectorAll('button')[next];target.focus();target.click();
   });
@@ -253,8 +195,8 @@ sdlcHost.addEventListener('focusin',event=>{
   if(autoPlay.sdlc&&event.target.matches(':focus-visible')){autoPlay.sdlc=false;refreshProcessTimers();updateMotionControl('sdlc')}
 });
 showSdlc(0);
-new ResizeObserver(buildCycleRoute).observe(cyclePath);
-buildCycleRoute();
+new ResizeObserver(buildCyclePoints).observe(cyclePath);
+buildCyclePoints();
 const waterStages=[
   ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
   ['Design','Plan the experience, components, data, and architecture.','A reviewed design and technical plan'],
@@ -268,12 +210,11 @@ waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button
 waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i,true)));showWaterfall(0);
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
 function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
-function stopProcessTimers(){cancelAnimationFrame(cycleMoveFrame);cycleMoveFrame=null;cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
+function stopProcessTimers(){cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
 function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · repeating':'Auto-playing the Waterfall phases · 3.6 seconds per step'):'Paused · select a step or press Play'}
 function startProcessTimer(kind){
   if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;
   if(kind==='sdlc'){
-    cyclePath.classList.remove('is-selecting');
     let lastTime=null;
     const tick=now=>{
       if(lastTime!==null)cyclePosition+=(now-lastTime)/4500;
