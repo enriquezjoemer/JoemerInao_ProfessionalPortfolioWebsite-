@@ -135,38 +135,40 @@ const sdlcStages = [
   ['Deliver & learn','Release the work, gather feedback, and use what is learned to guide the next cycle.','What should improve in the next iteration?']
 ];
 const sdlcHost = $('#sdlc-flow'), sdlcDetail = $('#sdlc-detail');
-let sdlcIndex=0,waterIndex=0,processVisible=false;
+let sdlcIndex=0,cyclePosition=0,waterIndex=0,processVisible=false;
 const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
 const cyclePath=$('#cycle-path');
-function positionCycleArrow(animate=true){
-  if(!animate)cyclePath.classList.remove('is-ready');
-  const progress=sdlcIndex/sdlcStages.length;
-  cyclePath.style.setProperty('--cycle-angle',`${progress*360}deg`);
-  cyclePath.style.setProperty('--cycle-offset',String(1-progress));
-  cyclePath.querySelectorAll('.cycle-connector').forEach((line,i)=>line.classList.toggle('is-reached',i<=sdlcIndex));
-  if(!animate){cyclePath.getBoundingClientRect();cyclePath.classList.add('is-ready')}
+function positionCycleArrow(){
+  const position=reduced?Math.floor(cyclePosition):cyclePosition;
+  cyclePath.style.setProperty('--cycle-angle',`${position*360/sdlcStages.length}deg`);
 }
-function showSdlc(i,announce=false,animate=true){
-  sdlcIndex=Math.max(0,Math.min(i,sdlcStages.length-1));
+function showSdlc(i,announce=false){
+  sdlcIndex=(i+sdlcStages.length)%sdlcStages.length;
   const [title,body,prompt]=sdlcStages[sdlcIndex];
   sdlcHost.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===sdlcIndex));b.classList.toggle('is-current',j===sdlcIndex)});
-  positionCycleArrow(animate);
+  cyclePath.querySelectorAll('.cycle-connector').forEach((line,j)=>line.classList.toggle('is-current',j===sdlcIndex));
+  positionCycleArrow();
   sdlcDetail.setAttribute('aria-live',announce?'polite':'off');
   sdlcDetail.innerHTML=`<span class="detail-kicker">STEP 0${sdlcIndex+1} · ${esc(title)}</span><p>${esc(body)}</p><b>${esc(prompt)}</b>`;
 }
 sdlcHost.innerHTML = sdlcStages.map((s,i)=>{
   const angle=i*2*Math.PI/sdlcStages.length;
-  const x=50+(190/600*100)*Math.sin(angle),y=50-(190/600*100)*Math.cos(angle);
+  const x=50+(174/600*100)*Math.sin(angle),y=50-(174/600*100)*Math.cos(angle);
   return `<button class="cycle-step" style="--step-x:${x}%;--step-y:${y}%" type="button" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} ${esc(s[2])}"><span class="cycle-step-icon">${ico(['search','pen','layers','code','check','cycle'][i])}</span><span class="cycle-step-content"><span class="cycle-step-number">0${i+1}</span><b>${esc(s[0])}</b></span></button>`;
 }).join('');
 $('#cycle-connectors').innerHTML=sdlcStages.map((s,i)=>{
   const angle=i*2*Math.PI/sdlcStages.length;
   const point=radius=>[300+radius*Math.sin(angle),300-radius*Math.cos(angle)];
-  const [x1,y1]=point(276),[x2,y2]=point(190);
+  const [x1,y1]=point(276),[x2,y2]=point(174);
   return `<line class="cycle-connector" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
 }).join('');
-sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{autoPlay.sdlc=false;showSdlc(i,true);updateMotionControl('sdlc');refreshProcessTimers()}));
-showSdlc(0,false,false);
+sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{
+  autoPlay.sdlc=false;refreshProcessTimers();
+  const base=Math.floor(cyclePosition),current=base%sdlcStages.length;
+  cyclePosition=base+(i-current+sdlcStages.length)%sdlcStages.length;
+  cyclePath.classList.add('is-selecting');showSdlc(i,true);updateMotionControl('sdlc');
+}));
+showSdlc(0);
 const waterStages=[
   ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
   ['Design','Plan the experience, components, data, and architecture.','A reviewed design and technical plan'],
@@ -180,11 +182,28 @@ waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button
 waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i,true)));showWaterfall(0);
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
 function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
-function stopProcessTimers(){Object.keys(motionTimers).forEach(k=>{clearInterval(motionTimers[k]);motionTimers[k]=null})}
-function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?`Auto-playing ${kind==='sdlc'?'the development cycle':'the Waterfall phases'} · 3.6 seconds per step`:kind==='sdlc'&&sdlcIndex===sdlcStages.length-1?'Final step · press Play to replay':'Paused · select a step or press Play'}
-function startProcessTimer(kind){clearInterval(motionTimers[kind]);motionTimers[kind]=null;if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;motionTimers[kind]=setInterval(()=>{if(kind==='sdlc'){showSdlc(sdlcIndex+1);if(sdlcIndex===sdlcStages.length-1){autoPlay.sdlc=false;updateMotionControl('sdlc');refreshProcessTimers()}return}if(waterIndex>=waterStages.length-1){autoPlay.waterfall=false;updateMotionControl('waterfall');refreshProcessTimers();return}showWaterfall(waterIndex+1)},3600)}
+function stopProcessTimers(){cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
+function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · repeating':'Auto-playing the Waterfall phases · 3.6 seconds per step'):'Paused · select a step or press Play'}
+function startProcessTimer(kind){
+  if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;
+  if(kind==='sdlc'){
+    cyclePath.classList.remove('is-selecting');
+    let lastTime=null;
+    const tick=now=>{
+      if(lastTime!==null)cyclePosition+=(now-lastTime)/3600;
+      lastTime=now;
+      const next=Math.floor(cyclePosition)%sdlcStages.length;
+      if(next!==sdlcIndex)showSdlc(next);
+      else positionCycleArrow();
+      motionTimers.sdlc=requestAnimationFrame(tick);
+    };
+    motionTimers.sdlc=requestAnimationFrame(tick);
+    return;
+  }
+  motionTimers.waterfall=setInterval(()=>{if(waterIndex>=waterStages.length-1){autoPlay.waterfall=false;updateMotionControl('waterfall');refreshProcessTimers();return}showWaterfall(waterIndex+1)},3600);
+}
 function refreshProcessTimers(){stopProcessTimers();startProcessTimer(activeProcess())}
-['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='sdlc'&&autoPlay[kind]&&sdlcIndex>=sdlcStages.length-1)showSdlc(0,false,false);if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
+['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
 processTabs.forEach(tab=>tab.addEventListener('click',()=>{processTabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));processViews.forEach(v=>v.hidden=v.id!==tab.getAttribute('aria-controls'));refreshProcessTimers()}));
 new IntersectionObserver(es=>{processVisible=es.some(e=>e.isIntersecting);refreshProcessTimers()},{threshold:.18}).observe($('#process'));
 document.addEventListener('visibilitychange',refreshProcessTimers);
