@@ -139,15 +139,11 @@ let sdlcIndex=0,waterIndex=0,processVisible=false;
 const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
 const cyclePath=$('#cycle-path');
 function positionCycleArrow(animate=true){
-  const steps=[...sdlcHost.querySelectorAll('button')];
-  if(!steps.length||!cyclePath.offsetHeight)return;
-  const origin=cyclePath.getBoundingClientRect().top;
-  const center=step=>{const rect=step.getBoundingClientRect();return rect.top-origin+rect.height/2};
-  const first=center(steps[0]),last=center(steps[steps.length-1]);
   if(!animate)cyclePath.classList.remove('is-ready');
-  cyclePath.style.setProperty('--rail-start',`${first}px`);
-  cyclePath.style.setProperty('--rail-length',`${last-first}px`);
-  cyclePath.style.setProperty('--arrow-y',`${center(steps[sdlcIndex])}px`);
+  const progress=sdlcIndex/sdlcStages.length;
+  cyclePath.style.setProperty('--cycle-angle',`${progress*360}deg`);
+  cyclePath.style.setProperty('--cycle-offset',String(1-progress));
+  cyclePath.querySelectorAll('.cycle-connector').forEach((line,i)=>line.classList.toggle('is-reached',i<=sdlcIndex));
   if(!animate){cyclePath.getBoundingClientRect();cyclePath.classList.add('is-ready')}
 }
 function showSdlc(i,announce=false,animate=true){
@@ -158,11 +154,19 @@ function showSdlc(i,announce=false,animate=true){
   sdlcDetail.setAttribute('aria-live',announce?'polite':'off');
   sdlcDetail.innerHTML=`<span class="detail-kicker">STEP 0${sdlcIndex+1} · ${esc(title)}</span><p>${esc(body)}</p><b>${esc(prompt)}</b>`;
 }
-sdlcHost.innerHTML = sdlcStages.map((s,i)=>`<button class="cycle-step" type="button" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} ${esc(s[2])}"><span class="cycle-step-icon">${ico(['search','pen','layers','code','check','cycle'][i])}</span><span class="cycle-step-content"><span class="cycle-step-number">0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></button>`).join('');
+sdlcHost.innerHTML = sdlcStages.map((s,i)=>{
+  const angle=i*2*Math.PI/sdlcStages.length;
+  const x=50+(190/600*100)*Math.sin(angle),y=50-(190/600*100)*Math.cos(angle);
+  return `<button class="cycle-step" style="--step-x:${x}%;--step-y:${y}%" type="button" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} ${esc(s[2])}"><span class="cycle-step-icon">${ico(['search','pen','layers','code','check','cycle'][i])}</span><span class="cycle-step-content"><span class="cycle-step-number">0${i+1}</span><b>${esc(s[0])}</b></span></button>`;
+}).join('');
+$('#cycle-connectors').innerHTML=sdlcStages.map((s,i)=>{
+  const angle=i*2*Math.PI/sdlcStages.length;
+  const point=radius=>[300+radius*Math.sin(angle),300-radius*Math.cos(angle)];
+  const [x1,y1]=point(276),[x2,y2]=point(190);
+  return `<line class="cycle-connector" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+}).join('');
 sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{autoPlay.sdlc=false;showSdlc(i,true);updateMotionControl('sdlc');refreshProcessTimers()}));
 showSdlc(0,false,false);
-if('ResizeObserver' in window)new ResizeObserver(()=>positionCycleArrow(false)).observe(sdlcHost);
-else addEventListener('resize',()=>positionCycleArrow(false));
 const waterStages=[
   ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
   ['Design','Plan the experience, components, data, and architecture.','A reviewed design and technical plan'],

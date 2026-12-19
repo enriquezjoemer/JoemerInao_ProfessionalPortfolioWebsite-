@@ -116,8 +116,13 @@
       <div id="sdlc-view" class="process-view" role="tabpanel" aria-labelledby="sdlc-tab">
         <div class="motion-controls"><span id="sdlc-state" class="motion-state" aria-live="polite">Auto-playing the development cycle</span><button id="sdlc-motion" type="button" aria-pressed="true" aria-label="Pause the development cycle"></button></div>
         <div class="cycle-path" id="cycle-path">
-          <div class="cycle-rail" aria-hidden="true"><span class="cycle-progress"></span></div>
-          <svg class="cycle-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6"/></svg>
+          <svg class="cycle-lines" viewBox="0 0 600 600" aria-hidden="true">
+            <circle class="cycle-track" cx="300" cy="300" r="276"/>
+            <g id="cycle-connectors"></g>
+            <circle class="cycle-trace" cx="300" cy="300" r="276" pathLength="1" transform="rotate(-90 300 300)"/>
+          </svg>
+          <div class="cycle-rotor" aria-hidden="true"><svg class="cycle-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></div>
+          <div class="cycle-center" aria-hidden="true">Development cycle</div>
           <div class="cycle-steps" id="sdlc-flow"></div>
         </div>
         <div class="process-detail" id="sdlc-detail" aria-live="off"></div>
