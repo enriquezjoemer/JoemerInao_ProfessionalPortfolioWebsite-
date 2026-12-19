@@ -277,7 +277,7 @@ footer{margin-right:4.8rem}
 .process-view#sdlc-view{display:grid;grid-template-columns:minmax(22rem,1.1fr) minmax(16rem,.8fr);align-items:center;gap:clamp(1.5rem,5vw,5rem)}
 .process-view#sdlc-view[hidden]{display:none}
 .process-orbit{width:min(100%,35rem);aspect-ratio:1;position:relative;justify-self:center;display:grid;place-items:center}
-.orbit-track{position:absolute;inset:15%;border:1px dashed color-mix(in srgb,var(--teal) 48%,var(--line));border-radius:50%;animation:orbit-turn 42s linear infinite}
+.orbit-track{position:absolute;inset:15%;border:1px dashed color-mix(in srgb,var(--teal) 48%,var(--line));border-radius:50%}
 .orbit-track::before,.orbit-track::after{content:"";position:absolute;inset:7%;border:1px solid color-mix(in srgb,var(--teal) 12%,transparent);border-radius:50%}
 .orbit-track::after{inset:21%;border-style:dotted}
 .orbit-core{position:relative;z-index:1;width:35%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;background:var(--bg);border:1px solid var(--line);box-shadow:0 0 0 .7rem color-mix(in srgb,var(--teal) 6%,transparent),var(--shadow);text-align:center}
@@ -374,9 +374,9 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 .motion-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:-.8rem 0 .25rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.8rem;background:var(--bg)}
 .motion-state{color:var(--muted);font-size:.75rem}.motion-controls button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:5.2rem;padding:.48rem .75rem;border:1px solid color-mix(in srgb,var(--teal) 45%,var(--line));border-radius:999px;background:var(--soft);color:var(--teal);font-family:inherit;font-size:.75rem;font-weight:500;cursor:pointer}.motion-icon{font-size:.75rem;font-weight:700;letter-spacing:-.12em}
 .orbit-guide{position:absolute;z-index:4;inset:15%;border-radius:50%;pointer-events:none;transform:rotate(var(--guide-angle,0deg));transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.guide-buddy,.phase-buddy{position:absolute;width:1.65rem;height:1.65rem;display:flex;align-items:center;justify-content:center;gap:.18rem;border:2px solid var(--bg);border-radius:50%;background:var(--teal);box-shadow:0 0 0 .2rem color-mix(in srgb,var(--teal) 18%,transparent),0 5px 14px rgb(0 0 0/.18)}
-.guide-buddy{left:50%;top:-.8rem;transform:translateX(-50%);animation:buddy-bob 1.15s ease-in-out infinite}
-.guide-buddy i,.phase-buddy i{width:.19rem;height:.28rem;border-radius:99px;background:var(--teal-fg)}
+.cycle-arrow{position:absolute;left:50%;top:-.85rem;width:1.7rem;height:1.7rem;transform:translateX(-50%);fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px var(--bg))}
+.phase-buddy{position:absolute;width:1.65rem;height:1.65rem;display:flex;align-items:center;justify-content:center;gap:.18rem;border:2px solid var(--bg);border-radius:50%;background:var(--teal);box-shadow:0 0 0 .2rem color-mix(in srgb,var(--teal) 18%,transparent),0 5px 14px rgb(0 0 0/.18)}
+.phase-buddy i{width:.19rem;height:.28rem;border-radius:99px;background:var(--teal-fg)}
 .phase-buddy{top:-.55rem;right:-.55rem;z-index:4;width:1.4rem;height:1.4rem;opacity:0;scale:.45;transition:opacity .25s,scale .3s}
 .phase-buddy::after{content:"";position:absolute;left:50%;bottom:.25rem;width:.45rem;height:.18rem;border-bottom:1px solid var(--teal-fg);border-radius:50%;transform:translateX(-50%)}
 .orbit-node.is-current,.water-step.is-current{border-color:var(--teal);background:var(--soft);box-shadow:0 10px 26px color-mix(in srgb,var(--teal) 18%,transparent)}
@@ -385,7 +385,6 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 .water-step-wrap.is-current .water-arrow{color:var(--fg);scale:1.2}
 .water-arrow{transform:rotate(-90deg)}
 .water-step>span.phase-buddy{display:flex;color:var(--teal-fg)}
-@keyframes buddy-bob{50%{translate:0 -4px}}
 @keyframes buddy-arrive{0%{scale:.3;rotate:-25deg}65%{scale:1.18;rotate:8deg}100%{scale:1;rotate:0}}
 
 /* Each hobby gets a lively, reduced-motion-aware icon */
