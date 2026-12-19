@@ -447,29 +447,27 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 #sdlc-view .motion-state{font-size:.85rem}
 #sdlc-view .motion-controls button{border-radius:.5rem;background:var(--bg);border-color:var(--line);font-size:.85rem}
 #sdlc-view .motion-controls button:hover{border-color:var(--teal)}
-.cycle-path{position:relative;width:min(100%,52rem);min-width:0}
-.cycle-steps{display:grid;gap:1.5rem}
-.cycle-row{display:grid;grid-template-columns:5.75rem minmax(0,1fr);align-items:center;gap:2.5rem;min-width:0}
-.cycle-tile{display:grid;place-items:center;width:5.75rem;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:.8rem;background:var(--bg);color:var(--muted);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
-.cycle-tile .ico{width:1.65rem;height:1.65rem}
-.cycle-tile:hover,.cycle-row.is-current .cycle-tile{border-color:var(--teal);color:var(--teal)}
-.cycle-row.is-current .cycle-tile{background:color-mix(in srgb,var(--teal) 7%,var(--bg))}
+.cycle-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);max-width:60rem}
+.cycle-path{position:relative;width:100%;max-width:34rem;aspect-ratio:1;justify-self:center}
+.cycle-steps{position:absolute;inset:0;pointer-events:none}
+.cycle-tile{position:absolute;transform:translate(-50%,-50%);width:clamp(4rem,20%,5.5rem);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.25rem;border:1px solid var(--line);border-radius:.8rem;background:var(--bg);color:var(--muted);cursor:pointer;pointer-events:auto;transition:background .25s,border-color .25s,color .25s}
+.cycle-tile .ico{width:1.4rem;height:1.4rem}
+.cycle-tile span{font-size:clamp(.65rem,1.2vw,.8rem);line-height:1.1;font-weight:500}
+.cycle-tile:hover,.cycle-tile.is-current{border-color:var(--teal);color:var(--teal)}
+.cycle-tile.is-current{background:color-mix(in srgb,var(--teal) 7%,var(--bg))}
 .cycle-tile:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.cycle-marker{position:absolute;top:0;left:0;width:24px;height:24px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:0;z-index:2;will-change:transform}
-.cycle-copy h3{margin:0;color:var(--fg);font-size:clamp(1.15rem,2vw,1.5rem);font-weight:600;line-height:1.25}
-.cycle-copy p{margin:.35rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
-.cycle-copy .cycle-outcome{color:var(--fg);font-size:.85rem;margin-top:.35rem}
-@media(max-width:44rem){
-  .cycle-row{grid-template-columns:4.75rem minmax(0,1fr);gap:2.25rem;align-items:start}
-  .cycle-tile{width:4.75rem}
-  .cycle-steps{gap:1.4rem}
-  .cycle-copy p{font-size:.9rem}
-  .cycle-copy .cycle-outcome{font-size:.8rem}
+.cycle-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.25rem;pointer-events:none}
+.cycle-center strong{font-size:clamp(1rem,2vw,1.5rem);font-weight:600;color:var(--fg)}
+.cycle-center span,.cycle-count{font-size:.8rem;color:var(--muted)}
+.cycle-marker{position:absolute;width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:0;z-index:2}
+.cycle-detail{min-height:12rem;align-self:center}
+.cycle-detail .cycle-count{margin:0 0 .45rem}
+.cycle-detail h3{font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;line-height:1.2;margin:0;color:var(--fg)}
+.cycle-detail p:not(.cycle-count){color:var(--muted);font-size:1rem;line-height:1.6;margin:.75rem 0 0}
+.cycle-detail p.cycle-outcome{color:var(--fg);font-size:.9rem}
+@media(max-width:54rem){
+  .cycle-layout{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .cycle-path{max-width:28rem}
+  .cycle-detail{min-height:10rem;width:min(100%,34rem);justify-self:center}
 }
-@media(prefers-reduced-motion:reduce){.cycle-tile{transition:none!important}.cycle-marker{will-change:auto}}
-
-/* Invisible motion geometry keeps the arrow clear of the step tiles. */
-.cycle-path{padding-left:1.5rem}
-.cycle-motion-path{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;pointer-events:none;overflow:hidden}
-.cycle-marker{width:18px;height:18px;transform-origin:center;stroke-width:2.3}
-@media(max-width:44rem){.cycle-path{padding-left:1.25rem}}
+@media(prefers-reduced-motion:reduce){.cycle-tile{transition:none!important}}

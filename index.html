@@ -115,12 +115,13 @@
       <div class="process-switch" role="tablist" aria-label="Development approaches"><button id="sdlc-tab" role="tab" aria-selected="true" aria-controls="sdlc-view">My development cycle</button><button id="waterfall-tab" role="tab" aria-selected="false" aria-controls="waterfall-view">Waterfall approach</button></div>
       <div id="sdlc-view" class="process-view" role="tabpanel" aria-labelledby="sdlc-tab">
         <div class="motion-controls"><span id="sdlc-state" class="motion-state" aria-live="polite">Auto-playing the development cycle</span><button id="sdlc-motion" type="button" aria-pressed="true" aria-label="Pause the development cycle"></button></div>
-        <div class="cycle-path" id="cycle-path">
-          <svg class="cycle-motion-path" aria-hidden="true"><g id="cycle-routes"></g></svg>
-          <svg class="cycle-marker" id="cycle-marker" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4v15m-6-6 6 6 6-6"/>
-          </svg>
-          <div class="cycle-steps" id="sdlc-flow"></div>
+        <div class="cycle-layout">
+          <div class="cycle-path" id="cycle-path">
+            <div class="cycle-center" aria-hidden="true"><strong>SDLC</strong><span id="cycle-progress"></span></div>
+            <svg class="cycle-marker" id="cycle-marker" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+            <div class="cycle-steps" id="sdlc-flow"></div>
+          </div>
+          <article class="cycle-detail" id="sdlc-detail" aria-live="off"></article>
         </div>
       </div>
       <div id="waterfall-view" class="process-view" role="tabpanel" aria-labelledby="waterfall-tab" hidden>
