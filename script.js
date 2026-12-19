@@ -137,33 +137,48 @@ const sdlcStages = [
 const sdlcHost=$('#sdlc-flow'), cyclePath=$('#cycle-path'), cycleMarker=$('#cycle-marker');
 let sdlcIndex=0,cyclePosition=0,waterIndex=0,processVisible=false;
 const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
-let cyclePoints=[];
+let cyclePoints=[], cycleRoutes=[], sdlcComplete=false;
+const routeHost=$('#cycle-routes');
 function buildCyclePoints(){
   const bounds=cyclePath.getBoundingClientRect();
   if(!bounds.width || !bounds.height)return;
-  cyclePoints=[...sdlcHost.querySelectorAll('.cycle-tile')].map(tile=>{
-    const r=tile.getBoundingClientRect();
-    return {x:r.right-bounds.left+17,y:r.top-bounds.top+r.height/2};
+  $('.cycle-motion-path',cyclePath).setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);
+  const tiles=[...sdlcHost.querySelectorAll('.cycle-tile')].map(tile=>{
+    const r=tile.getBoundingClientRect(), pad=10;
+    return {left:r.left-bounds.left-pad,right:r.right-bounds.left+pad,
+      top:r.top-bounds.top-pad,bottom:r.bottom-bounds.top+pad,
+      y:r.top-bounds.top+r.height/2};
+  });
+  cyclePoints=tiles.map(t=>({x:t.right,y:t.y}));
+  routeHost.replaceChildren();
+  cycleRoutes=tiles.slice(0,-1).map((t,i)=>{
+    const r=20, next=tiles[i+1], path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    // Trace the square clockwise, then descend to the next square.
+    const d='M'+t.right+' '+t.y+' V'+(t.bottom-r)+
+      ' Q'+t.right+' '+t.bottom+' '+(t.right-r)+' '+t.bottom+
+      ' H'+(t.left+r)+' Q'+t.left+' '+t.bottom+' '+t.left+' '+(t.bottom-r)+
+      ' V'+(t.top+r)+' Q'+t.left+' '+t.top+' '+(t.left+r)+' '+t.top+
+      ' H'+(t.right-r)+' Q'+t.right+' '+t.top+' '+t.right+' '+(t.top+r)+
+      ' V'+t.y+' L'+next.right+' '+next.y;
+    path.setAttribute('d',d);routeHost.append(path);
+    return {path,length:path.getTotalLength()};
   });
   positionCycleArrow();
 }
 function positionCycleArrow(){
   if(!cyclePoints.length)return;
-  const count=cyclePoints.length, whole=Math.floor(cyclePosition);
-  const index=((whole%count)+count)%count, fraction=cyclePosition-whole;
-  const a=cyclePoints[index], b=cyclePoints[(index+1)%count];
-  const ease=fraction*fraction*(3-2*fraction);
-  let x=a.x,y=a.y,opacity=1;
-  if(index===count-1 && !reduced){
-    // Fade at the end and reappear at the start without tracing a return guide.
-    const t=fraction<.5?fraction*2:(fraction-.5)*2;
-    opacity=fraction<.5?1-t:t;
-    if(fraction>=.5){x=b.x;y=b.y}
-  }else if(!reduced){
-    x=a.x+(b.x-a.x)*ease;y=a.y+(b.y-a.y)*ease;
+  const last=cyclePoints.length-1, index=Math.min(last,Math.max(0,Math.floor(cyclePosition)));
+  let point=cyclePoints[index], angle=0;
+  if(!reduced && index<last && cycleRoutes[index]){
+    const route=cycleRoutes[index], f=cyclePosition-index;
+    const distance=route.length*f*f*(3-2*f);
+    point=route.path.getPointAtLength(distance);
+    const before=route.path.getPointAtLength(Math.max(0,distance-1));
+    const after=route.path.getPointAtLength(Math.min(route.length,distance+1));
+    angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI-90;
   }
-  cycleMarker.style.transform='translate3d('+(x-12)+'px,'+(y-12)+'px,0)';
-  cycleMarker.style.opacity=String(opacity);
+  cycleMarker.style.transform='translate3d('+(point.x-9)+'px,'+(point.y-9)+'px,0) rotate('+angle+'deg)';
+  cycleMarker.style.opacity='1';
 }
 function showSdlc(i,announce=false){
   sdlcIndex=((i%sdlcStages.length)+sdlcStages.length)%sdlcStages.length;
@@ -182,7 +197,8 @@ sdlcHost.innerHTML=sdlcStages.map((s,i)=>
 sdlcHost.querySelectorAll('button').forEach((button,i)=>{
   button.addEventListener('click',()=>{
     autoPlay.sdlc=false;refreshProcessTimers();cyclePosition=i;
-    updateMotionControl('sdlc');showSdlc(i,true);
+    sdlcComplete=i===sdlcStages.length-1;
+    showSdlc(i);updateMotionControl('sdlc');
   });
   button.addEventListener('keydown',event=>{
     const count=sdlcStages.length;
@@ -211,17 +227,21 @@ waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',(
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
 function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
 function stopProcessTimers(){cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
-function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · repeating':'Auto-playing the Waterfall phases · 3.6 seconds per step'):'Paused · select a step or press Play'}
+function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · playing':'Auto-playing the Waterfall phases · 3.6 seconds per step'):(kind==='sdlc'&&sdlcComplete?'Cycle complete · press Play to restart':'Paused · select a step or press Play')}
 function startProcessTimer(kind){
   if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;
   if(kind==='sdlc'){
     let lastTime=null;
     const tick=now=>{
-      if(lastTime!==null)cyclePosition+=(now-lastTime)/4500;
+      if(lastTime!==null)cyclePosition=Math.min(sdlcStages.length-1,cyclePosition+(now-lastTime)/4500);
       lastTime=now;
-      const next=((Math.round(cyclePosition)%sdlcStages.length)+sdlcStages.length)%sdlcStages.length;
+      const next=Math.floor(cyclePosition);
       if(next!==sdlcIndex)showSdlc(next);
       else positionCycleArrow();
+      if(cyclePosition>=sdlcStages.length-1){
+        sdlcComplete=true;autoPlay.sdlc=false;updateMotionControl('sdlc');
+        motionTimers.sdlc=null;return;
+      }
       motionTimers.sdlc=requestAnimationFrame(tick);
     };
     motionTimers.sdlc=requestAnimationFrame(tick);
@@ -230,7 +250,7 @@ function startProcessTimer(kind){
   motionTimers.waterfall=setInterval(()=>{if(waterIndex>=waterStages.length-1){autoPlay.waterfall=false;updateMotionControl('waterfall');refreshProcessTimers();return}showWaterfall(waterIndex+1)},3600);
 }
 function refreshProcessTimers(){stopProcessTimers();startProcessTimer(activeProcess())}
-['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
+['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='sdlc'&&autoPlay.sdlc&&sdlcComplete){sdlcComplete=false;cyclePosition=0;showSdlc(0)}if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
 processTabs.forEach(tab=>tab.addEventListener('click',()=>{processTabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));processViews.forEach(v=>v.hidden=v.id!==tab.getAttribute('aria-controls'));refreshProcessTimers()}));
 new IntersectionObserver(es=>{processVisible=es.some(e=>e.isIntersecting);refreshProcessTimers()},{threshold:.18}).observe($('#process'));
 document.addEventListener('visibilitychange',refreshProcessTimers);
