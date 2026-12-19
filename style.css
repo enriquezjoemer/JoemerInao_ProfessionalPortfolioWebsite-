@@ -474,3 +474,24 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
   #sdlc-view .process-detail{width:min(100%,36rem);max-width:none;justify-self:center}
 }
 @media(prefers-reduced-motion:reduce){.cycle-path.is-selecting .cycle-rotor,.cycle-step{transition:none!important}}
+
+/* Keep the current stage and its explanation easy to scan. */
+#sdlc-view .motion-controls{margin:0;padding:0 0 .75rem;background:none;border:0;border-radius:0}
+#sdlc-view .motion-state{font-size:.85rem}
+#sdlc-view .motion-controls button{border-radius:.5rem;background:var(--bg);border-color:var(--line);font-size:.85rem}
+#sdlc-view .motion-controls button:hover{border-color:var(--teal)}
+.cycle-center{display:flex;flex-direction:column;align-items:center;gap:.15rem;color:var(--muted)}
+.cycle-center strong{color:var(--fg);font-size:1rem;font-weight:600;line-height:1.1}
+.cycle-center span{font-size:.75rem}
+.cycle-step{border-radius:.65rem}
+.cycle-step:focus-visible{z-index:4;outline:2px solid var(--teal);outline-offset:3px}
+#sdlc-view .process-detail{padding:1.25rem 0;min-height:13rem;border:0;border-radius:0;background:none;box-shadow:none}
+.cycle-detail-count{display:block;color:var(--muted);font-size:.8rem;margin-bottom:.45rem}
+#sdlc-view .process-detail h3{font-size:clamp(1.5rem,3vw,2.25rem);font-weight:500;line-height:1.2}
+#sdlc-view .process-detail p{font-size:1rem;line-height:1.6;margin:.8rem 0 0;color:var(--muted)}
+#sdlc-view .process-detail .cycle-prompt{font-size:.9rem;color:var(--fg);font-weight:500;margin-top:1rem}
+@container(max-width:25rem){
+  .cycle-step-content b{font-size:.77rem;line-height:1.15}
+  .cycle-center strong{font-size:.85rem}
+  .cycle-center span{font-size:.65rem}
+}

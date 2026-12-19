@@ -139,17 +139,18 @@ let sdlcIndex=0,cyclePosition=0,waterIndex=0,processVisible=false;
 const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
 const cyclePath=$('#cycle-path');
 function positionCycleArrow(){
-  const position=reduced?Math.floor(cyclePosition):cyclePosition;
+  const whole=Math.floor(cyclePosition),fraction=cyclePosition-whole;
+  const position=reduced?Math.round(cyclePosition):whole+fraction*fraction*(3-2*fraction);
   cyclePath.style.setProperty('--cycle-angle',`${position*360/sdlcStages.length}deg`);
 }
 function showSdlc(i,announce=false){
   sdlcIndex=(i+sdlcStages.length)%sdlcStages.length;
   const [title,body,prompt]=sdlcStages[sdlcIndex];
-  sdlcHost.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===sdlcIndex));b.classList.toggle('is-current',j===sdlcIndex)});
+  sdlcHost.querySelectorAll('button').forEach((b,j)=>{const current=j===sdlcIndex;b.setAttribute('aria-pressed',String(current));b.classList.toggle('is-current',current);if(current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   cyclePath.querySelectorAll('.cycle-connector').forEach((line,j)=>line.classList.toggle('is-current',j===sdlcIndex));
   positionCycleArrow();
   sdlcDetail.setAttribute('aria-live',announce?'polite':'off');
-  sdlcDetail.innerHTML=`<span class="detail-kicker">STEP 0${sdlcIndex+1} · ${esc(title)}</span><p>${esc(body)}</p><b>${esc(prompt)}</b>`;
+  sdlcDetail.innerHTML=`<span class="cycle-detail-count">Step ${sdlcIndex+1} of ${sdlcStages.length}</span><h3>${esc(title)}</h3><p>${esc(body)}</p><p class="cycle-prompt">${esc(prompt)}</p>`;
 }
 sdlcHost.innerHTML = sdlcStages.map((s,i)=>{
   const angle=i*2*Math.PI/sdlcStages.length;
@@ -162,12 +163,23 @@ $('#cycle-connectors').innerHTML=sdlcStages.map((s,i)=>{
   const [x1,y1]=point(276),[x2,y2]=point(174);
   return `<line class="cycle-connector" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
 }).join('');
-sdlcHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{
+sdlcHost.querySelectorAll('button').forEach((b,i)=>{
+  b.addEventListener('click',()=>{
   autoPlay.sdlc=false;refreshProcessTimers();
-  const base=Math.floor(cyclePosition),current=base%sdlcStages.length;
-  cyclePosition=base+(i-current+sdlcStages.length)%sdlcStages.length;
+  const count=sdlcStages.length;
+  cyclePosition=i+Math.round((cyclePosition-i)/count)*count;
   cyclePath.classList.add('is-selecting');showSdlc(i,true);updateMotionControl('sdlc');
-}));
+  });
+  b.addEventListener('keydown',event=>{
+    const count=sdlcStages.length;
+    const next=event.key==='ArrowRight'||event.key==='ArrowDown'?(i+1)%count:event.key==='ArrowLeft'||event.key==='ArrowUp'?(i-1+count)%count:event.key==='Home'?0:event.key==='End'?count-1:null;
+    if(next===null)return;
+    event.preventDefault();const target=sdlcHost.querySelectorAll('button')[next];target.focus();target.click();
+  });
+});
+sdlcHost.addEventListener('focusin',event=>{
+  if(autoPlay.sdlc&&event.target.matches(':focus-visible')){autoPlay.sdlc=false;refreshProcessTimers();updateMotionControl('sdlc')}
+});
 showSdlc(0);
 const waterStages=[
   ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
@@ -190,9 +202,9 @@ function startProcessTimer(kind){
     cyclePath.classList.remove('is-selecting');
     let lastTime=null;
     const tick=now=>{
-      if(lastTime!==null)cyclePosition+=(now-lastTime)/3600;
+      if(lastTime!==null)cyclePosition+=(now-lastTime)/4500;
       lastTime=now;
-      const next=Math.floor(cyclePosition)%sdlcStages.length;
+      const next=((Math.round(cyclePosition)%sdlcStages.length)+sdlcStages.length)%sdlcStages.length;
       if(next!==sdlcIndex)showSdlc(next);
       else positionCycleArrow();
       motionTimers.sdlc=requestAnimationFrame(tick);
