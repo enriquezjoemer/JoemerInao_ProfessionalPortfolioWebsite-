@@ -136,7 +136,7 @@ const sdlcStages = [
 ];
 const sdlcHost=$('#sdlc-flow'), cyclePath=$('#cycle-path'), cycleMarker=$('#cycle-marker');
 const sdlcDetail=$('#sdlc-detail'), stepLabels=['Planning','Requirements','Design','Development','Testing','Release'];
-let sdlcIndex=0,waterIndex=0,processVisible=false,sdlcComplete=false;
+let sdlcIndex=0,waterIndex=0,processVisible=false;
 let phaseElapsed=0,cycleGeometry=null;
 const dwellMs=3800, travelMs=1400;
 const motionEnabled=!reduced,autoPlay={sdlc:motionEnabled,waterfall:motionEnabled},motionTimers={sdlc:null,waterfall:null};
@@ -157,20 +157,20 @@ function buildCycleGeometry(){
   positionCycleArrow();
 }
 function cyclePoint(index,t){
-  const {size,points}=cycleGeometry, a=points[index], b=points[Math.min(index+1,points.length-1)];
+  const {size,points}=cycleGeometry, a=points[index], b=points[(index+1)%points.length];
   // Follow the inner edge of each square, curling inward between steps.
   const edge=p=>p.radius-p.half/Math.max(Math.abs(Math.cos(p.angle)),Math.abs(Math.sin(p.angle)))-10;
-  const angle=a.angle+(b.angle-a.angle)*t;
+  const nextAngle=b.angle+(index===points.length-1?2*Math.PI:0);
+  const angle=a.angle+(nextAngle-a.angle)*t;
   const radius=edge(a)+(edge(b)-edge(a))*t-12*Math.sin(Math.PI*t);
   return {x:size/2+Math.cos(angle)*radius,y:size/2+Math.sin(angle)*radius};
 }
 function positionCycleArrow(progress=0){
   if(!cycleGeometry)return;
-  const last=sdlcStages.length-1;
   const t=reduced?0:Math.max(0,Math.min(1,progress));
   const point=cyclePoint(sdlcIndex,t);
   let angle=0;
-  if(sdlcIndex<last){
+  if(!reduced){
     const before=cyclePoint(sdlcIndex,Math.max(0,t-.002));
     const after=cyclePoint(sdlcIndex,Math.min(1,t+.002));
     angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI-90;
@@ -195,7 +195,7 @@ function showSdlc(i,announce=false){
 }
 sdlcHost.querySelectorAll('button').forEach((button,i)=>{
   button.addEventListener('click',()=>{
-    autoPlay.sdlc=false;phaseElapsed=0;sdlcComplete=i===sdlcStages.length-1;
+    autoPlay.sdlc=false;phaseElapsed=0;
     refreshProcessTimers();showSdlc(i,true);updateMotionControl('sdlc');
   });
   button.addEventListener('keydown',event=>{
@@ -225,7 +225,7 @@ waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',(
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
 function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
 function stopProcessTimers(){cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
-function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · playing':'Auto-playing the Waterfall phases · 3.6 seconds per step'):(kind==='sdlc'&&sdlcComplete?'Cycle complete · press Play to restart':'Paused · select a step or press Play')}
+function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · auto-repeating':'Auto-playing the Waterfall phases · 3.6 seconds per step'):'Paused · select a step or press Play'}
 function startProcessTimer(kind){
   if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;
   if(kind==='sdlc'){
@@ -234,11 +234,7 @@ function startProcessTimer(kind){
       if(lastTime!==null)phaseElapsed+=now-lastTime;
       lastTime=now;
       if(phaseElapsed>=dwellMs+travelMs){
-        phaseElapsed=0;showSdlc(sdlcIndex+1);
-        if(sdlcIndex===sdlcStages.length-1){
-          sdlcComplete=true;autoPlay.sdlc=false;updateMotionControl('sdlc');
-          motionTimers.sdlc=null;return;
-        }
+        phaseElapsed=0;showSdlc((sdlcIndex+1)%sdlcStages.length);
       }
       const t=Math.max(0,Math.min(1,(phaseElapsed-dwellMs)/travelMs));
       positionCycleArrow(t*t*(3-2*t));
@@ -250,7 +246,7 @@ function startProcessTimer(kind){
   motionTimers.waterfall=setInterval(()=>{if(waterIndex>=waterStages.length-1){autoPlay.waterfall=false;updateMotionControl('waterfall');refreshProcessTimers();return}showWaterfall(waterIndex+1)},3600);
 }
 function refreshProcessTimers(){stopProcessTimers();startProcessTimer(activeProcess())}
-['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='sdlc'&&autoPlay.sdlc&&sdlcComplete){sdlcComplete=false;phaseElapsed=0;showSdlc(0)}if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
+['sdlc','waterfall'].forEach(kind=>{updateMotionControl(kind);$(`#${kind}-motion`).addEventListener('click',()=>{autoPlay[kind]=!autoPlay[kind];if(kind==='waterfall'&&autoPlay[kind]&&waterIndex>=waterStages.length-1)showWaterfall(0);updateMotionControl(kind);refreshProcessTimers()})});
 processTabs.forEach(tab=>tab.addEventListener('click',()=>{processTabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));processViews.forEach(v=>v.hidden=v.id!==tab.getAttribute('aria-controls'));refreshProcessTimers()}));
 new IntersectionObserver(es=>{processVisible=es.some(e=>e.isIntersecting);refreshProcessTimers()},{threshold:.18}).observe($('#process'));
 document.addEventListener('visibilitychange',refreshProcessTimers);
