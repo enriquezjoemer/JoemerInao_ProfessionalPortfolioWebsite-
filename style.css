@@ -476,3 +476,16 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 .portrait-crop{position:relative;display:block;overflow:hidden;flex-shrink:0;border-radius:50%;background:var(--band);border:1px solid var(--line)}
 .portrait-crop img{position:absolute;left:50%;top:-9%;width:160%;height:auto;max-width:none;transform:translateX(-50%);display:block}
 .profile-link:hover .portrait-crop,.profile-link.active .portrait-crop,.brand:hover .portrait-crop{border-color:var(--teal)}
+
+/* Show the navigation portrait on hover or keyboard focus. */
+.side-nav>a.profile-link{margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;box-sizing:border-box!important;background:transparent;transform:none}
+.side-nav>a.profile-link:hover,.side-nav>a.profile-link.active,.side-nav>a.profile-link:focus-visible{background:transparent;transform:none}
+.profile-link .profile-home{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.profile-link .portrait-crop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;background:transparent;opacity:0;pointer-events:none;transition:opacity .2s}
+.profile-link:hover .portrait-crop,.profile-link:focus-visible .portrait-crop{opacity:1}
+.profile-link:hover .profile-home,.profile-link:focus-visible .profile-home{opacity:0}
+@media(hover:none){
+  .profile-link .portrait-crop{opacity:1}
+  .profile-link .profile-home{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.profile-link .portrait-crop,.profile-link .profile-home{transition:none}}
