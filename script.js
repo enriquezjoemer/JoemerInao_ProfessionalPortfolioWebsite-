@@ -96,7 +96,7 @@ const proofCounts={projects:CONFIG.projects.filter(p=>p.live).length,freelance:1
 const proofObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,key=el.dataset.proof,target=proofCounts[key];proofObserver.unobserve(el);if(reduced){el.textContent=target;return}const start=performance.now(),duration=1050;function tick(now){const t=Math.min((now-start)/duration,1),value=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=value;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}),{threshold:.45});
 $$('[data-proof]').forEach(el=>proofObserver.observe(el));
 
-/* Featured case study: describe the problem and a visible path to the outcome */
+/* Project case study: describe the problem and a visible path to the outcome */
 const feat = CONFIG.projects[0], c = CONFIG.contact;
 $('#feat-title').textContent = feat.title;
 $('#feat-text').textContent = feat.text;
@@ -299,7 +299,7 @@ form.addEventListener('submit', e => {
 
 /* Motion: hero stagger, scroll reveals, progress bar, back-to-top */
 $$('.hero-copy > *').forEach((el, n) => el.style.setProperty('--n', n));
-$$('.featured > *, .numlist li, .block > h2, .card, .narrow > p, .tools, .hobbies li, .timeline li, .chips, .band-in').forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--i', el.matches('.numlist li, .card, .hobbies li, .timeline li') ? [...el.parentNode.children].indexOf(el) % 4 : 0); });
+$$('.case-study > *, .numlist li, .block > h2, .card, .narrow > p, .tools, .hobbies li, .timeline li, .chips, .band-in').forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--i', el.matches('.numlist li, .card, .hobbies li, .timeline li') ? [...el.parentNode.children].indexOf(el) % 4 : 0); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach(el => io.observe(el));
 const bar = $('#progress'), hdr = $('.header'), topBtn = $('#top-btn');
