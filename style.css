@@ -635,14 +635,26 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 @keyframes project-status-travel{0%,100%{transform:translate(0,-50%) scale(.85);box-shadow:0 0 0 0 transparent}50%{transform:translate(.65rem,-50%) scale(1.1);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 16%,transparent)}}
 @media(prefers-reduced-motion:reduce){.status-track::before{animation:none!important}}
 
-/* Directional motion for personal project solutions */
-.project-right .project-flow{gap:.8rem}
-.project-right .project-flow-step{overflow:visible;min-width:0;padding:.7rem .55rem;min-height:5.2rem}
-.project-step-arrow{display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;color:var(--teal);background:var(--band);border-radius:.45rem;margin-bottom:.2rem}
-.project-step-arrow .ico{width:1rem;height:1rem;animation:solution-arrow-nudge 2.4s ease-in-out infinite;animation-delay:calc(var(--step-index)*.22s)}
-.project-flow-connector{position:absolute;right:-.82rem;top:50%;width:.8rem;height:1rem;display:grid;place-items:center;color:var(--teal);pointer-events:none;z-index:2}
-.project-flow-connector .ico{width:.75rem;height:.75rem;animation:solution-connector 2.4s ease-in-out infinite;animation-delay:calc(var(--step-index)*.22s)}
-@keyframes solution-arrow-nudge{0%,55%,100%{transform:translateX(0)}70%{transform:translateX(.22rem)}82%{transform:translateX(0)}}
-@keyframes solution-connector{0%,55%,100%{transform:translateX(-.1rem);opacity:.55}72%{transform:translateX(.12rem);opacity:1}}
-@media(max-width:54rem){.project-flow-connector{display:none}}
-@media(prefers-reduced-motion:reduce){.project-step-arrow .ico,.project-flow-connector .ico{animation:none}}
+
+/* One arrow travels through the gaps between solution steps */
+.project-right .project-flow{position:relative;gap:.8rem;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+.project-right .project-flow-step{min-width:0;padding:.7rem .55rem;min-height:3.8rem;overflow:visible}
+.project-flow-actor{position:absolute;z-index:3;top:50%;left:calc(25% - .2rem);width:.75rem;height:.75rem;display:grid;place-items:center;color:var(--teal);pointer-events:none;transform:translate(-50%,-50%);animation:solution-gap-travel 4.5s steps(1,end) infinite}
+.project-flow-actor .ico{width:.75rem;height:.75rem}
+@keyframes solution-gap-travel{
+  0%{left:calc(25% - .2rem)}
+  33.333%{left:50%}
+  66.666%{left:calc(75% + .2rem)}
+  100%{left:calc(25% - .2rem)}
+}
+@media(max-width:54rem){
+  .project-right .project-flow{grid-template-columns:1fr;grid-auto-rows:1fr}
+  .project-flow-actor{left:50%;top:calc(25% - .2rem);transform:translate(-50%,-50%) rotate(90deg);animation-name:solution-gap-travel-vertical}
+}
+@keyframes solution-gap-travel-vertical{
+  0%{top:calc(25% - .2rem)}
+  33.333%{top:50%}
+  66.666%{top:calc(75% + .2rem)}
+  100%{top:calc(25% - .2rem)}
+}
+@media(prefers-reduced-motion:reduce){.project-flow-actor{animation:none}}
