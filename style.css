@@ -672,3 +672,37 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 .local-project-extra[hidden]{display:none}
 .less-projects-button{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .8rem;background:transparent;color:var(--teal);border:1px solid var(--line);border-radius:.6rem;font:inherit;font-size:.9rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.more-projects-card,.more-projects-icon{transition:none}}
+
+/* Responsive local project gallery */
+.project-group{container-type:inline-size}
+#business-briefs{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.85rem,2vw,1.4rem);align-items:stretch}
+#business-briefs .local-project-extra{display:contents}
+#business-briefs .local-project-extra[hidden]{display:none}
+#business-briefs .project-case{min-width:0;grid-template-columns:minmax(0,1fr);align-content:start}
+#business-briefs .project-left{border-right:0;border-bottom:1px solid var(--line)}
+#business-briefs .project-right{min-width:0;overflow-wrap:anywhere}
+#business-briefs .more-projects-card{min-width:0;position:relative;min-height:8rem}
+#business-briefs .more-projects-copy{min-width:0}
+#business-briefs .more-projects-icon{flex:none}
+#business-briefs .less-projects-button{justify-self:start;align-self:start}
+@container (min-width:42rem) and (max-width:57.99rem){
+  #business-briefs .project-case{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  #business-briefs .project-left{border-right:1px solid var(--line);border-bottom:0}
+}
+@container (min-width:58rem){
+  #business-briefs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #business-briefs .project-case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  #business-briefs .project-left,#business-briefs .project-right{padding:clamp(1.2rem,2vw,2rem)}
+  #business-briefs .more-projects-card{flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;min-height:17rem;padding:clamp(1.6rem,3vw,3rem);background:var(--band)}
+  #business-briefs .more-projects-count{font-size:clamp(3.5rem,6vw,5.5rem)}
+  #business-briefs .more-projects-copy{flex:none}
+  #business-briefs .more-projects-icon{position:absolute;top:1.4rem;right:1.4rem;width:2.4rem;height:2.4rem;border:1px solid var(--line);border-radius:50%}
+  #business-briefs .less-projects-button{align-self:stretch;justify-self:stretch;justify-content:center;flex-direction:column;gap:.7rem;min-height:8rem;background:var(--band);border-radius:1rem}
+  #business-briefs .local-project-extra>.less-projects-button:nth-child(odd){grid-column:1/-1;min-height:4rem;flex-direction:row}
+  #business-briefs>.project-case:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:25rem){
+  #business-briefs .project-left,#business-briefs .project-right{padding:1rem}
+  #business-briefs .more-projects-card{gap:.75rem;padding:1rem}
+  #business-briefs .more-projects-count{font-size:2rem}
+}
