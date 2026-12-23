@@ -37,43 +37,43 @@ const CONFIG = {
   // replace all fields with verified details, and optionally add a public proofUrl.
   // Use client names and evidence only with permission.
   businessBriefs: [
-    { sample: true, business: 'Bayan Basket Sari-sari Store', location: 'Negros Occidental', software: 'Stock and Sales Tracker', timeline: '3 months',
+    { sample: true, business: 'Bayan Basket Sari-sari Store', client: "Maria Santos", address: "12 Market Lane, Negros Occidental", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "code", feedback: '', location: 'Negros Occidental', software: 'Stock and Sales Tracker', timeline: '3 months',
       problem: 'Handwritten sales and stock records make it hard to spot low inventory.',
       solution: 'A simple sales log updates stock levels and flags items for reorder.',
       proof: 'A future demo could show a sale reducing stock and a low-stock report.' },
-    { sample: true, business: 'Spinwell Laundry Shop', location: 'Cebu City', software: 'Laundry Order Desk', timeline: '2 months',
+    { sample: true, business: 'Spinwell Laundry Shop', client: "Paolo Reyes", address: "24 Riverside Road, Cebu City", status: 'Ongoing', tags: ["React", "Node.js"], icon: "layers", feedback: '', location: 'Cebu City', software: 'Laundry Order Desk', timeline: '2 months',
       problem: 'Staff track customer orders on paper and may miss pickup updates.',
       solution: 'A shared order board records items, status, and pickup dates.',
       proof: 'A future demo could show an order moving from received to ready for pickup.' },
-    { sample: true, business: 'Mesa Route Food Kitchen', location: 'Iloilo City', software: 'Order Management Dashboard', timeline: '3 months',
+    { sample: true, business: 'Mesa Route Food Kitchen', client: "Ana Cruz", address: "8 Kitchen Street, Iloilo City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "layers", feedback: '', location: 'Iloilo City', software: 'Order Management Dashboard', timeline: '3 months',
       problem: 'Orders from different channels are difficult to reconcile at closing time.',
       solution: 'A central order register groups orders by status and summarizes daily sales.',
       proof: 'A future demo could show a daily summary reconciled against recorded orders.' },
-    { sample: true, business: 'Clearwell Water Station', location: 'Dumaguete City', software: 'Refill Delivery Scheduler', timeline: '2 months',
+    { sample: true, business: 'Clearwell Water Station', client: "Liza Mendoza", address: "16 Station Road, Dumaguete City", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "db", feedback: '', location: 'Dumaguete City', software: 'Refill Delivery Scheduler', timeline: '2 months',
       problem: 'Delivery requests arrive through calls and messages, making routes and returnable containers hard to track.',
       solution: 'A delivery board groups requests by area and records container returns.',
       proof: 'A demo could schedule a delivery and update the outstanding container count.' },
-    { sample: true, business: 'Roadside Moto Repair', location: 'Bacolod City', software: 'Repair Job Register', timeline: '3 months',
+    { sample: true, business: 'Roadside Moto Repair', client: "Carlo Navarro", address: "31 Service Road, Bacolod City", status: 'Ongoing', tags: ["React", "MySQL"], icon: "code", feedback: '', location: 'Bacolod City', software: 'Repair Job Register', timeline: '3 months',
       problem: 'Paper job cards make it difficult to check repair status and parts used.',
       solution: 'A digital job register records service requests, parts, and repair status.',
       proof: 'A demo could move a repair from inspection to completed and show its parts record.' },
-    { sample: true, business: 'Harvest Link Produce Cooperative', location: 'Iloilo Province', software: 'Produce Collection Ledger', timeline: '4 months',
+    { sample: true, business: 'Harvest Link Produce Cooperative', client: "Rosa Villanueva", address: "5 Harvest Road, Iloilo Province", status: 'Ongoing', tags: ["Python", "PostgreSQL"], icon: "db", feedback: '', location: 'Iloilo Province', software: 'Produce Collection Ledger', timeline: '4 months',
       problem: 'Cooperative staff reconcile produce deliveries and member quantities by hand.',
       solution: 'A collection ledger records each delivery and summarizes quantities by member and crop.',
       proof: 'A demo could record two deliveries and generate a matching collection summary.' },
-    { sample: true, business: 'Harborview Boarding House', location: 'Cebu Province', software: 'Rent and Room Ledger', timeline: '3 months',
+    { sample: true, business: 'Harborview Boarding House', client: "Ben Garcia", address: "18 Harbor Road, Cebu Province", status: 'Ongoing', tags: ["Laravel", "MySQL"], icon: "layers", feedback: '', location: 'Cebu Province', software: 'Rent and Room Ledger', timeline: '3 months',
       problem: 'Separate notebooks make room availability and rent balances difficult to review.',
       solution: 'A room ledger tracks occupancy, payment entries, and outstanding balances.',
       proof: 'A demo could record a rent payment and show the updated balance.' },
-    { sample: true, business: 'Sunrise Print and Copy Shop', location: 'San Carlos City', software: 'Print Queue Manager', timeline: '2 months',
+    { sample: true, business: 'Sunrise Print and Copy Shop', client: "Nina Flores", address: "7 Print Lane, San Carlos City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "code", feedback: '', location: 'San Carlos City', software: 'Print Queue Manager', timeline: '2 months',
       problem: 'Staff lose track of print specifications and pickup times during busy periods.',
       solution: 'A queue records job specifications, deadlines, and completion status.',
       proof: 'A demo could create a print job and mark it ready for pickup.' }
   ],
   projects: [
     { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
-    { title: 'TaskFlow Manager', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Project concept', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
-    { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], live:'', code:'https://github.com/enriquezjoemer/SpendWise-Tracker', status: 'Project concept', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
+    { title: 'TaskFlow Manager', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Ongoing', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
+    { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], live:'', code:'https://github.com/enriquezjoemer/SpendWise-Tracker', status: 'Ongoing', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
   contact: { email: 'joemerinao024@gmail.com', location: 'Brgy. Sangke, Hinoba-an, Negros Occidental, Philippines', github: 'https://github.com/enriquezjoemer', linkedin: 'https://linkedin.com/in/joemer-inao-348a303b6' }
 };
@@ -145,37 +145,62 @@ $('#feat-flow').innerHTML = feat.steps.map((s,i)=>`<button type="button" class="
 $('#feat-outcome').innerHTML = `<b>Why it matters</b><span>${esc(feat.why)}</span>`;
 $('#feat-links').innerHTML = (feat.live ? `<a href="${esc(feat.live)}">View live project ${ico('ext')}</a>` : '') + (feat.code ? `<a href="${esc(feat.code)}">Explore the source ${ico('code')}</a>` : '');
 
-/* Editable fictional business briefs. Keep examples labeled until verified. */
-$('#business-briefs').innerHTML = CONFIG.businessBriefs.map((b,i) =>
-  '<details class="business-brief"' + (i===0?' open':'') + '><summary><span><strong>' + esc(b.business) +
-  '</strong><small>' + esc(b.location) + (b.sample?' · Fictional example':'') + '</small></span><span class="brief-expand" aria-hidden="true">+</span></summary>' +
-  '<div class="brief-body"><h4>' + esc(b.software) + '</h4><p class="brief-timeline">' + (b.sample ? 'Sample · Proposed timeline' : 'Engagement duration') + ' · ' + esc(b.timeline) + '</p>' +
-  [['Problem','search',b.problem],[b.sample?'Proposed solution':'Solution','code',b.solution],[b.sample?'Demo to validate':'Evidence and outcome','check',b.proof]].map(row =>
-    '<div class="brief-flow"><span class="brief-icon">' + ico(row[1]) + '</span><div><b>' + esc(row[0]) + '</b><p>' + esc(row[2]) + '</p></div></div>'
-  ).join('') + (!b.sample && /^https?:\/\//i.test(b.proofUrl || '') ?
-    '<a class="text-link" href="' + esc(b.proofUrl) + '">View evidence ' + ico('ext') + '</a>' : '') + '</div></details>'
-).join('');
-
-$('.brief-disclaimer').hidden = !CONFIG.businessBriefs.some(b=>b.sample);
-
-/* Selected projects */
-$('#project-grid').innerHTML = CONFIG.projects.map((p,i) => {
-  const href = p.live || p.code;
-  return `<article class="project-case" style="--project:${i}">
-    <div class="project-left"><div class="project-visual" style="--g:${p.g}">${p.image?`<img src="${esc(p.image)}" alt="Preview of ${esc(p.title)}" loading="lazy" onerror="this.remove()">`:`<span class="project-glyph" aria-hidden="true">${ico(['check','cycle','pulse'][i])}</span>`}<span class="project-status">${esc(p.status)}</span></div>
-      <div class="project-title-row"><h3>${esc(p.title)}</h3>${href?`<a class="project-open" href="${esc(href)}" aria-label="Open ${esc(p.title)}">${ico('ext')}</a>`:''}</div>
-      <p class="project-summary">${esc(p.text)}</p><div class="project-tech">${p.tags.map((t,j)=>`<span><b>0${j+1}</b>${esc(t)}</span>`).join('')}</div>
-      <div class="project-links">${p.live?`<a href="${esc(p.live)}">Live preview ${ico('ext')}</a>`:''}${p.code?`<a href="${esc(p.code)}">Source code ${ico('code')}</a>`:''}</div>
+/* Project cards share one layout for personal and local business work. */
+const webUrl = value => /^https?:\/\//i.test(value || '') ? value : '';
+function renderProject(p, i, local=false) {
+  const live=webUrl(p.live), code=webUrl(p.code), proof=webUrl(p.proofUrl);
+  const title=local?p.software:p.title;
+  const icon=local?(p.icon || 'code'):['check','cycle','layers'][i%3];
+  const quote=local && p.feedback ? '<blockquote>'+esc(p.feedback)+'</blockquote>' : '<p>No client feedback recorded yet.</p>';
+  const feedbackHtml=local ? '<details class="project-feedback"><summary>Client feedback</summary>' +
+    (p.sample?'<p>Fictional template · replace with approved feedback.</p>':'') + quote +
+    '<form class="feedback-form" data-project-index="'+i+'"><label>Share your experience<textarea required maxlength="1000" name="feedback" placeholder="What worked well or could improve?"></textarea></label>' +
+    '<button type="submit">Prepare email draft</button><small>Opens your email app. Review the draft before sending.</small></form></details>' : '';
+  const info=local ? `
+    <dl class="client-details">
+      <div><dt>Business</dt><dd>${esc(p.business)}</dd></div>
+      <div><dt>Client</dt><dd>${esc(p.client)}</dd></div>
+      <div><dt>Address</dt><dd>${esc(p.address)}</dd></div>
+      <div><dt>Development</dt><dd>${esc(p.timeline)}${p.sample?' estimated':''}</dd></div>
+    </dl>` : '';
+  const visual=p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(title)}" loading="lazy" onerror="this.remove()">` :
+    `<span class="project-glyph" aria-hidden="true">${ico(icon)}</span>`;
+  const steps=!local && p.steps ? `
+    <div class="project-flow">${p.steps.map(s=>`
+      <button type="button" class="project-flow-step" aria-label="${esc(s[0])}: ${esc(s[2])}">
+        <b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="project-step-pop">${esc(s[2])}</span>
+      </button>`).join('')}</div>` : '';
+  return `<article class="project-case">
+    <div class="project-left">
+      <div class="project-visual">${visual}</div>
+      <div class="project-title-row"><h4>${esc(title)}</h4><span class="project-state">${esc(p.status)}</span></div>
+      <p class="project-summary">${esc(local?(p.sample?"Software concept for "+p.business:"Software developed for "+p.business):p.text)}</p>
+      <div class="project-tech">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      <div class="project-links">${live?`<a href="${esc(live)}">Live preview ${ico('ext')}</a>`:''}
+        ${code?`<a href="${esc(code)}">Source code ${ico('code')}</a>`:''}
+        ${proof?`<a href="${esc(proof)}">Project evidence ${ico('ext')}</a>`:''}</div>
     </div>
-    <div class="project-right"><p class="eyebrow">${ico('spark')} The problem and approach</p><h4>${esc(p.problem)}</h4><div class="project-flow">${p.steps.map((s,j)=>`<button type="button" class="project-flow-step" aria-label="${esc(s[0])}: ${esc(s[2])}"><span>${String(j+1).padStart(2,'0')}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><i class="project-arrow">${ico('arrow')}</i><span class="project-step-pop">${esc(s[2])}</span></button>`).join('')}</div><div class="project-why"><b>Who it helps</b><span>${esc(p.audience)}</span><b>Why build it</b><span>${esc(p.why)}</span></div></div>
+    <div class="project-right">
+      ${local && p.sample?'<p class="sample-note">Fictional example</p>':''}
+      <h5>Problem</h5><p class="project-problem">${esc(p.problem)}</p>
+      <h5>Solution</h5><p class="project-solution">${esc(local?p.solution:p.why)}</p>
+      ${steps}${info}${feedbackHtml}
+    </div>
   </article>`;
-}).join('');
-
-// Keep unavailable previews visible without linking visitors to an unverified URL.
-$$('.project-links').forEach((links,i)=>{
-  if(!CONFIG.projects[i].live){
-    links.insertAdjacentHTML('afterbegin','<span class="preview-unavailable" aria-disabled="true">Live preview unavailable</span>');
-  }
+}
+$('#project-grid').innerHTML=CONFIG.projects.map((p,i)=>renderProject(p,i)).join('');
+$('.local-disclaimer').hidden=!CONFIG.businessBriefs.some(p=>p.sample);
+$('#business-briefs').innerHTML=CONFIG.businessBriefs.map((p,i)=>renderProject(p,i,true)).join('');
+document.addEventListener('submit',event=>{
+  const form=event.target.closest('.feedback-form');
+  if(!form)return;
+  event.preventDefault();
+  const b=CONFIG.businessBriefs[Number(form.dataset.projectIndex)];
+  const message=form.elements.feedback.value.trim();
+  if(!b || !message)return;
+  const subject='Software feedback: '+b.software;
+  const body=(b.sample?'Fictional template - ':'')+'Business: '+b.business+'\nSoftware: '+b.software+'\n\n'+message;
+  window.location.href='mailto:'+CONFIG.contact.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 
 /* About, education */
