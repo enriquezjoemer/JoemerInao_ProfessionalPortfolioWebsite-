@@ -33,8 +33,25 @@ const CONFIG = {
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
+  // Editable briefs. Examples are fictional. For real work, set sample: false,
+  // replace all fields with verified details, and optionally add a public proofUrl.
+  // Use client names and evidence only with permission.
+  businessBriefs: [
+    { sample: true, business: 'Bayan Basket Sari-sari Store', location: 'Negros Occidental', software: 'Stock and Sales Tracker', timeline: '3 months',
+      problem: 'Handwritten sales and stock records make it hard to spot low inventory.',
+      solution: 'A simple sales log updates stock levels and flags items for reorder.',
+      proof: 'A future demo could show a sale reducing stock and a low-stock report.' },
+    { sample: true, business: 'Spinwell Laundry Shop', location: 'Cebu City', software: 'Laundry Order Desk', timeline: '2 months',
+      problem: 'Staff track customer orders on paper and may miss pickup updates.',
+      solution: 'A shared order board records items, status, and pickup dates.',
+      proof: 'A future demo could show an order moving from received to ready for pickup.' },
+    { sample: true, business: 'Mesa Route Food Kitchen', location: 'Iloilo City', software: 'Order Management Dashboard', timeline: '3 months',
+      problem: 'Orders from different channels are difficult to reconcile at closing time.',
+      solution: 'A central order register groups orders by status and summarizes daily sales.',
+      proof: 'A future demo could show a daily summary reconciled against recorded orders.' }
+  ],
   projects: [
-    { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A focused portfolio that brings my work, skills, and development approach together for prospective employers and clients.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'Make it easy to understand my strengths, explore selected work, and get in touch.', problem: 'A portfolio needs to communicate more than a list of tools. Visitors need a clear path from first impression to evidence of skills and a next step.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
+    { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
     { title: 'TaskFlow Manager', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Project concept', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
     { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], live:'', code:'https://github.com/enriquezjoemer/SpendWise-Tracker', status: 'Project concept', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
@@ -102,11 +119,24 @@ $('#feat-title').textContent = feat.title;
 $('#feat-text').textContent = feat.text;
 $('#feat-role').innerHTML = `<span class="status-pill">${ico('check')} ${esc(feat.status)}</span><span class="audience-pill">For ${esc(feat.audience)}</span>`;
 $('#feat-tags').innerHTML = feat.tags.map((t,i)=>`<span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${CONFIG.tech.find(x=>x.name.toLowerCase()===t.toLowerCase())?.icon||'javascript/javascript-original'}.svg" alt="" loading="lazy">${esc(t)}</span>`).join('');
-$('#feat-problem-title').textContent = 'Make the story easy to follow';
+$('#feat-problem-title').textContent = 'Making project evidence easy to find';
 $('#feat-problem').textContent = feat.problem;
 $('#feat-flow').innerHTML = feat.steps.map((s,i)=>`<button type="button" class="flow-step" style="--step:${i}" aria-label="${esc(s[0])}: ${esc(s[2])}"><span class="flow-icon">${ico(['spark','code','layers','arrow'][i%4])}</span><span class="flow-index">0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="flow-step-pop">${esc(s[2])}</span>${i<feat.steps.length-1?'<i class="flow-arrow" data-ico="arrow"></i>':''}</button>`).join('');fill();
 $('#feat-outcome').innerHTML = `<b>Why it matters</b><span>${esc(feat.why)}</span>`;
 $('#feat-links').innerHTML = (feat.live ? `<a href="${esc(feat.live)}">View live project ${ico('ext')}</a>` : '') + (feat.code ? `<a href="${esc(feat.code)}">Explore the source ${ico('code')}</a>` : '');
+
+/* Editable fictional business briefs. Keep examples labeled until verified. */
+$('#business-briefs').innerHTML = CONFIG.businessBriefs.map((b,i) =>
+  '<details class="business-brief"' + (i===0?' open':'') + '><summary><span><strong>' + esc(b.business) +
+  '</strong><small>' + esc(b.location) + (b.sample?' · Fictional example':'') + '</small></span><span class="brief-expand" aria-hidden="true">+</span></summary>' +
+  '<div class="brief-body"><h4>' + esc(b.software) + '</h4><p class="brief-timeline">' + (b.sample ? 'Sample · Proposed timeline' : 'Engagement duration') + ' · ' + esc(b.timeline) + '</p>' +
+  [['Problem','search',b.problem],[b.sample?'Proposed solution':'Solution','code',b.solution],[b.sample?'Demo to validate':'Evidence and outcome','check',b.proof]].map(row =>
+    '<div class="brief-flow"><span class="brief-icon">' + ico(row[1]) + '</span><div><b>' + esc(row[0]) + '</b><p>' + esc(row[2]) + '</p></div></div>'
+  ).join('') + (!b.sample && /^https?:\/\//i.test(b.proofUrl || '') ?
+    '<a class="text-link" href="' + esc(b.proofUrl) + '">View evidence ' + ico('ext') + '</a>' : '') + '</div></details>'
+).join('');
+
+$('.brief-disclaimer').hidden = !CONFIG.businessBriefs.some(b=>b.sample);
 
 /* Selected projects */
 $('#project-grid').innerHTML = CONFIG.projects.map((p,i) => {
@@ -232,7 +262,7 @@ waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',(
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
 function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
 function stopProcessTimers(){cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
-function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=playing?(kind==='sdlc'?'Development cycle · auto-repeating':'Auto-playing the Waterfall phases · 3.6 seconds per step'):'Paused · select a step or press Play'}
+function updateMotionControl(kind){const b=$(`#${kind}-motion`),state=$(`#${kind}-state`),playing=autoPlay[kind];b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',`${playing?'Pause':'Play'} the ${kind==='sdlc'?'development cycle':'Waterfall phases'}`);b.innerHTML=`<span class="motion-icon" aria-hidden="true">${playing?'Ⅱ':'▶'}</span><span>${playing?'Pause':'Play'}</span>`;state.textContent=kind==='sdlc'?'Development Cycle':'Waterfall phases'}
 function startProcessTimer(kind){
   if(!processVisible||document.hidden||!autoPlay[kind]||activeProcess()!==kind)return;
   if(kind==='sdlc'){

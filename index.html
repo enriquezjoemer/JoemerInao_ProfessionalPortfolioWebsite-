@@ -76,6 +76,7 @@
 
     <section id="projects" class="block">
       <h2><i data-ico="code"></i>Selected Projects</h2>
+      <p class="project-section-intro">Explore published work and project concepts through their problems, intended users, technology choices, and available source links.</p>
       <div class="grid" id="project-grid"></div>
     </section>
 
@@ -98,21 +99,28 @@
 
     <section id="experience" class="block experience-block">
       <h2><i data-ico="briefcase"></i>Freelance Experience</h2>
-      <article class="experience-card">
-        <div class="experience-heading">
-          <div><p class="eyebrow">Philippine-based · 2025–Present</p><h3>Freelance Software Developer</h3></div>
-          <span class="experience-status"><i aria-hidden="true"></i>Freelance · Ongoing</span>
+      <div class="experience-layout">
+        <article class="experience-card experience-role">
+          <div class="experience-heading">
+            <div><p class="role-period">Philippine-based · 2025–Present</p><h3>Freelance Software Developer</h3></div>
+            <span class="experience-status"><i aria-hidden="true"></i>Freelance · Ongoing</span>
+          </div>
+          <p class="experience-intro">I approach software projects from initial requirements through implementation, testing, and delivery, with an emphasis on usable interfaces and maintainable systems.</p>
+          <h4>Development capabilities</h4>
+          <div class="capability-list">
+            <div><i data-ico="search"></i><div><h5>Discovery and planning</h5><p>Define users, workflows, scope, and acceptance criteria.</p></div></div>
+            <div><i data-ico="code"></i><div><h5>Interface development</h5><p>Build responsive screens around the tasks people perform.</p></div></div>
+            <div><i data-ico="db"></i><div><h5>Backend and data</h5><p>Structure application logic and data for reliable workflows.</p></div></div>
+            <div><i data-ico="check"></i><div><h5>Testing and delivery</h5><p>Review core flows, document setup, and prepare deployments.</p></div></div>
+          </div>
+          <a class="text-link" href="#projects">Explore selected projects <i data-ico="arrow"></i></a>
+        </article>
+        <div class="experience-evidence">
+          <h3>Business project briefs</h3>
+          <p class="brief-disclaimer">Sample briefs are fictional Philippine business scenarios. Proposed timelines do not represent completed client engagements.</p>
+          <div id="business-briefs"></div>
         </div>
-        <p class="experience-intro">I work with project needs from planning through delivery, building practical software with a focus on clear requirements, reliable implementation, and usability.</p>
-        <ul class="experience-points">
-          <li>Plan and develop practical web applications around project requirements.</li>
-          <li>Turn requirements into responsive interfaces and useful software features.</li>
-          <li>Build frontend experiences and connect backend and database components as needed.</li>
-          <li>Test, refine, document, and deploy project work.</li>
-        </ul>
-        <p class="experience-note">Selected projects show the work and technologies behind my development practice. Self-initiated concepts are labeled separately from published work.</p>
-        <a class="text-link" href="#projects">Explore selected projects <i data-ico="arrow"></i></a>
-      </article>
+      </div>
     </section>
 
     <section id="stack" class="block stack-block">
@@ -123,9 +131,9 @@
 
     <section id="process" class="block process-block">
       <div class="section-intro"><p class="eyebrow">A clear path from idea to delivery</p><h2><i data-ico="cycle"></i>How I approach a problem</h2><p>Before I open the editor, I make sure I understand the people, the problem, and what a useful result should do.</p></div>
-      <div class="process-switch" role="tablist" aria-label="Development approaches"><button id="sdlc-tab" role="tab" aria-selected="true" aria-controls="sdlc-view">My development cycle</button><button id="waterfall-tab" role="tab" aria-selected="false" aria-controls="waterfall-view">Waterfall approach</button></div>
+      <div class="process-switch" role="tablist" aria-label="Development approaches"><button id="sdlc-tab" role="tab" aria-selected="true" aria-controls="sdlc-view">Development Cycle</button><button id="waterfall-tab" role="tab" aria-selected="false" aria-controls="waterfall-view">Waterfall phases</button></div>
       <div id="sdlc-view" class="process-view" role="tabpanel" aria-labelledby="sdlc-tab">
-        <div class="motion-controls"><span id="sdlc-state" class="motion-state" aria-live="polite">Auto-playing the development cycle</span><button id="sdlc-motion" type="button" aria-pressed="true" aria-label="Pause the development cycle"></button></div>
+        <div class="motion-controls"><span id="sdlc-state" class="motion-state" aria-live="polite">Development Cycle</span><button id="sdlc-motion" type="button" aria-pressed="true" aria-label="Pause the development cycle"></button></div>
         <div class="cycle-layout">
           <div class="cycle-path" id="cycle-path">
             <div class="cycle-center" aria-hidden="true"><strong>SDLC</strong><span id="cycle-progress"></span></div>
@@ -136,7 +144,7 @@
         </div>
       </div>
       <div id="waterfall-view" class="process-view" role="tabpanel" aria-labelledby="waterfall-tab" hidden>
-        <div class="motion-controls"><span id="waterfall-state" class="motion-state" aria-live="polite">Auto-playing the Waterfall phases</span><button id="waterfall-motion" type="button" aria-pressed="true" aria-label="Pause the Waterfall phases"></button></div>
+        <div class="motion-controls"><span id="waterfall-state" class="motion-state" aria-live="polite">Waterfall phases</span><button id="waterfall-motion" type="button" aria-pressed="true" aria-label="Pause the Waterfall phases"></button></div>
         <div class="waterfall-layout"><div class="waterfall-flow" id="waterfall-flow"></div><aside class="waterfall-note"><i data-ico="info"></i><h3>Clear stages. Deliberate reviews.</h3><p>Waterfall moves through defined phases in order. Each stage has a review point before the next begins. It works best when requirements are stable and the delivery path is understood.</p><p class="muted-note">If new information changes an earlier decision, the plan is reviewed and updated before work continues.</p></aside></div><div class="waterfall-detail" id="waterfall-detail" aria-live="off"></div>
       </div>
     </section>
