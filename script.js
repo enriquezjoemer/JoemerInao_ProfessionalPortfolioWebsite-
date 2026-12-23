@@ -201,7 +201,7 @@ function renderProject(p, i, local=false) {
         ${proof?`<a href="${esc(proof)}">Project evidence ${ico('ext')}</a>`:''}</div>
     </div>
     <div class="project-right">
-      ${local && p.sample?'<p class="sample-note">Fictional example</p>':''}
+      ${local?'<p class="sample-note">'+(p.sample?'Business problem and proposed solution':'Business problem and software solution')+'</p>':''}
       <h5>Problem</h5><p class="project-problem">${esc(p.problem)}</p>
       <h5>Solution</h5><p class="project-solution">${esc(local?p.solution:p.why)}</p>
       ${steps}${info}${feedbackHtml}
