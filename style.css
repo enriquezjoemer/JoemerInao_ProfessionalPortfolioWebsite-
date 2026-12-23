@@ -706,3 +706,8 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
   #business-briefs .more-projects-card{gap:.75rem;padding:1rem}
   #business-briefs .more-projects-count{font-size:2rem}
 }
+
+/* Local business section heading and feedback */
+.project-group>.local-project-title{font-size:clamp(1.8rem,3.8vw,3.1rem);line-height:1.15;font-weight:600;margin:0 0 .65rem}
+.local-project-intro{max-width:48rem;color:var(--muted);font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.6;margin:0 0 1.35rem}
+.project-feedback .feedback-form textarea{width:100%;min-height:6rem}

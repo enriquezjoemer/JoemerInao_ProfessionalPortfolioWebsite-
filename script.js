@@ -165,11 +165,9 @@ function renderProject(p, i, local=false) {
   const live=webUrl(p.live), code=webUrl(p.code), proof=webUrl(p.proofUrl);
   const title=local?p.software:p.title;
   const icon=local?(p.icon || 'code'):['check','cycle','layers'][i%3];
-  const quote=local && p.feedback ? '<blockquote>'+esc(p.feedback)+'</blockquote>' : '<p>No client feedback recorded yet.</p>';
   const feedbackHtml=local ? '<details class="project-feedback"><summary>Client feedback</summary>' +
-    (p.sample?'<p>Fictional template · replace with approved feedback.</p>':'') + quote +
-    '<form class="feedback-form" data-project-index="'+i+'"><label>Share your experience<textarea required maxlength="1000" name="feedback" placeholder="What worked well or could improve?"></textarea></label>' +
-    '<button type="submit">Prepare email draft</button><small>Opens your email app. Review the draft before sending.</small></form></details>' : '';
+    '<form class="feedback-form" data-project-index="'+i+'"><label>Share your experience<textarea required maxlength="1000" name="feedback"></textarea></label>' +
+    '<button type="submit">Open email draft</button></form></details>' : '';
   const info=local ? `
     <dl class="client-details">
       <div><dt>Business</dt><dd>${esc(p.business)}</dd></div>
@@ -211,7 +209,6 @@ function renderProject(p, i, local=false) {
   </article>`;
 }
 $('#project-grid').innerHTML=CONFIG.projects.map((p,i)=>renderProject(p,i)).join('');
-$('.local-disclaimer').hidden=!CONFIG.businessBriefs.some(p=>p.sample);
 /* Show three local projects initially, with the rest available on request. */
 const localHost=$('#business-briefs');
 const localLimit=3;
