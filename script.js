@@ -36,36 +36,38 @@ const CONFIG = {
   // Editable briefs. Examples are fictional. For real work, set sample: false,
   // replace all fields with verified details, and optionally add a public proofUrl.
   // Use client names and evidence only with permission.
+  // Add images under assets/projects/local-business/ and enter their relative
+  // paths in image, businessPhoto and ownerPhoto. Add live/code URLs after deployment.
   businessBriefs: [
-    { sample: true, business: 'Bayan Basket Sari-sari Store', client: "Maria Santos", address: "12 Market Lane, Negros Occidental", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "code", feedback: '', location: 'Negros Occidental', software: 'Stock and Sales Tracker', timeline: '3 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Bayan Basket Sari-sari Store', client: "Maria Santos", address: "12 Market Lane, Negros Occidental", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "code", feedback: '', location: 'Negros Occidental', software: 'Stock and Sales Tracker', timeline: '3 months',
       problem: 'Handwritten sales and stock records make it hard to spot low inventory.',
       solution: 'A simple sales log updates stock levels and flags items for reorder.',
       proof: 'A future demo could show a sale reducing stock and a low-stock report.' },
-    { sample: true, business: 'Spinwell Laundry Shop', client: "Paolo Reyes", address: "24 Riverside Road, Cebu City", status: 'Ongoing', tags: ["React", "Node.js"], icon: "layers", feedback: '', location: 'Cebu City', software: 'Laundry Order Desk', timeline: '2 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Spinwell Laundry Shop', client: "Paolo Reyes", address: "24 Riverside Road, Cebu City", status: 'Ongoing', tags: ["React", "Node.js"], icon: "layers", feedback: '', location: 'Cebu City', software: 'Laundry Order Desk', timeline: '2 months',
       problem: 'Staff track customer orders on paper and may miss pickup updates.',
       solution: 'A shared order board records items, status, and pickup dates.',
       proof: 'A future demo could show an order moving from received to ready for pickup.' },
-    { sample: true, business: 'Mesa Route Food Kitchen', client: "Ana Cruz", address: "8 Kitchen Street, Iloilo City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "layers", feedback: '', location: 'Iloilo City', software: 'Order Management Dashboard', timeline: '3 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Mesa Route Food Kitchen', client: "Ana Cruz", address: "8 Kitchen Street, Iloilo City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "layers", feedback: '', location: 'Iloilo City', software: 'Order Management Dashboard', timeline: '3 months',
       problem: 'Orders from different channels are difficult to reconcile at closing time.',
       solution: 'A central order register groups orders by status and summarizes daily sales.',
       proof: 'A future demo could show a daily summary reconciled against recorded orders.' },
-    { sample: true, business: 'Clearwell Water Station', client: "Liza Mendoza", address: "16 Station Road, Dumaguete City", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "db", feedback: '', location: 'Dumaguete City', software: 'Refill Delivery Scheduler', timeline: '2 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Clearwell Water Station', client: "Liza Mendoza", address: "16 Station Road, Dumaguete City", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "db", feedback: '', location: 'Dumaguete City', software: 'Refill Delivery Scheduler', timeline: '2 months',
       problem: 'Delivery requests arrive through calls and messages, making routes and returnable containers hard to track.',
       solution: 'A delivery board groups requests by area and records container returns.',
       proof: 'A demo could schedule a delivery and update the outstanding container count.' },
-    { sample: true, business: 'Roadside Moto Repair', client: "Carlo Navarro", address: "31 Service Road, Bacolod City", status: 'Ongoing', tags: ["React", "MySQL"], icon: "code", feedback: '', location: 'Bacolod City', software: 'Repair Job Register', timeline: '3 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Roadside Moto Repair', client: "Carlo Navarro", address: "31 Service Road, Bacolod City", status: 'Ongoing', tags: ["React", "MySQL"], icon: "code", feedback: '', location: 'Bacolod City', software: 'Repair Job Register', timeline: '3 months',
       problem: 'Paper job cards make it difficult to check repair status and parts used.',
       solution: 'A digital job register records service requests, parts, and repair status.',
       proof: 'A demo could move a repair from inspection to completed and show its parts record.' },
-    { sample: true, business: 'Harvest Link Produce Cooperative', client: "Rosa Villanueva", address: "5 Harvest Road, Iloilo Province", status: 'Ongoing', tags: ["Python", "PostgreSQL"], icon: "db", feedback: '', location: 'Iloilo Province', software: 'Produce Collection Ledger', timeline: '4 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Harvest Link Produce Cooperative', client: "Rosa Villanueva", address: "5 Harvest Road, Iloilo Province", status: 'Ongoing', tags: ["Python", "PostgreSQL"], icon: "db", feedback: '', location: 'Iloilo Province', software: 'Produce Collection Ledger', timeline: '4 months',
       problem: 'Cooperative staff reconcile produce deliveries and member quantities by hand.',
       solution: 'A collection ledger records each delivery and summarizes quantities by member and crop.',
       proof: 'A demo could record two deliveries and generate a matching collection summary.' },
-    { sample: true, business: 'Harborview Boarding House', client: "Ben Garcia", address: "18 Harbor Road, Cebu Province", status: 'Ongoing', tags: ["Laravel", "MySQL"], icon: "layers", feedback: '', location: 'Cebu Province', software: 'Rent and Room Ledger', timeline: '3 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Harborview Boarding House', client: "Ben Garcia", address: "18 Harbor Road, Cebu Province", status: 'Ongoing', tags: ["Laravel", "MySQL"], icon: "layers", feedback: '', location: 'Cebu Province', software: 'Rent and Room Ledger', timeline: '3 months',
       problem: 'Separate notebooks make room availability and rent balances difficult to review.',
       solution: 'A room ledger tracks occupancy, payment entries, and outstanding balances.',
       proof: 'A demo could record a rent payment and show the updated balance.' },
-    { sample: true, business: 'Sunrise Print and Copy Shop', client: "Nina Flores", address: "7 Print Lane, San Carlos City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "code", feedback: '', location: 'San Carlos City', software: 'Print Queue Manager', timeline: '2 months',
+    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Sunrise Print and Copy Shop', client: "Nina Flores", address: "7 Print Lane, San Carlos City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "code", feedback: '', location: 'San Carlos City', software: 'Print Queue Manager', timeline: '2 months',
       problem: 'Staff lose track of print specifications and pickup times during busy periods.',
       solution: 'A queue records job specifications, deadlines, and completion status.',
       proof: 'A demo could create a print job and mark it ready for pickup.' }
@@ -147,6 +149,18 @@ $('#feat-links').innerHTML = (feat.live ? `<a href="${esc(feat.live)}">View live
 
 /* Project cards share one layout for personal and local business work. */
 const webUrl = value => /^https?:\/\//i.test(value || '') ? value : '';
+const deviconBase = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
+function renderStack(tags=[]) {
+  return tags.map(name=>{
+    const tech=CONFIG.tech.find(t=>t.name.toLowerCase()===name.toLowerCase());
+    const logo=tech ? '<img src="'+deviconBase+esc(tech.icon)+'.svg" alt="" loading="lazy" onerror="this.hidden=true">' : '';
+    return '<span class="project-tech-item">'+logo+'<span>'+esc(name)+'</span></span>';
+  }).join('');
+}
+function renderPhoto(src, label, alt, icon) {
+  const image=src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
+  return `<div class="photo-frame">${image}<div class="photo-placeholder" ${src?'hidden':''}>${ico(icon)}<span>${esc(label)}</span></div></div>`;
+}
 function renderProject(p, i, local=false) {
   const live=webUrl(p.live), code=webUrl(p.code), proof=webUrl(p.proofUrl);
   const title=local?p.software:p.title;
@@ -162,22 +176,28 @@ function renderProject(p, i, local=false) {
       <div><dt>Client</dt><dd>${esc(p.client)}</dd></div>
       <div><dt>Address</dt><dd>${esc(p.address)}</dd></div>
       <div><dt>Development</dt><dd>${esc(p.timeline)}${p.sample?' estimated':''}</dd></div>
-    </dl>` : '';
-  const visual=p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(title)}" loading="lazy" onerror="this.remove()">` :
-    `<span class="project-glyph" aria-hidden="true">${ico(icon)}</span>`;
+    </dl>
+    <div class="business-photos" aria-label="Business and owner photos">
+      <figure>${renderPhoto(p.businessPhoto,'Business photo',p.business+' premises','cam')}<figcaption>Business</figcaption></figure>
+      <figure>${renderPhoto(p.ownerPhoto,'Owner photo',p.client+' portrait','user')}<figcaption>Owner</figcaption></figure>
+    </div>` : '';
+  const visual=p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(title)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
   const steps=!local && p.steps ? `
     <div class="project-flow">${p.steps.map(s=>`
       <button type="button" class="project-flow-step" aria-label="${esc(s[0])}: ${esc(s[2])}">
         <b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="project-step-pop">${esc(s[2])}</span>
       </button>`).join('')}</div>` : '';
+  const screenshot=local ? `<div class="project-visual screenshot-area">${renderPhoto(p.image,'Website screenshot',title+' website screenshot','code')}</div>` :
+    `<div class="project-visual">${visual}<span class="project-glyph" ${p.image?'hidden':''} aria-hidden="true">${ico(icon)}</span></div>`;
+  const action=(url,label,symbol)=>url ? `<a href="${esc(url)}">${ico(symbol)} ${label}</a>` :
+    `<span class="project-link-pending" aria-disabled="true">${ico(symbol)} ${label} · pending</span>`;
   return `<article class="project-case">
     <div class="project-left">
-      <div class="project-visual">${visual}</div>
-      <div class="project-title-row"><h4>${esc(title)}</h4><span class="project-state">${esc(p.status)}</span></div>
+      ${screenshot}
+      <div class="project-title-row"><h4>${esc(title)}</h4><span class="project-state" data-status="${esc(String(p.status).toLowerCase())}"><i class="status-track" aria-hidden="true"></i>${esc(p.status)}</span></div>
       <p class="project-summary">${esc(local?(p.sample?"Software concept for "+p.business:"Software developed for "+p.business):p.text)}</p>
-      <div class="project-tech">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      <div class="project-links">${live?`<a href="${esc(live)}">Live preview ${ico('ext')}</a>`:''}
-        ${code?`<a href="${esc(code)}">Source code ${ico('code')}</a>`:''}
+      <div class="project-tech" aria-label="Technology stack">${renderStack(p.tags)}</div>
+      <div class="project-links">${action(live,'Live preview','ext')}${action(code,'Source code','code')}
         ${proof?`<a href="${esc(proof)}">Project evidence ${ico('ext')}</a>`:''}</div>
     </div>
     <div class="project-right">

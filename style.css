@@ -605,3 +605,32 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 .freelance-button{animation:freelance-breathe 3s ease-in-out infinite}
 @keyframes freelance-breathe{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 13%,transparent)}}
 @media(prefers-reduced-motion:reduce){.freelance-button{animation:none}}
+
+/* Project imagery, technology logos and live status */
+.project-group .screenshot-area{display:block;aspect-ratio:20/11;min-height:0;overflow:hidden}
+.photo-frame{position:relative;width:100%;height:100%;overflow:hidden;background:var(--band)}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.screenshot-area .photo-frame img{object-fit:contain}
+.photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;width:100%;height:100%;color:var(--muted);font-size:.78rem;text-align:center}
+.photo-placeholder .ico{width:1.7rem;height:1.7rem;color:var(--teal)}
+.photo-placeholder[hidden],.photo-frame img[hidden],.project-glyph[hidden],.project-tech-item img[hidden]{display:none}
+.business-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.business-photos figure{margin:0;min-width:0}
+.business-photos .photo-frame{aspect-ratio:4/3;height:auto;border-radius:.7rem}
+.business-photos figcaption{font-size:.76rem;color:var(--muted);margin-top:.35rem}
+.business-photos .photo-placeholder{position:absolute;inset:0;font-size:.7rem}
+.business-photos .photo-placeholder .ico{width:1.35rem;height:1.35rem}
+.project-group .project-tech{align-items:center;gap:.45rem .9rem;margin:1rem 0}
+.project-group .project-tech .project-tech-item{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--fg);padding:0;background:none}
+.project-group .project-tech .project-tech-item::before,.project-group .project-tech .project-tech-item>span::before{content:none}
+.project-tech-item img{width:1.35rem;height:1.35rem;object-fit:contain}
+.project-group .project-links{display:flex;align-items:center;gap:.65rem 1.1rem}
+.project-links .project-link-pending{display:inline-flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.78rem}
+.project-links .project-link-pending .ico{width:.9rem;height:.9rem}
+.project-state::before{content:none}
+.status-track{position:relative;width:1.4rem;height:.65rem;display:inline-block;flex:none}
+.status-track::before{content:"";position:absolute;top:50%;left:.2rem;width:.44rem;height:.44rem;border-radius:50%;background:var(--teal);transform:translateY(-50%)}
+.project-state[data-status="ongoing"] .status-track::before{animation:project-status-travel 2.2s ease-in-out infinite}
+.project-state[data-status="published"] .status-track::before{left:.5rem;animation:status-pulse 2.5s ease-out infinite}
+@keyframes project-status-travel{0%,100%{transform:translate(0,-50%) scale(.85);box-shadow:0 0 0 0 transparent}50%{transform:translate(.65rem,-50%) scale(1.1);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 16%,transparent)}}
+@media(prefers-reduced-motion:reduce){.status-track::before{animation:none!important}}
