@@ -634,3 +634,15 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 .project-state[data-status="published"] .status-track::before{left:.5rem;animation:status-pulse 2.5s ease-out infinite}
 @keyframes project-status-travel{0%,100%{transform:translate(0,-50%) scale(.85);box-shadow:0 0 0 0 transparent}50%{transform:translate(.65rem,-50%) scale(1.1);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 16%,transparent)}}
 @media(prefers-reduced-motion:reduce){.status-track::before{animation:none!important}}
+
+/* Directional motion for personal project solutions */
+.project-right .project-flow{gap:.8rem}
+.project-right .project-flow-step{overflow:visible;min-width:0;padding:.7rem .55rem;min-height:5.2rem}
+.project-step-arrow{display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;color:var(--teal);background:var(--band);border-radius:.45rem;margin-bottom:.2rem}
+.project-step-arrow .ico{width:1rem;height:1rem;animation:solution-arrow-nudge 2.4s ease-in-out infinite;animation-delay:calc(var(--step-index)*.22s)}
+.project-flow-connector{position:absolute;right:-.82rem;top:50%;width:.8rem;height:1rem;display:grid;place-items:center;color:var(--teal);pointer-events:none;z-index:2}
+.project-flow-connector .ico{width:.75rem;height:.75rem;animation:solution-connector 2.4s ease-in-out infinite;animation-delay:calc(var(--step-index)*.22s)}
+@keyframes solution-arrow-nudge{0%,55%,100%{transform:translateX(0)}70%{transform:translateX(.22rem)}82%{transform:translateX(0)}}
+@keyframes solution-connector{0%,55%,100%{transform:translateX(-.1rem);opacity:.55}72%{transform:translateX(.12rem);opacity:1}}
+@media(max-width:54rem){.project-flow-connector{display:none}}
+@media(prefers-reduced-motion:reduce){.project-step-arrow .ico,.project-flow-connector .ico{animation:none}}

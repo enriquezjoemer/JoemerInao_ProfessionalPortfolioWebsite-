@@ -183,9 +183,11 @@ function renderProject(p, i, local=false) {
     </div>` : '';
   const visual=p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(title)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
   const steps=!local && p.steps ? `
-    <div class="project-flow">${p.steps.map(s=>`
-      <button type="button" class="project-flow-step" aria-label="${esc(s[0])}: ${esc(s[2])}">
+    <div class="project-flow" aria-label="Solution steps">${p.steps.map((s,stepIndex)=>`
+      <button type="button" class="project-flow-step" style="--step-index:${stepIndex}" aria-label="${esc(s[0])}: ${esc(s[2])}">
+        <span class="project-step-arrow" aria-hidden="true">${ico('arrow')}</span>
         <b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="project-step-pop">${esc(s[2])}</span>
+        ${stepIndex<p.steps.length-1?`<span class="project-flow-connector" aria-hidden="true">${ico('arrow')}</span>`:''}
       </button>`).join('')}</div>` : '';
   const screenshot=local ? `<div class="project-visual screenshot-area">${renderPhoto(p.image,'Website screenshot',title+' website screenshot','code')}</div>` :
     `<div class="project-visual">${visual}<span class="project-glyph" ${p.image?'hidden':''} aria-hidden="true">${ico(icon)}</span></div>`;
