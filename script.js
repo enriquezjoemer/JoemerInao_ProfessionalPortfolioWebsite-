@@ -212,7 +212,37 @@ function renderProject(p, i, local=false) {
 }
 $('#project-grid').innerHTML=CONFIG.projects.map((p,i)=>renderProject(p,i)).join('');
 $('.local-disclaimer').hidden=!CONFIG.businessBriefs.some(p=>p.sample);
-$('#business-briefs').innerHTML=CONFIG.businessBriefs.map((p,i)=>renderProject(p,i,true)).join('');
+/* Show three local projects initially, with the rest available on request. */
+const localHost=$('#business-briefs');
+const localLimit=3;
+const localProjects=CONFIG.businessBriefs;
+const extraCount=Math.max(0,localProjects.length-localLimit);
+localHost.innerHTML=localProjects.slice(0,localLimit).map((p,i)=>renderProject(p,i,true)).join('');
+if(extraCount){
+  localHost.insertAdjacentHTML('beforeend', `
+    <button class="more-projects-card" type="button" aria-expanded="false" aria-controls="additional-local-projects">
+      <span class="more-projects-count">${extraCount}+</span>
+      <span class="more-projects-copy"><strong>More local projects</strong><small>Explore ${extraCount} additional projects</small></span>
+      <span class="more-projects-icon" aria-hidden="true">${ico('down')}</span>
+    </button>
+    <div id="additional-local-projects" class="local-project-extra" hidden>
+      ${localProjects.slice(localLimit).map((p,i)=>renderProject(p,i+localLimit,true)).join('')}
+      <button class="less-projects-button" type="button">Show fewer projects ${ico('up')}</button>
+    </div>`);
+  const more=$('.more-projects-card',localHost);
+  const extra=$('#additional-local-projects',localHost);
+  const heading=$('.more-projects-copy strong',more);
+  const caption=$('.more-projects-copy small',more);
+  function setLocalExpanded(open,returnFocus=false){
+    more.setAttribute('aria-expanded',String(open));
+    extra.hidden=!open;
+    heading.textContent=open?'Hide additional projects':'More local projects';
+    caption.textContent=open?'Collapse the extra projects':'Explore '+extraCount+' additional projects';
+    if(returnFocus)more.focus();
+  }
+  more.addEventListener('click',()=>setLocalExpanded(more.getAttribute('aria-expanded')!=='true'));
+  $('.less-projects-button',extra).addEventListener('click',()=>setLocalExpanded(false,true));
+}
 document.addEventListener('submit',event=>{
   const form=event.target.closest('.feedback-form');
   if(!form)return;
