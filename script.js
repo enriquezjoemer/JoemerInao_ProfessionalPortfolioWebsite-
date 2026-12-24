@@ -133,7 +133,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') showThemePanel(false)
 
 /* Animate evidence-backed portfolio project and engineering-area counts. */
 const proofCounts={projects:CONFIG.projects.filter(p=>p.live).length,freelance:1,focus:CONFIG.skills.length};
-const proofObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,key=el.dataset.proof,target=proofCounts[key];proofObserver.unobserve(el);if(reduced){el.textContent=target;return}const start=performance.now(),duration=1050;function tick(now){const t=Math.min((now-start)/duration,1),value=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=value;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}),{threshold:.45});
+const proofObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,key=el.dataset.proof,target=proofCounts[key],suffix=key==='freelance'?'+':'';proofObserver.unobserve(el);if(reduced){el.textContent=target+suffix;return}const start=performance.now(),duration=1050;function tick(now){const t=Math.min((now-start)/duration,1),value=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=value+suffix;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}),{threshold:.45});
 $$('[data-proof]').forEach(el=>proofObserver.observe(el));
 
 /* Project case study: describe the problem and a visible path to the outcome */
