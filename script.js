@@ -167,7 +167,7 @@ function renderProject(p, i, local=false) {
   const title=local?p.software:p.title;
   const icon=local?(p.icon || 'code'):['check','cycle','layers'][i%3];
   const feedbackHtml=local ? '<details class="project-feedback"><summary>Client &amp; Visitor&#39;s feedback</summary>' +
-    '<form class="feedback-form" data-project-index="'+i+'"><label>Share your experience<textarea required maxlength="1000" name="feedback"></textarea></label>' +
+    '<form class="feedback-form" data-project-index="'+i+'"><label>Client &amp; Visitor&#39;s shared experience<textarea required maxlength="1000" name="feedback"></textarea></label>' +
     '<button type="submit">Open email draft</button></form></details>' : '';
   const info=local ? `
     <dl class="client-details">
@@ -222,7 +222,7 @@ localHost.innerHTML=localProjects.slice(0,localLimit).map((p,i)=>renderProject(p
 if(extraCount){
   localHost.insertAdjacentHTML('beforeend', `
     <button class="more-projects-card" type="button" aria-expanded="false" aria-controls="additional-local-projects">
-      <span class="more-projects-count">${extraCount}+</span>
+      <span class="more-projects-count">${extraCount>=5?extraCount+"+":extraCount}</span>
       <span class="more-projects-copy"><strong>More local projects</strong><small>Explore ${extraCount} additional projects</small></span>
       <span class="more-projects-icon" aria-hidden="true">${ico('down')}</span>
     </button>
@@ -237,8 +237,10 @@ if(extraCount){
   function setLocalExpanded(open,returnFocus=false){
     more.setAttribute('aria-expanded',String(open));
     extra.hidden=!open;
-    heading.textContent=open?'Hide additional projects':'More local projects';
-    caption.textContent=open?'Collapse the extra projects':'Explore '+extraCount+' additional projects';
+    more.hidden=open;
+    heading.textContent=open?'Additional local projects':'More local projects';
+    caption.textContent=open?'Scroll to the end to show fewer':'Explore '+extraCount+' additional projects';
+    if(open)extra.querySelector('.project-feedback summary')?.focus({preventScroll:true});
     if(returnFocus)more.focus();
   }
   more.addEventListener('click',()=>setLocalExpanded(more.getAttribute('aria-expanded')!=='true'));
@@ -251,8 +253,8 @@ document.addEventListener('submit',event=>{
   const b=CONFIG.businessBriefs[Number(form.dataset.projectIndex)];
   const message=form.elements.feedback.value.trim();
   if(!b || !message)return;
-  const subject='Software feedback: '+b.software;
-  const body=(b.sample?'Fictional template - ':'')+'Business: '+b.business+'\nSoftware: '+b.software+'\n\n'+message;
+  const subject='Software Feedback: '+b.software;
+  const body='Business: '+b.business+'\nSoftware: '+b.software+'\n\nClient & Visitor\'s shared experience:\n'+message;
   window.location.href='mailto:'+CONFIG.contact.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 
