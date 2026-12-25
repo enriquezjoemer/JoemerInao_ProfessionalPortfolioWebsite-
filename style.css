@@ -820,7 +820,7 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 @media(prefers-reduced-motion:reduce){#waterfall-view .water-arrow{animation:none}}
 
 /* Tablet Waterfall sequence remains horizontal like desktop */
-@media (min-width:44.01rem) and (max-width:68rem) and (min-height:44rem), (hover:none) and (pointer:coarse) and (min-width:44.01rem) and (min-height:44rem){
+@media (min-width:44.01rem) and (max-width:68rem) and (min-height:28rem), (hover:none) and (pointer:coarse) and (min-width:44.01rem) and (min-height:28rem){
  #waterfall-view .waterfall-flow{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(8.25rem,calc((100% - 3.4rem)/5));grid-auto-rows:1fr;align-items:stretch;justify-content:start;gap:.65rem;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:1rem .4rem .8rem;margin:0;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin}
  #waterfall-view .water-step-wrap{min-width:0;scroll-snap-align:start;margin-top:calc(var(--phase-index,0)*.85rem)!important}
  #waterfall-view .water-step{height:auto;min-height:0;padding:.65rem .35rem 0 .55rem}
