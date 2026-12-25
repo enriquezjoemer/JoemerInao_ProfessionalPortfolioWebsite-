@@ -349,15 +349,15 @@ showSdlc(0);
 new ResizeObserver(buildCycleGeometry).observe(cyclePath);
 buildCycleGeometry();
 const waterStages=[
-  ['Requirements','Document business goals, users, scope, constraints, and acceptance criteria. Confirm what the software must do before design begins.','Approved requirements and project scope'],
-  ['Design','Turn approved requirements into a system architecture, data model, interface plan, and implementation specification. Review the design before coding.','Approved design and technical specification'],
-  ['Implementation','Build and integrate the software according to the approved design. Record code decisions and verify individual components.','Integrated software and unit test results'],
-  ['Verification','Test the complete system against requirements and user workflows. Resolve defects and confirm acceptance before release.','Test report and release approval'],
-  ['Operation & Maintenance','Deploy the approved product, monitor its operation, fix defects, and assess requested changes through documented review.','Production release and maintenance plan']
+  ['Requirements','Agree on users, business goals, scope, and acceptance criteria before design starts.','Approved scope and requirements'],
+  ['Design','Plan the interface, data, architecture, and technical choices from the approved requirements.','Approved technical design'],
+  ['Implementation','Build and integrate the software to match the approved design.','Working features and unit tests'],
+  ['Verification','Test complete workflows against requirements, fix defects, and confirm acceptance.','Test and acceptance report'],
+  ['Operation & Maintenance','Deploy the approved release, resolve defects, and review change requests.','Live release and support plan']
 ];
 const waterHost=$('#waterfall-flow');
 function showWaterfall(i){waterIndex=(i+waterStages.length)%waterStages.length;waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,j)=>{wrap.classList.toggle('is-current',j===waterIndex);const b=$('button',wrap);b.setAttribute('aria-pressed',String(j===waterIndex))})}
-waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button type="button" class="water-step" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} Review output: ${esc(s[2])}"><span class="phase-buddy" aria-hidden="true"><i></i><i></i></span><i>${ico(['search','layers','code','check','cloud'][i])}</i><span>0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></button>${i<waterStages.length-1?'<span class="water-arrow" aria-hidden="true">↓</span>':''}</div>`).join('');
+waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap" style="--phase-index:${i}"><button type="button" class="water-step" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} Review output: ${esc(s[2])}"><span class="phase-buddy" aria-hidden="true"><i></i><i></i></span><i>${ico(['search','layers','code','check','cloud'][i])}</i><span>0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></button>${i<waterStages.length-1?'<span class="water-arrow" aria-hidden="true">↓</span>':''}</div>`).join('');
 waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,i)=>{
   const stage=waterStages[i],button=wrap.querySelector('button'),output=button.querySelector('small');
   const description=document.createElement('p');description.className='water-step-description';description.textContent=stage[1];

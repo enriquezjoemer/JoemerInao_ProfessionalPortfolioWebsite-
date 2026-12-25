@@ -783,3 +783,38 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
  #waterfall-view .water-arrow::before{content:"↓";font-size:1.1rem}
  #waterfall-view .water-arrow{top:auto;right:auto;width:1rem;height:1rem}
 }
+
+/* Waterfall staircase */
+#waterfall-view .waterfall-intro{margin-bottom:1.5rem}
+#waterfall-view .waterfall-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4rem;align-items:start;max-width:82rem;margin-inline:auto}
+#waterfall-view .water-step-wrap{position:relative}
+#waterfall-view .water-step-wrap:nth-child(1){margin-top:0}
+#waterfall-view .water-step-wrap:nth-child(2){margin-top:1.35rem}
+#waterfall-view .water-step-wrap:nth-child(3){margin-top:2.7rem}
+#waterfall-view .water-step-wrap:nth-child(4){margin-top:4.05rem}
+#waterfall-view .water-step-wrap:nth-child(5){margin-top:5.4rem}
+#waterfall-view .water-step{height:auto;min-height:0;padding:.75rem .2rem 0 .7rem;border-top-width:2px}
+#waterfall-view .water-step-description{min-height:0;margin:.7rem 0;color:var(--muted);font-size:.9rem}
+#waterfall-view .water-step>small{margin-top:.65rem;padding-top:.55rem}
+#waterfall-view .water-arrow{right:-1.15rem;top:auto;bottom:-1.2rem;width:1rem;height:1rem;display:grid;place-items:center;animation:waterfall-flow 1.8s ease-in-out infinite}
+#waterfall-view .water-arrow::before{content:"↘";font-size:1.15rem}
+@keyframes waterfall-flow{0%,100%{translate:0 0;opacity:.6}50%{translate:.12rem .12rem;opacity:1}}
+@media(max-width:68rem){
+ #waterfall-view .waterfall-flow{grid-template-columns:minmax(0,1fr);gap:0;max-width:50rem}
+ #waterfall-view .water-step-wrap:nth-child(n){margin:0 0 0 clamp(0rem,calc((var(--phase-index,0))*1rem),4rem)}
+ #waterfall-view .water-step-wrap{padding:0}
+ #waterfall-view .water-step{padding:.85rem .2rem .8rem .8rem;border-top:0;border-left:2px solid var(--line)}
+ #waterfall-view .water-step-wrap.is-current .water-step{border-left-color:var(--teal)}
+ #waterfall-view .water-step-description{margin:.5rem 0}
+ #waterfall-view .water-arrow{right:1.1rem;bottom:-.65rem;top:auto;width:1rem;height:1rem}
+ #waterfall-view .water-arrow::before{content:"↓";font-size:1.1rem}
+ #waterfall-view .water-step-wrap:last-child .water-step{padding-bottom:0}
+}
+@media(max-width:44rem){
+ #waterfall-view .waterfall-intro{font-size:.9rem}
+ #waterfall-view .waterfall-flow{gap:.15rem}
+ #waterfall-view .water-step-wrap:nth-child(n){margin-left:calc(var(--phase-index,0)*.55rem)}
+ #waterfall-view .water-step{padding-right:.2rem}
+ #waterfall-view .water-step-description{font-size:.91rem}
+}
+@media(prefers-reduced-motion:reduce){#waterfall-view .water-arrow{animation:none}}
