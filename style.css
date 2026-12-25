@@ -690,16 +690,16 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
   #business-briefs .project-left{border-right:1px solid var(--line);border-bottom:0}
 }
 @container (min-width:58rem){
-  #business-briefs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #business-briefs .project-case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  #business-briefs{grid-template-columns:minmax(0,1fr)}
+  #business-briefs .project-case{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto}
+  #business-briefs .project-left{border-right:1px solid var(--line);border-bottom:0}
   #business-briefs .project-left,#business-briefs .project-right{padding:clamp(1.2rem,2vw,2rem)}
-  #business-briefs .more-projects-card{flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;min-height:17rem;padding:clamp(1.6rem,3vw,3rem);background:var(--band)}
-  #business-briefs .more-projects-count{font-size:clamp(3.5rem,6vw,5.5rem)}
-  #business-briefs .more-projects-copy{flex:none}
-  #business-briefs .more-projects-icon{position:absolute;top:1.4rem;right:1.4rem;width:2.4rem;height:2.4rem;border:1px solid var(--line);border-radius:50%}
-  #business-briefs .less-projects-button{align-self:stretch;justify-self:stretch;justify-content:center;flex-direction:column;gap:.7rem;min-height:8rem;background:var(--band);border-radius:1rem}
-  #business-briefs .local-project-extra>.less-projects-button{grid-column:1/-1;min-height:4rem;flex-direction:row}
-  #business-briefs>.project-case:last-child:nth-child(odd){grid-column:1/-1}
+  #business-briefs .more-projects-card{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(1rem,3vw,2rem);min-height:8rem;padding:clamp(1.3rem,2.5vw,2rem);background:var(--band)}
+  #business-briefs .more-projects-count{font-size:clamp(3rem,5vw,4.4rem)}
+  #business-briefs .more-projects-copy{flex:1}
+  #business-briefs .more-projects-icon{position:static;width:2.4rem;height:2.4rem;border:1px solid var(--line);border-radius:50%}
+  #business-briefs .less-projects-button{align-self:stretch;justify-self:stretch;justify-content:center;flex-direction:row;gap:.7rem;min-height:3.5rem;background:transparent;border-radius:.65rem}
+  #business-briefs .local-project-extra>.less-projects-button{grid-column:1/-1;min-height:3.5rem;flex-direction:row}
 }
 @media(max-width:25rem){
   #business-briefs .project-left,#business-briefs .project-right{padding:1rem}
