@@ -818,3 +818,18 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
  #waterfall-view .water-step-description{font-size:.91rem}
 }
 @media(prefers-reduced-motion:reduce){#waterfall-view .water-arrow{animation:none}}
+
+/* Tablet Waterfall sequence remains horizontal like desktop */
+@media(min-width:44.01rem) and (max-width:68rem){
+ #waterfall-view .waterfall-flow{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(8.25rem,14.8vw,10rem);grid-auto-rows:1fr;align-items:stretch;justify-content:start;gap:.65rem;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:1rem .4rem .8rem;margin:0;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin}
+ #waterfall-view .water-step-wrap{min-width:0;scroll-snap-align:start;margin-top:calc(var(--phase-index,0)*.85rem)!important}
+ #waterfall-view .water-step{height:auto;min-height:0;padding:.65rem .35rem 0 .55rem}
+ #waterfall-view .water-step-heading{grid-template-columns:1rem 1.15rem minmax(0,1fr);gap:.3rem}
+ #waterfall-view .water-step-heading .water-step-icon .ico{width:1rem;height:1rem}
+ #waterfall-view .water-step-heading>b{font-size:.82rem}
+ #waterfall-view .water-step-description{font-size:.8rem;line-height:1.45;min-height:0}
+ #waterfall-view .water-step>small{font-size:.69rem}
+ #waterfall-view .water-arrow{right:-.55rem;bottom:-.95rem;top:auto}
+ #waterfall-view .water-arrow::before{content:"→";font-size:1rem}
+ #waterfall-view .waterfall-flow:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+}
