@@ -760,3 +760,26 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
 @media(max-width:68rem){#waterfall-view .waterfall-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.2rem}#waterfall-view .water-step{padding:1rem}#waterfall-view .water-arrow{right:-.85rem}}
 @media(max-width:44rem){#waterfall-view .waterfall-flow{grid-template-columns:minmax(0,1fr);gap:0}#waterfall-view .water-step-wrap{display:grid;grid-template-columns:minmax(0,1fr) 1.5rem;align-items:stretch;border-bottom:1px solid var(--line)}#waterfall-view .water-step{padding:1rem .15rem;border-top:0}#waterfall-view .water-step-wrap.is-current .water-step{padding-left:.75rem;border-left:2px solid var(--teal)}#waterfall-view .water-step-description{font-size:.94rem}#waterfall-view .water-arrow{position:static;align-self:center;justify-self:center;display:grid;place-items:center;transform:none}#waterfall-view .water-step-wrap:nth-last-child(1){border-bottom:0}}
 @media(prefers-reduced-motion:reduce){#waterfall-view .water-step{transition:none}}
+
+/* Sequential Waterfall roadmap */
+#waterfall-view .waterfall-intro{max-width:54rem;margin:.2rem 0 1.35rem;color:var(--muted);font-size:.97rem;line-height:1.55}
+#waterfall-view .waterfall-flow{align-items:stretch}
+#waterfall-view .water-step-wrap{min-width:0}
+#waterfall-view .water-step{gap:0}
+#waterfall-view .water-step-wrap.is-current .water-step{border-top-color:var(--teal)}
+#waterfall-view .water-arrow{font-size:0;right:-.8rem;top:1.45rem;z-index:2;color:var(--teal);transform:none}
+#waterfall-view .water-arrow::before{content:"→";font-size:1.15rem;line-height:1}
+#waterfall-view .water-step-description{min-height:7.6em}
+#waterfall-view .water-step>small{margin-top:1rem}
+#waterfall-view .water-step:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#waterfall-view .process-switch button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:68rem){
+ #waterfall-view .water-step-description{min-height:0}
+ #waterfall-view .water-arrow{right:-.85rem}
+}
+@media(max-width:44rem){
+ #waterfall-view .water-step-description{margin:.55rem 0 .7rem}
+ #waterfall-view .water-step>small{margin-top:.2rem}
+ #waterfall-view .water-arrow::before{content:"↓";font-size:1.1rem}
+ #waterfall-view .water-arrow{top:auto;right:auto;width:1rem;height:1rem}
+}

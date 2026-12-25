@@ -349,11 +349,11 @@ showSdlc(0);
 new ResizeObserver(buildCycleGeometry).observe(cyclePath);
 buildCycleGeometry();
 const waterStages=[
-  ['Requirements','Agree on goals, users, scope, and acceptance criteria.','A reviewed requirements brief'],
-  ['Design','Plan the experience, components, data, and architecture.','A reviewed design and technical plan'],
-  ['Implementation','Build the agreed solution in structured, manageable parts.','A complete implementation'],
-  ['Verification','Check the work against requirements, usability, and quality expectations.','A reviewed, corrected release candidate'],
-  ['Release','Prepare the finished product and make it available to its intended users.','A documented release']
+  ['Requirements','Document business goals, users, scope, constraints, and acceptance criteria. Confirm what the software must do before design begins.','Approved requirements and project scope'],
+  ['Design','Turn approved requirements into a system architecture, data model, interface plan, and implementation specification. Review the design before coding.','Approved design and technical specification'],
+  ['Implementation','Build and integrate the software according to the approved design. Record code decisions and verify individual components.','Integrated software and unit test results'],
+  ['Verification','Test the complete system against requirements and user workflows. Resolve defects and confirm acceptance before release.','Test report and release approval'],
+  ['Operation & Maintenance','Deploy the approved product, monitor its operation, fix defects, and assess requested changes through documented review.','Production release and maintenance plan']
 ];
 const waterHost=$('#waterfall-flow');
 function showWaterfall(i){waterIndex=(i+waterStages.length)%waterStages.length;waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,j)=>{wrap.classList.toggle('is-current',j===waterIndex);const b=$('button',wrap);b.setAttribute('aria-pressed',String(j===waterIndex))})}
