@@ -731,3 +731,32 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
   #business-briefs .screenshot-area{aspect-ratio:2/1}
   #business-briefs .business-photos .photo-frame{aspect-ratio:3/2}
 }
+
+/* Waterfall phases with complete descriptions */
+.process-switch{background:transparent;border:0;padding:0;border-radius:0;gap:1.25rem}
+.process-switch button{padding:.65rem .1rem;border-radius:0}
+.process-switch button[aria-selected=true]{background:transparent;color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
+#waterfall-view .motion-controls{display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:0;margin:0 0 1rem;border:0;border-radius:0;background:transparent;box-shadow:none}
+#waterfall-view .motion-state{margin-right:auto;color:var(--muted)}
+#waterfall-view .motion-controls button{min-width:0;padding:.45rem .15rem;border:0;border-radius:0;background:transparent;color:var(--teal);box-shadow:none}
+#waterfall-view .motion-controls button:hover{background:transparent;color:var(--fg);text-decoration:underline}
+#waterfall-view .motion-controls button:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+#waterfall-view .waterfall-layout{display:block}
+#waterfall-view .waterfall-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.65rem,1.4vw,1.2rem);align-items:stretch}
+#waterfall-view .water-step-wrap,#waterfall-view .water-step-wrap:nth-child(even){padding:0}
+#waterfall-view .water-step{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;min-height:0;padding:1rem .8rem;border:0;border-top:2px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--fg);text-align:left;transition:border-color .2s}
+#waterfall-view .water-step:hover,#waterfall-view .water-step[aria-pressed=true]{border-color:var(--teal);background:transparent;box-shadow:none;transform:none}
+#waterfall-view .water-step-heading{display:grid;grid-template-columns:1.35rem 1.5rem 1fr;align-items:center;gap:.45rem;min-height:2.2rem}
+#waterfall-view .water-step-heading .water-step-icon{display:grid;place-items:center;color:var(--teal);font-style:normal}
+#waterfall-view .water-step-heading .water-step-icon .ico{width:1.15rem;height:1.15rem}
+#waterfall-view .water-step-heading .water-step-index{font-size:.73rem;color:var(--muted)}
+#waterfall-view .water-step-heading>b{font-size:.93rem;line-height:1.3;margin:0;overflow-wrap:anywhere}
+#waterfall-view .water-step-description{margin:.65rem 0 .8rem;color:var(--muted);font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+#waterfall-view .water-step>small{display:block;margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;line-height:1.45}
+#waterfall-view .water-step>small b{color:var(--teal);font-weight:600}
+#waterfall-view .water-step .phase-buddy{top:-.7rem;right:-.4rem}
+#waterfall-view .water-arrow{right:-.65rem;top:1.35rem;color:var(--teal)}
+#waterfall-view .waterfall-detail,#waterfall-view .waterfall-note{display:none}
+@media(max-width:68rem){#waterfall-view .waterfall-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.2rem}#waterfall-view .water-step{padding:1rem}#waterfall-view .water-arrow{right:-.85rem}}
+@media(max-width:44rem){#waterfall-view .waterfall-flow{grid-template-columns:minmax(0,1fr);gap:0}#waterfall-view .water-step-wrap{display:grid;grid-template-columns:minmax(0,1fr) 1.5rem;align-items:stretch;border-bottom:1px solid var(--line)}#waterfall-view .water-step{padding:1rem .15rem;border-top:0}#waterfall-view .water-step-wrap.is-current .water-step{padding-left:.75rem;border-left:2px solid var(--teal)}#waterfall-view .water-step-description{font-size:.94rem}#waterfall-view .water-arrow{position:static;align-self:center;justify-self:center;display:grid;place-items:center;transform:none}#waterfall-view .water-step-wrap:nth-last-child(1){border-bottom:0}}
+@media(prefers-reduced-motion:reduce){#waterfall-view .water-step{transition:none}}

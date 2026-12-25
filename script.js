@@ -355,10 +355,17 @@ const waterStages=[
   ['Verification','Check the work against requirements, usability, and quality expectations.','A reviewed, corrected release candidate'],
   ['Release','Prepare the finished product and make it available to its intended users.','A documented release']
 ];
-const waterHost=$('#waterfall-flow'), waterDetail=$('#waterfall-detail');
-function showWaterfall(i,announce=false){waterIndex=(i+waterStages.length)%waterStages.length;const [title,body,deliverable]=waterStages[waterIndex];waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,j)=>{wrap.classList.toggle('is-current',j===waterIndex);const b=$('button',wrap);b.setAttribute('aria-pressed',String(j===waterIndex))});waterDetail.setAttribute('aria-live',announce?'polite':'off');waterDetail.innerHTML=`<span class="detail-kicker">PHASE 0${waterIndex+1} · ${esc(title)}</span><p>${esc(body)}</p><b>Review output: ${esc(deliverable)}</b>`}
+const waterHost=$('#waterfall-flow');
+function showWaterfall(i){waterIndex=(i+waterStages.length)%waterStages.length;waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,j)=>{wrap.classList.toggle('is-current',j===waterIndex);const b=$('button',wrap);b.setAttribute('aria-pressed',String(j===waterIndex))})}
 waterHost.innerHTML=waterStages.map((s,i)=>`<div class="water-step-wrap"><button type="button" class="water-step" aria-pressed="false" aria-label="${esc(s[0])}. ${esc(s[1])} Review output: ${esc(s[2])}"><span class="phase-buddy" aria-hidden="true"><i></i><i></i></span><i>${ico(['search','layers','code','check','cloud'][i])}</i><span>0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[2])}</small></button>${i<waterStages.length-1?'<span class="water-arrow" aria-hidden="true">↓</span>':''}</div>`).join('');
-waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i,true)));showWaterfall(0);
+waterHost.querySelectorAll('.water-step-wrap').forEach((wrap,i)=>{
+  const stage=waterStages[i],button=wrap.querySelector('button'),output=button.querySelector('small');
+  const description=document.createElement('p');description.className='water-step-description';description.textContent=stage[1];
+  const label=document.createElement('b');label.textContent='Review output';
+  output.replaceChildren(label,document.createTextNode(' '+stage[2]));
+  button.insertBefore(description,output);
+});
+waterHost.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>showWaterfall(i)));showWaterfall(0);
 const processTabs=$$('.process-switch button'), processViews=$$('.process-view');
 function activeProcess(){return $('#waterfall-tab').getAttribute('aria-selected')==='true'?'waterfall':'sdlc'}
 function stopProcessTimers(){cancelAnimationFrame(motionTimers.sdlc);clearInterval(motionTimers.waterfall);motionTimers.sdlc=null;motionTimers.waterfall=null}
