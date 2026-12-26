@@ -23,7 +23,7 @@ A responsive portfolio website showcasing Joemer Inao's web development work, fr
 - CSS3
 - JavaScript
 
-The site uses GitHub Pages for hosting. It also loads Fira Sans and technology icons from external services.
+The site uses GitHub Pages for hosting. It also loads Alegreya Sans and technology icons from external services.
 
 ## Run Locally
 

@@ -60,18 +60,6 @@ const CONFIG = {
       problem: 'Paper job cards make it difficult to check repair status and parts used.',
       solution: 'A digital job register records service requests, parts, and repair status.',
       proof: 'A demo could move a repair from inspection to completed and show its parts record.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Harvest Link Produce Cooperative', client: "Rosa Villanueva", address: "5 Harvest Road, Iloilo Province", status: 'Ongoing', tags: ["Python", "PostgreSQL"], icon: "db", feedback: '', sampleFeedback: "The collection summary helps me review how much produce each member delivered.", location: 'Iloilo Province', software: 'Produce Collection Ledger', timeline: '4 months',
-      problem: 'Cooperative staff reconcile produce deliveries and member quantities by hand.',
-      solution: 'A collection ledger records each delivery and summarizes quantities by member and crop.',
-      proof: 'A demo could record two deliveries and generate a matching collection summary.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Harborview Boarding House', client: "Ben Garcia", address: "18 Harbor Road, Cebu Province", status: 'Ongoing', tags: ["Laravel", "MySQL"], icon: "layers", feedback: '', sampleFeedback: "I can check room availability and review recorded rent payments from the same screen.", location: 'Cebu Province', software: 'Rent and Room Ledger', timeline: '3 months',
-      problem: 'Separate notebooks make room availability and rent balances difficult to review.',
-      solution: 'A room ledger tracks occupancy, payment entries, and outstanding balances.',
-      proof: 'A demo could record a rent payment and show the updated balance.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Sunrise Print and Copy Shop', client: "Nina Flores", address: "7 Print Lane, San Carlos City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "code", feedback: '', sampleFeedback: "The print queue makes it easier to check job specifications and promised pickup times.", location: 'San Carlos City', software: 'Print Queue Manager', timeline: '2 months',
-      problem: 'Staff lose track of print specifications and pickup times during busy periods.',
-      solution: 'A queue records job specifications, deadlines, and completion status.',
-      proof: 'A demo could create a print job and mark it ready for pickup.' }
   ],
   projects: [
     { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
@@ -222,7 +210,7 @@ localHost.innerHTML=localProjects.slice(0,localLimit).map((p,i)=>renderProject(p
 if(extraCount){
   localHost.insertAdjacentHTML('beforeend', `
     <button class="more-projects-card" type="button" aria-expanded="false" aria-controls="additional-local-projects">
-      <span class="more-projects-count">${extraCount>=5?extraCount+"+":extraCount}</span>
+      <span class="more-projects-count">${extraCount}+</span>
       <span class="more-projects-copy"><strong>More local projects</strong><small>Explore ${extraCount} additional projects</small></span>
       <span class="more-projects-icon" aria-hidden="true">${ico('down')}</span>
     </button>
