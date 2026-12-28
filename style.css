@@ -833,3 +833,10 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
  #waterfall-view .water-arrow::before{content:"→";font-size:1rem}
  #waterfall-view .waterfall-flow:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 }
+
+/* Local business cards */
+.project-right .solution-heading{font-size:1.15rem;line-height:1.35;font-weight:700;color:var(--fg);margin:0 0 .9rem}
+.project-links a,.project-links .project-soon{display:inline-flex;align-items:center;gap:.4rem}
+#business-briefs .project-links a,#business-briefs .project-soon{padding:.2rem 0;border:0;background:none;font:inherit;font-size:.85rem;font-weight:500;color:var(--teal);cursor:pointer}
+#business-briefs .project-links a:hover,#business-briefs .project-soon:hover{text-decoration:underline;text-underline-offset:.25em}
+#business-briefs .project-soon .ico{width:.95rem;height:.95rem}

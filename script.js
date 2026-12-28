@@ -33,33 +33,24 @@ const CONFIG = {
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
-  // Editable briefs. Examples are fictional. For real work, set sample: false,
-  // replace all fields with verified details, and optionally add a public proofUrl.
-  // Replace sampleFeedback with an approved quote in feedback for real projects.
-  // Use client names, photos, quotes and evidence only with permission.
-  // Add images under assets/projects/local-business/ and enter their relative
-  // paths in image, businessPhoto and ownerPhoto. Add live/code URLs after deployment.
+  // Concept projects (not client work). Add a screenshot under
+  // assets/projects/local-business/ and set image; add live/code URLs when ready.
   businessBriefs: [
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Bayan Basket Sari-sari Store', client: "Maria Santos", address: "12 Market Lane, Negros Occidental", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "code", feedback: '', sampleFeedback: "I can check what sold today and see which items need restocking before I place an order.", location: 'Negros Occidental', software: 'Stock and Sales Tracker', timeline: '3 months',
+    { image: '', live: '', code: '', business: 'Sari-sari store', status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "code", software: 'Stock and Sales Tracker',
       problem: 'Handwritten sales and stock records make it hard to spot low inventory.',
-      solution: 'A simple sales log updates stock levels and flags items for reorder.',
-      proof: 'A future demo could show a sale reducing stock and a low-stock report.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Spinwell Laundry Shop', client: "Paolo Reyes", address: "24 Riverside Road, Cebu City", status: 'Ongoing', tags: ["React", "Node.js"], icon: "layers", feedback: '', sampleFeedback: "The order board helps me see which laundry bags are ready and which customers are still waiting.", location: 'Cebu City', software: 'Laundry Order Desk', timeline: '2 months',
+      solution: 'A simple sales log updates stock levels and flags items for reorder.' },
+    { image: '', live: '', code: '', business: 'Laundry shop', status: 'Ongoing', tags: ["React", "Node.js"], icon: "layers", software: 'Laundry Order Desk',
       problem: 'Staff track customer orders on paper and may miss pickup updates.',
-      solution: 'A shared order board records items, status, and pickup dates.',
-      proof: 'A future demo could show an order moving from received to ready for pickup.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Mesa Route Food Kitchen', client: "Ana Cruz", address: "8 Kitchen Street, Iloilo City", status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "layers", feedback: '', sampleFeedback: "I can review orders from the day in one place when I close the kitchen.", location: 'Iloilo City', software: 'Order Management Dashboard', timeline: '3 months',
+      solution: 'A shared order board records items, status, and pickup dates.' },
+    { image: '', live: '', code: '', business: 'Food kitchen', status: 'Ongoing', tags: ["JavaScript", "PHP"], icon: "layers", software: 'Order Management Dashboard',
       problem: 'Orders from different channels are difficult to reconcile at closing time.',
-      solution: 'A central order register groups orders by status and summarizes daily sales.',
-      proof: 'A future demo could show a daily summary reconciled against recorded orders.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Clearwell Water Station', client: "Liza Mendoza", address: "16 Station Road, Dumaguete City", status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "db", feedback: '', sampleFeedback: "Seeing delivery areas and container returns together helps me plan the next route.", location: 'Dumaguete City', software: 'Refill Delivery Scheduler', timeline: '2 months',
+      solution: 'A central order register groups orders by status and summarizes daily sales.' },
+    { image: '', live: '', code: '', business: 'Water refilling station', status: 'Ongoing', tags: ["JavaScript", "MySQL"], icon: "db", software: 'Refill Delivery Scheduler',
       problem: 'Delivery requests arrive through calls and messages, making routes and returnable containers hard to track.',
-      solution: 'A delivery board groups requests by area and records container returns.',
-      proof: 'A demo could schedule a delivery and update the outstanding container count.' },
-    { sample: true, image: '', businessPhoto: '', ownerPhoto: '', live: '', code: '', business: 'Roadside Moto Repair', client: "Carlo Navarro", address: "31 Service Road, Bacolod City", status: 'Ongoing', tags: ["React", "MySQL"], icon: "code", feedback: '', sampleFeedback: "I can look up a repair and explain its current status to a customer more easily.", location: 'Bacolod City', software: 'Repair Job Register', timeline: '3 months',
+      solution: 'A delivery board groups requests by area and records container returns.' },
+    { image: '', live: '', code: '', business: 'Motorcycle repair shop', status: 'Ongoing', tags: ["React", "MySQL"], icon: "code", software: 'Repair Job Register',
       problem: 'Paper job cards make it difficult to check repair status and parts used.',
-      solution: 'A digital job register records service requests, parts, and repair status.',
-      proof: 'A demo could move a repair from inspection to completed and show its parts record.' },
+      solution: 'A digital job register records service requests, parts, and repair status.' },
   ],
   projects: [
     { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
@@ -155,22 +146,8 @@ function renderProject(p, i, local=false) {
   const title=local?p.software:p.title;
   const icon=local?(p.icon || 'code'):['check','cycle','layers'][i%3];
   const feedbackHtml=local ? '<details class="project-feedback"><summary>Client &amp; Visitor&#39;s feedback</summary>' +
-    '<form class="feedback-form" data-project-index="'+i+'"><label>Client &amp; Visitor&#39;s shared experience<textarea required maxlength="1000" name="feedback"></textarea></label>' +
+    '<form class="feedback-form" data-project-index="'+i+'"><label>Share your thoughts on this concept<textarea required maxlength="1000" name="feedback"></textarea></label>' +
     '<button type="submit">Open email draft</button></form></details>' : '';
-  const info=local ? `
-    <dl class="client-details">
-      <div><dt>Business</dt><dd>${esc(p.business)}</dd></div>
-      <div><dt>Client</dt><dd>${esc(p.client)}</dd></div>
-      <div><dt>Address</dt><dd>${esc(p.address)}</dd></div>
-      <div><dt>Development</dt><dd>${esc(p.timeline)}${p.sample?' estimated':''}</dd></div>
-    </dl>
-    <div class="business-photos" aria-label="Business and owner photos">
-      <figure>${renderPhoto(p.businessPhoto,'Business photo',p.business+' premises','cam')}<figcaption>Business</figcaption></figure>
-      <figure>${renderPhoto(p.ownerPhoto,'Owner photo',p.client+' portrait','user')}<figcaption>Owner</figcaption></figure>
-    </div>` : '';
-  const ownerQuote=local ? (p.sample?p.sampleFeedback:p.feedback) : '';
-  const ownerPerspective=ownerQuote ? '<figure class="owner-perspective"><blockquote>“'+esc(ownerQuote)+'”</blockquote><figcaption>'+
-    (p.sample?'Illustrative owner perspective':'Owner feedback')+' · '+esc(p.client)+'</figcaption></figure>' : '';
   const visual=p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(title)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
   const steps=!local && p.steps ? `
     <div class="project-flow" aria-label="Solution steps">${p.steps.map(s=>`
@@ -181,22 +158,22 @@ function renderProject(p, i, local=false) {
     </div>` : '';
   const screenshot=local ? `<div class="project-visual screenshot-area">${renderPhoto(p.image,'Website screenshot',title+' website screenshot','code')}</div>` :
     `<div class="project-visual">${visual}<span class="project-glyph" ${p.image?'hidden':''} aria-hidden="true">${ico(icon)}</span></div>`;
-  const action=(url,label,symbol)=>url ? `<a href="${esc(url)}">${ico(symbol)} ${label}</a>` :
+  const action=(url,label,symbol)=>url ? `<a href="${esc(url)}">${ico(symbol)} ${label}</a>` : local ? `<button type="button" class="project-soon">${ico(symbol)} <span>${label}</span></button>` :
     `<span class="project-link-pending" aria-disabled="true">${ico(symbol)} ${label} · pending</span>`;
   return `<article class="project-case">
     <div class="project-left">
       ${screenshot}
       <div class="project-title-row"><h4>${esc(title)}</h4><span class="project-state" data-status="${esc(String(p.status).toLowerCase())}"><i class="status-track" aria-hidden="true"></i>${esc(p.status)}</span></div>
-      <p class="project-summary">${esc(local?(p.sample?"Software concept for "+p.business:"Software developed for "+p.business):p.text)}</p>
+      <p class="project-summary">${esc(local?"Software for a "+p.business.toLowerCase():p.text)}</p>
       <div class="project-tech" aria-label="Technology stack">${renderStack(p.tags)}</div>
       <div class="project-links">${action(live,'Live preview','ext')}${action(code,'Source code','code')}
         ${proof?`<a href="${esc(proof)}">Project evidence ${ico('ext')}</a>`:''}</div>
     </div>
     <div class="project-right">
-      ${local?'<p class="sample-note">'+(p.sample?'Business problem and proposed solution':'Business problem and software solution')+'</p>':''}
+      ${local?'<h4 class="solution-heading">Business problem and proposed solution</h4>':''}
       <h5>Problem</h5><p class="project-problem">${esc(p.problem)}</p>
       <h5>Solution</h5><p class="project-solution">${esc(local?p.solution:p.why)}</p>
-      ${steps}${info}${ownerPerspective}${feedbackHtml}
+      ${steps}${feedbackHtml}
     </div>
   </article>`;
 }
@@ -228,12 +205,21 @@ if(extraCount){
     more.hidden=open;
     heading.textContent=open?'Additional local projects':'More local projects';
     caption.textContent=open?'Scroll to the end to show fewer':'Explore '+extraCount+' additional projects';
-    if(open)extra.querySelector('.project-feedback summary')?.focus({preventScroll:true});
+    if(open)$('.less-projects-button',extra).focus({preventScroll:true});
     if(returnFocus)more.focus();
   }
   more.addEventListener('click',()=>setLocalExpanded(more.getAttribute('aria-expanded')!=='true'));
   $('.less-projects-button',extra).addEventListener('click',()=>setLocalExpanded(false,true));
 }
+document.addEventListener('click',event=>{
+  const button=event.target.closest('.project-soon');
+  if(!button)return;
+  const text=$('span',button), label=button.dataset.label || text.textContent;
+  button.dataset.label=label;
+  text.textContent=label+': coming soon';
+  clearTimeout(button.resetTimer);
+  button.resetTimer=setTimeout(()=>text.textContent=label,2000);
+});
 document.addEventListener('submit',event=>{
   const form=event.target.closest('.feedback-form');
   if(!form)return;
@@ -242,7 +228,7 @@ document.addEventListener('submit',event=>{
   const message=form.elements.feedback.value.trim();
   if(!b || !message)return;
   const subject='Software Feedback: '+b.software;
-  const body='Business: '+b.business+'\nSoftware: '+b.software+'\n\nClient & Visitor\'s shared experience:\n'+message;
+  const body='Concept: '+b.software+' ('+b.business+')\n\nFeedback:\n'+message;
   window.location.href='mailto:'+CONFIG.contact.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 
