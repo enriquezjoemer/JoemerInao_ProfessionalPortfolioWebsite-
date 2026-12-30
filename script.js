@@ -53,8 +53,10 @@ const CONFIG = {
       solution: 'A digital job register records service requests, parts, and repair status.' },
   ],
   projects: [
+    { id: 'barangay', selected: true, title: 'Barangay Management System - Brgy. Sangke', text: 'A system to keep resident records, certificate requests and community reports organized for barangay staff.', tags: ['PHP', 'Laravel', 'MySQL'], live:'', code:'', status: 'Ongoing', audience: 'Barangay Sangke officials and staff', why: 'One searchable place for resident records, document requests and reports, with staff accounts controlling who can see them.', problem: 'Paper-based records can make it slow to find a resident, prepare a certificate or summarize reports.', steps: [['Register','Resident records','Plan one searchable profile per resident and household.'],['Request','Certificates','Log clearance, residency and indigency requests.'],['Process','Staff review','Check details, then prepare the document.'],['Report','Summaries','Count residents and requests for barangay reporting.']],
+      clientName: '', clientRole: '', clientPhoto: '', businessPhoto: '', quote: '' },
     { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
-    { title: 'TaskFlow Manager', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Ongoing', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
+    { selected: true, title: 'TaskFlow Manager', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Ongoing', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
     { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], live:'', code:'https://github.com/enriquezjoemer/SpendWise-Tracker', status: 'Ongoing', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
   contact: { email: 'joemerinao024@gmail.com', location: 'Brgy. Sangke, Hinoba-an, Negros Occidental, Philippines', github: 'https://github.com/enriquezjoemer', linkedin: 'https://linkedin.com/in/joemer-inao-348a303b6' }
@@ -121,7 +123,7 @@ $('#feat-title').textContent = feat.title;
 $('#feat-text').textContent = feat.text;
 $('#feat-role').innerHTML = `<span class="status-pill">${ico('check')} ${esc(feat.status)}</span><span class="audience-pill">For ${esc(feat.audience)}</span>`;
 $('#feat-tags').innerHTML = feat.tags.map((t,i)=>`<span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${CONFIG.tech.find(x=>x.name.toLowerCase()===t.toLowerCase())?.icon||'javascript/javascript-original'}.svg" alt="" loading="lazy">${esc(t)}</span>`).join('');
-$('#feat-problem-title').textContent = 'Making project evidence easy to find';
+$('#feat-problem-title').textContent = 'From paper records to one organized system';
 $('#feat-problem').textContent = feat.problem;
 $('#feat-flow').innerHTML = feat.steps.map((s,i)=>`<button type="button" class="flow-step" style="--step:${i}" aria-label="${esc(s[0])}: ${esc(s[2])}"><span class="flow-icon">${ico(['spark','code','layers','arrow'][i%4])}</span><span class="flow-index">0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="flow-step-pop">${esc(s[2])}</span>${i<feat.steps.length-1?'<i class="flow-arrow" data-ico="arrow"></i>':''}</button>`).join('');fill();
 $('#feat-outcome').innerHTML = `<b>Why it matters</b><span>${esc(feat.why)}</span>`;
@@ -141,13 +143,28 @@ function renderPhoto(src, label, alt, icon) {
   const image=src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
   return `<div class="photo-frame">${image}<div class="photo-placeholder" ${src?'hidden':''}>${ico(icon)}<span>${esc(label)}</span></div></div>`;
 }
+function feedbackForm(i, kind='projects') {
+  return '<details class="project-feedback"><summary>Client &amp; Visitor&#39;s feedback</summary><form class="feedback-form" data-kind="'+kind+'" data-project-index="'+i+'"><label>Share your thoughts on this project<textarea required maxlength="1000" name="feedback"></textarea></label><button type="submit">Open email draft</button></form></details>';
+}
+function renderCompact(p, i, local=false) {
+  const live=webUrl(p.live), code=webUrl(p.code), title=local?p.software:p.title;
+  return '<article class="mini-card"><h4>'+esc(title)+'</h4><p class="mini-meta">'+esc(local?p.business+', '+p.status.toLowerCase():p.status)+'</p><p>'+esc(local?p.solution:p.text)+'</p><div class="project-tech">'+renderStack(p.tags)+'</div><div class="project-links">'+
+    (live?'<a href="'+esc(live)+'">Live preview</a>':'')+(code?'<a href="'+esc(code)+'">Source code</a>':'')+'</div>'+
+    (local?renderClient(p)+feedbackForm(i,'businessBriefs'):'')+'</article>';
+}
+function renderClient(p, always=false) {
+  if(!always && !p.quote && !p.clientPhoto && !p.businessPhoto) return '';
+  return '<figure class="client-proof"><div class="client-photos">'+
+    renderPhoto(p.clientPhoto,'Client photo',p.clientName||'Client','user')+
+    renderPhoto(p.businessPhoto,'Business photo','Client workplace','briefcase')+'</div>'+
+    (p.quote?'<blockquote>“'+esc(p.quote)+'”</blockquote><figcaption>'+esc([p.clientName,p.clientRole].filter(Boolean).join(', '))+'</figcaption>'
+      :'<figcaption>Client testimonial pending.</figcaption>')+'</figure>';
+}
 function renderProject(p, i, local=false) {
   const live=webUrl(p.live), code=webUrl(p.code), proof=webUrl(p.proofUrl);
   const title=local?p.software:p.title;
   const icon=local?(p.icon || 'code'):['check','cycle','layers'][i%3];
-  const feedbackHtml=local ? '<details class="project-feedback"><summary>Client &amp; Visitor&#39;s feedback</summary>' +
-    '<form class="feedback-form" data-project-index="'+i+'"><label>Share your thoughts on this concept<textarea required maxlength="1000" name="feedback"></textarea></label>' +
-    '<button type="submit">Open email draft</button></form></details>' : '';
+  const feedbackHtml=local ? renderClient(p,true)+feedbackForm(i,'businessBriefs') : '';
   const visual=p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(title)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
   const steps=!local && p.steps ? `
     <div class="project-flow" aria-label="Solution steps">${p.steps.map(s=>`
@@ -173,12 +190,12 @@ function renderProject(p, i, local=false) {
       <h4 class="solution-heading">${local?'Business problem and proposed solution':'Problem Encountered &amp; Proposed Solution'}</h4>
       <h5>Problem</h5><p class="project-problem">${esc(p.problem)}</p>
       <h5>Solution</h5><p class="project-solution">${esc(local?p.solution:p.why)}</p>
-      ${steps}${feedbackHtml}
+      ${steps}${p.id==='barangay'?renderClient(p,true)+'<button type="button" class="btn case-toggle" aria-expanded="false" aria-controls="case-study">View case study</button>'+feedbackForm(i):feedbackHtml}
     </div>
   </article>`;
 }
-$('#project-grid').innerHTML=CONFIG.projects.map((p,i)=>renderProject(p,i)).join('');
-/* Show three local projects initially, with the rest available on request. */
+$('#project-grid').innerHTML=CONFIG.projects.map((p,i)=>p.selected?renderProject(p,i):'').join('');
+$('#personal-more').innerHTML=CONFIG.projects.map((p,i)=>p.selected?'':renderProject(p,i)).join('');
 const localHost=$('#business-briefs');
 const localLimit=3;
 const localProjects=CONFIG.businessBriefs;
@@ -211,6 +228,17 @@ if(extraCount){
   more.addEventListener('click',()=>setLocalExpanded(more.getAttribute('aria-expanded')!=='true'));
   $('.less-projects-button',extra).addEventListener('click',()=>setLocalExpanded(false,true));
 }
+/* Case study opens under the Barangay card */
+const caseStudy=$('#case-study'), caseButton=$('.case-toggle');
+caseButton.closest('.project-case').after(caseStudy);
+function setCase(open){
+  caseStudy.hidden=!open;
+  caseButton.setAttribute('aria-expanded',String(open));
+  caseButton.textContent=open?'Hide case study':'View case study';
+  if(open)caseStudy.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+}
+caseButton.addEventListener('click',()=>setCase(caseStudy.hidden));
+$$('a[href="#case-study"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();setCase(true);}));
 document.addEventListener('click',event=>{
   const button=event.target.closest('.project-soon');
   if(!button)return;
@@ -224,11 +252,12 @@ document.addEventListener('submit',event=>{
   const form=event.target.closest('.feedback-form');
   if(!form)return;
   event.preventDefault();
-  const b=CONFIG.businessBriefs[Number(form.dataset.projectIndex)];
+  const b=CONFIG[form.dataset.kind][Number(form.dataset.projectIndex)];
   const message=form.elements.feedback.value.trim();
   if(!b || !message)return;
-  const subject='Software Feedback: '+b.software;
-  const body='Concept: '+b.software+' ('+b.business+')\n\nFeedback:\n'+message;
+  const name=b.software||b.title;
+  const subject='Software Feedback: '+name;
+  const body='Project: '+name+'\n\nFeedback:\n'+message;
   window.location.href='mailto:'+CONFIG.contact.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 
