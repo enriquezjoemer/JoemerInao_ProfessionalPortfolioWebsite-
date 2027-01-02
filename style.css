@@ -426,19 +426,19 @@ html[data-nav-side=left] main,html[data-nav-side=left] footer{margin-left:4.8rem
   .hero-copy{padding:2rem 0 2.5rem;max-width:none}
   .chip.c1{left:-4%}.chip.c2{right:-4%}
 }
-/* themed cursor: code-style dot + ring that becomes a label pill */
+/* Bracket cursor */
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor label,.has-cursor summary{cursor:none}
 .has-cursor input,.has-cursor textarea{cursor:text}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:300;opacity:0;transition:opacity .2s}
-.cur-on .cur-dot,.cur-on .cur-ring{opacity:1}
-.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--teal);transition:opacity .2s,width .2s,height .2s,margin .2s}
-.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--teal);border-radius:50%;display:grid;place-items:center;transition:opacity .2s,width .3s cubic-bezier(.2,.8,.2,1),height .3s,margin .3s,border-radius .3s,background .25s,scale .2s}
-.cur-ring span{font:500 .68rem/1 "Alegreya Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-fg);opacity:0;white-space:nowrap;transition:opacity .2s}
-.cur-ring.label{width:var(--w);height:32px;margin:-16px 0 0 calc(var(--w)/-2);border-radius:999px;background:var(--teal)}
-.cur-ring.label span{opacity:1}
-.cur-on .cur-dot.hide{opacity:0}
-.cur-ring.down{scale:.82}
+.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:300;opacity:0;width:2.45rem;height:2.45rem;margin:-1.225rem 0 0 -1.225rem;display:flex;align-items:center;justify-content:center;gap:.12rem;border:1px solid var(--teal);border-radius:.7rem;background:var(--bg);box-shadow:0 4px 16px rgb(0 0 0/.13);transition:opacity .2s,width .28s cubic-bezier(.2,.8,.2,1),height .25s,margin .28s,border-radius .25s,background .2s,scale .2s}
+.cur-on .cur-ring{opacity:1}
+.cur-mark{font:700 .9rem/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.07em;color:var(--teal);white-space:nowrap}
+.cur-label{display:none;font:600 .68rem/1 "DM Sans",system-ui,sans-serif;color:var(--teal-fg);white-space:nowrap}
+.cur-ring.label{width:var(--w);height:2.5rem;margin:-1.25rem 0 0 calc(var(--w)/-2);border-radius:999px;background:var(--teal)}
+.cur-ring.label .cur-mark{color:var(--teal-fg)}
+.cur-ring.label .cur-label{display:inline-block}
+.cur-ring.down{scale:.86}
 .cur-ring.text{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.cur-ring{transition:none}}
 
 /* Development cycle */
 .process-view#sdlc-view{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}

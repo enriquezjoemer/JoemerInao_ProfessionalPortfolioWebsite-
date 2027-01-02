@@ -474,12 +474,19 @@ addEventListener('scroll', () => {
 }, { passive: true });
 topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
-/* Themed cursor (fine pointers only): dot + ring that morphs into a label over interactive elements */
+/* Bracket cursor with contextual hover labels on fine pointers */
 if (matchMedia('(pointer: fine)').matches && !reduced) {
   root.classList.add('has-cursor');
-  const dot = document.createElement('div'), ring = document.createElement('div'), lab = document.createElement('span');
-  dot.className = 'cur-dot'; ring.className = 'cur-ring'; ring.append(lab); dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
-  document.body.append(dot, ring);
+  const ring = document.createElement('div');
+  const mark = document.createElement('span');
+  const lab = document.createElement('span');
+  ring.className = 'cur-ring';
+  mark.className = 'cur-mark';
+  lab.className = 'cur-label';
+  mark.textContent = '</>';
+  ring.append(mark, lab);
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.append(ring);
   let mx = 0, my = 0, rx = 0, ry = 0;
   const labelFor = t => {
     if (t.closest('[data-cursor]')) return t.closest('[data-cursor]').dataset.cursor;
@@ -497,18 +504,26 @@ if (matchMedia('(pointer: fine)').matches && !reduced) {
     return '';
   };
   addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY; root.classList.add('cur-on');
-    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    mx = e.clientX;
+    my = e.clientY;
+    root.classList.add('cur-on');
   }, { passive: true });
-  (function loop() { rx += (mx - rx) * .2; ry += (my - ry) * .2; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(loop); })();
+  (function loop() {
+    rx += (mx - rx) * .2;
+    ry += (my - ry) * .2;
+    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+    requestAnimationFrame(loop);
+  })();
   document.addEventListener('pointerover', e => {
     const t = e.target;
     const isText = !!t.closest('input,textarea');
-    ring.classList.toggle('text', isText); dot.classList.toggle('hide', isText);
-    const l = isText ? '' : labelFor(t);
-    ring.classList.toggle('label', !!l);
-    if (l) { lab.textContent = l; ring.style.setProperty('--w', (lab.scrollWidth + 30) + 'px'); }
-    dot.classList.toggle('hide', isText || !!l);
+    ring.classList.toggle('text', isText);
+    const label = isText ? '' : labelFor(t);
+    ring.classList.toggle('label', !!label);
+    if (label) {
+      lab.textContent = label;
+      ring.style.setProperty('--w', (lab.scrollWidth + mark.scrollWidth + 40) + 'px');
+    }
   });
   document.addEventListener('pointerleave', () => root.classList.remove('cur-on'));
   addEventListener('pointerdown', () => ring.classList.add('down'));
