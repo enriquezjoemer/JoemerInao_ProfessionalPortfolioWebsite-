@@ -78,7 +78,7 @@ const safe = fn => { try { fn(); } catch (e) { /* storage may be blocked */ } };
 
 fill();
 /* Editable appearance: light/dark/system plus a saved accent palette */
-const savedMode = localStorage.getItem('theme-mode') || localStorage.getItem('theme') || 'system';
+const savedMode = localStorage.getItem('theme-mode') || localStorage.getItem('theme') || 'light';
 const savedAccent = localStorage.getItem('theme-accent') || 'teal';
 function setMode(mode) {
   const resolved = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
