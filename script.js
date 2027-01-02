@@ -60,7 +60,7 @@ const CONFIG = {
   ],
   projects: [
     { id: 'barangay', selected: true, title: 'Barangay Management System - Brgy. Sangke', text: 'A system to keep resident records, certificate requests and community reports organized for barangay staff.', tags: ['PHP', 'Laravel', 'MySQL'], live:'', code:'', status: 'Ongoing', audience: 'Barangay Sangke officials and staff', why: 'One searchable place for resident records, document requests and reports, with staff accounts controlling who can see them.', caseTitle: 'From paper records to one organized system', problem: 'Paper-based records can make it slow to find a resident, prepare a certificate or summarize reports.', steps: [['Register','Resident records','Plan one searchable profile per resident and household.'],['Request','Certificates','Log clearance, residency and indigency requests.'],['Process','Staff review','Check details, then prepare the document.'],['Report','Summaries','Count residents and requests for barangay reporting.']] },
-    { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
+    { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png?v=3', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
     { id: 'taskflow', selected: true, title: 'TaskFlow Manager', caseTitle: 'From scattered notes to one clear task list', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Ongoing', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
     { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], live:'', code:'https://github.com/enriquezjoemer/SpendWise-Tracker', status: 'Ongoing', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
@@ -524,3 +524,52 @@ if (heroEl && !reduced && matchMedia('(pointer: fine)').matches) {
     heroEl.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
   });
 }
+
+/* Hero: the portrait falls into the introduction with a single left-to-right flip */
+(()=>{
+  const hx=$('.hx'); if(!hx) return;
+  const card=$('.hx-card',hx), from=$('.hx-slot-a',hx), to=$('.hx-slot-b',hx);
+  const roomy=matchMedia('(min-width:1000px) and (min-height:640px) and (orientation:landscape)');
+  const clamp=v=>Math.min(1,Math.max(0,v));
+  const ease=t=>(1-Math.cos(Math.PI*t))/2;
+  let pinned=false, top=0, queued=false, now=0, width=0, spin=0, stamp=0;
+  const target=()=>clamp((top-hx.getBoundingClientRect().top)/(to.offsetTop-from.offsetTop));
+  function draw(time){
+    queued=false;
+    const step=stamp&&time?Math.min(time-stamp,50):16;
+    stamp=time||0;
+    if(reduced) now=target()>.5?1:0;
+    else { const goal=target(); now+=(goal-now)*.22; if(Math.abs(goal-now)<.001) now=goal; else queue(); }
+    // the flip has its own timing, so it always finishes and never rests edge-on
+    const side=now>.35?1:0;
+    if(reduced) spin=side;
+    else if(spin!==side){ spin=side?Math.min(1,spin+step/800):Math.max(0,spin-step/800); queue(); }
+    if(!queued) stamp=0;
+    const turn=reduced?0:180*ease(spin);
+    // both slots are the same size and centred, so the only travel is straight down
+    const x=from.offsetLeft-(pinned?from.offsetWidth/2:0);
+    const y=from.offsetTop+(to.offsetTop-from.offsetTop)*now;
+    card.style.width=from.offsetWidth+'px';
+    card.style.transform=`translate3d(${x}px,${y}px,0) rotateY(${turn}deg)`;
+  }
+  function queue(){ if(!queued){queued=true;requestAnimationFrame(draw);} }
+  function setup(){
+    const header=$('.header');
+    top=header&&['sticky','fixed'].includes(getComputedStyle(header).position)?header.offsetHeight:0;
+    hx.style.setProperty('--hx-top',top+'px');
+    pinned=roomy.matches;
+    hx.classList.toggle('hx-pin',pinned);
+    card.removeAttribute('style');
+    from.style.marginBottom='';
+    // on phones and tablets, start the landing spot just below the first screen
+    if(!pinned) from.style.marginBottom=Math.max(0,innerHeight-top-from.offsetTop-from.offsetHeight-20)+'px';
+    width=innerWidth;
+    now=target();
+    spin=now>.35?1:0;
+    draw();
+  }
+  addEventListener('scroll',queue,{passive:true});
+  // phone address bars change the height while scrolling, so only rebuild when it matters
+  addEventListener('resize',()=>{ if(innerWidth!==width||pinned) setup(); else queue(); });
+  setup();
+})();
