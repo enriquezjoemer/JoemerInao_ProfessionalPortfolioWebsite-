@@ -31,6 +31,7 @@ const CONFIG = {
     { group: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Bootstrap'] },
     { group: 'Backend', items: ['Node.js', 'Express', 'Python', 'Django', 'PHP', 'Laravel'] },
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
+    { group: 'AI tools and APIs', items: ['OpenAI API', 'Gemini API', 'Claude API', 'GitHub Copilot', 'Vercel AI SDK'] },
     { group: 'Tools and deployment', items: ['Git and GitHub', 'VS Code', 'Vercel', 'Netlify'] }
   ],
   // Local business projects. Fill in the details below when you finish a real project,
@@ -60,7 +61,7 @@ const CONFIG = {
   ],
   projects: [
     { id: 'barangay', selected: true, title: 'Barangay Management System - Brgy. Sangke', text: 'A system to keep resident records, certificate requests and community reports organized for barangay staff.', tags: ['PHP', 'Laravel', 'MySQL'], live:'', code:'', status: 'Ongoing', audience: 'Barangay Sangke officials and staff', why: 'One searchable place for resident records, document requests and reports, with staff accounts controlling who can see them.', caseTitle: 'From paper records to one organized system', problem: 'Paper-based records can make it slow to find a resident, prepare a certificate or summarize reports.', steps: [['Register','Resident records','Plan one searchable profile per resident and household.'],['Request','Certificates','Log clearance, residency and indigency requests.'],['Process','Staff review','Check details, then prepare the document.'],['Report','Summaries','Count residents and requests for barangay reporting.']] },
-    { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png?v=3', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
+    { title: 'Portfolio Website', image: 'assets/projects/portfolio-preview.png?v=4', text: 'A published, responsive portfolio that organizes project previews, source links, development process, and contact information for visitors.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://enriquezjoemer.github.io/JoemerInao_ProfessionalPortfolioWebsite-/', code: 'https://github.com/enriquezjoemer/JoemerInao_ProfessionalPortfolioWebsite-', status: 'Published', audience: 'Recruiters, hiring teams, and freelance clients', why: 'The live site brings project previews, repository links, and contact details together in one navigable interface.', problem: 'Visitors need a clear route from my profile to project details, source code, and contact information.', steps: [['Clarify','Visitor goals','Identify what a prospective employer or client needs to learn first.'],['Structure','HTML sections','Arrange the profile, projects, and contact details in a clear order.'],['Style','CSS hierarchy','Use responsive layouts and consistent visual cues to guide attention.'],['Guide','JavaScript interactions','Add useful navigation and controls that help visitors explore.']], g: 'linear-gradient(135deg,#4f5dff,#10b5a0)' },
     { id: 'taskflow', selected: true, title: 'TaskFlow Manager', caseTitle: 'From scattered notes to one clear task list', text: 'A personal project concept for organizing tasks and making daily priorities easier to follow.', tags: ['React', 'TypeScript'], live:'', code:'https://github.com/enriquezjoemer/TaskFlow-Manager', status: 'Ongoing', audience: 'People balancing personal tasks and small project work', why: 'Keep priorities visible and turn a long task list into a practical next action.', problem: 'Tasks scattered across notes and reminders can make it hard to see what matters today.', steps: [['Capture','Gather tasks','Bring notes into one dependable list.'],['Prioritize','Set a clear order','Make the most important next task visible.'],['Track','Show progress','Distinguish tasks that are planned, active, or complete.'],['Review','Plan the next step','Use progress to decide what to work on next.']], g: 'linear-gradient(135deg,#c455ff,#4f5dff)' },
     { title: 'SpendWise Tracker', text: 'A personal project concept for recording expenses and understanding everyday spending.', tags: ['Laravel', 'MySQL'], live:'', code:'https://github.com/enriquezjoemer/SpendWise-Tracker', status: 'Ongoing', audience: 'Individuals who want a simple view of daily spending', why: 'Turn expense entries into a clearer picture that can support more intentional choices.', problem: 'Small purchases are easy to forget, making it difficult to understand where money goes.', steps: [['Record','Log an expense','Capture an amount, date, and short note while it is fresh.'],['Group','Organize categories','Collect similar purchases so totals are easy to compare.'],['Review','See spending patterns','Summarize expenses over a chosen period.'],['Adjust','Choose a next action','Use the summary to set a practical spending goal.']], g: 'linear-gradient(135deg,#ff7a59,#c455ff)' }
   ],
@@ -279,7 +280,7 @@ document.addEventListener('submit',event=>{
 
 /* About, education */
 $('#stack-flow').innerHTML = ['Plan','Choose','Build','Review','Deliver'].map((s,i)=>`<div class="stack-flow-step"><span>0${i+1}</span><b>${s}</b>${i<4?'<i aria-hidden="true">→</i>':''}</div>`).join('');
-$('#stack-groups').innerHTML = CONFIG.skills.map((g,i)=>`<article class="stack-group"><div class="stack-group-head">${ico(['code','server','db','cloud'][i])}<div><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(g.group)}</h3></div></div><div class="stack-items">${g.items.map(name=>{const t=CONFIG.tech.find(x=>x.name===name||x.name.replace(' and ',' & ')===name);return `<span class="stack-item">${t?`<img class="${t.inv?'inv':''}" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${t.icon}.svg" alt="" loading="lazy">`:ico('layers')}${esc(name)}</span>`}).join('')}</div></article>`).join('');
+$('#stack-groups').innerHTML = CONFIG.skills.map((g,i)=>`<article class="stack-group"><div class="stack-group-head">${ico({'Frontend':'code','Backend':'server','Databases':'db','AI tools and APIs':'spark','Tools and deployment':'cloud'}[g.group])}<div><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(g.group)}</h3></div></div><div class="stack-items">${g.items.map(name=>{const t=CONFIG.tech.find(x=>x.name===name||x.name.replace(' and ',' & ')===name);return `<span class="stack-item">${t?`<img class="${t.inv?'inv':''}" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${t.icon}.svg" alt="" loading="lazy">`:ico('layers')}${esc(name)}</span>`}).join('')}</div></article>`).join('');
 
 /* Selectable SDLC and sequential Waterfall process diagrams */
 const sdlcStages = [
@@ -548,6 +549,16 @@ if (heroEl && !reduced && matchMedia('(pointer: fine)').matches) {
   const clamp=v=>Math.min(1,Math.max(0,v));
   const ease=t=>(1-Math.cos(Math.PI*t))/2;
   let pinned=false, top=0, queued=false, now=0, width=0, spin=0, stamp=0;
+  let tiltX=0, tiltY=0, aimX=0, aimY=0;
+  // stacked copies behind the cut-out give it thickness; the last one is the back
+  const front=$('.hx-front',card);
+  for(let i=1;i<=8;i++){
+    const layer=front.cloneNode();
+    layer.alt=''; layer.removeAttribute('fetchpriority');
+    layer.className=i<8?'hx-depth':'hx-rear';
+    layer.style.transform=`translateZ(${-i*2}px)`+(i<8?'':' rotateY(180deg)');
+    card.append(layer);
+  }
   const target=()=>clamp((top-hx.getBoundingClientRect().top)/(to.offsetTop-from.offsetTop));
   function draw(time){
     queued=false;
@@ -561,11 +572,22 @@ if (heroEl && !reduced && matchMedia('(pointer: fine)').matches) {
     else if(spin!==side){ spin=side?Math.min(1,spin+step/800):Math.max(0,spin-step/800); queue(); }
     if(!queued) stamp=0;
     const turn=reduced?0:180*ease(spin);
+    tiltX+=(aimX-tiltX)*.1; tiltY+=(aimY-tiltY)*.1;
+    if(Math.abs(aimX-tiltX)+Math.abs(aimY-tiltY)>.05) queue();
+    // the portrait comes a little toward the viewer halfway through the fall
+    const lift=reduced?0:70*Math.sin(Math.PI*now);
+    // once the portrait has turned, mirror the depth layers so they stay behind the same outline
+    const flipped=spin>.5;
+    if(card.dataset.flipped!==String(flipped)){
+      card.dataset.flipped=flipped;
+      $$('.hx-depth',card).forEach((el,i)=>el.style.transform=`translateZ(${-(i+1)*2}px)`+(flipped?' scaleX(-1)':''));
+    }
+    const pose=`rotateX(${tiltX}deg) rotateY(${turn+tiltY}deg)`;
     // both slots are the same size and centred, so the only travel is straight down
     const x=from.offsetLeft-(pinned?from.offsetWidth/2:0);
     const y=from.offsetTop+(to.offsetTop-from.offsetTop)*now;
     card.style.width=from.offsetWidth+'px';
-    card.style.transform=`translate3d(${x}px,${y}px,0) rotateY(${turn}deg)`;
+    card.style.transform=`translate3d(${x}px,${y}px,${lift}px) ${pose}`;
   }
   function queue(){ if(!queued){queued=true;requestAnimationFrame(draw);} }
   function setup(){
@@ -575,16 +597,76 @@ if (heroEl && !reduced && matchMedia('(pointer: fine)').matches) {
     pinned=roomy.matches;
     hx.classList.toggle('hx-pin',pinned);
     card.removeAttribute('style');
-    from.style.marginBottom='';
+    to.style.marginTop='';
     // on phones and tablets, start the landing spot just below the first screen
-    if(!pinned) from.style.marginBottom=Math.max(0,innerHeight-top-from.offsetTop-from.offsetHeight-20)+'px';
+    if(!pinned) to.style.marginTop=Math.max(0,innerHeight-top-to.offsetTop)+'px';
     width=innerWidth;
     now=target();
     spin=now>.35?1:0;
     draw();
   }
   addEventListener('scroll',queue,{passive:true});
+  addEventListener('pointermove',e=>{
+    if(reduced||e.pointerType==='touch') return;
+    aimY=(e.clientX/innerWidth-.5)*22; aimX=(.5-e.clientY/innerHeight)*10; queue();
+  },{passive:true});
+
+  /* 1s and 0s: barely there until the pointer passes over them */
+  const base=$('.hx-bits',hx), glow=$('.hx-glow',hx), stageEl=$('.hx-stage',hx);
+  const STEP=20, R=150;
+  const bit=(c,r)=>((c*73856093)^(r*19349663))>>>3&1;
+  const pen=(cv)=>{ const g=cv.getContext('2d'); g.font='500 11px ui-monospace,Consolas,monospace'; g.textAlign='center';
+    g.fillStyle=getComputedStyle(root).getPropertyValue('--fg').trim(); return g; };
+  function paint(){
+    const w=stageEl.clientWidth, h=stageEl.clientHeight;
+    [base,glow].forEach(cv=>{cv.width=w;cv.height=h;});
+    const g=pen(base); g.globalAlpha=.055;
+    for(let r=0;r*STEP<h;r++) for(let c=0;c*STEP<w;c++) g.fillText(bit(c,r),c*STEP+10,r*STEP+14);
+  }
+  let spot=null, fade;
+  function light(){
+    const g=glow.getContext('2d'); g.clearRect(0,0,glow.width,glow.height);
+    if(!spot) return;
+    pen(glow);
+    for(let r=Math.floor((spot.y-R)/STEP);r<=(spot.y+R)/STEP;r++)
+      for(let c=Math.floor((spot.x-R)/STEP);c<=(spot.x+R)/STEP;c++){
+        const d=Math.hypot(c*STEP+10-spot.x,r*STEP+10-spot.y);
+        if(d<R){ g.globalAlpha=.75*(1-d/R); g.fillText(bit(c,r),c*STEP+10,r*STEP+14); }
+      }
+  }
+  const point=e=>{ const b=stageEl.getBoundingClientRect(); spot={x:e.clientX-b.left,y:e.clientY-b.top}; light();
+    clearTimeout(fade); if(e.pointerType==='touch') fade=setTimeout(()=>{spot=null;light();},1200); };
+  hx.addEventListener('pointermove',point,{passive:true});
+  hx.addEventListener('pointerdown',point,{passive:true});
+  hx.addEventListener('pointerleave',e=>{ if(e.pointerType!=='touch'){spot=null;light();} });
+  new ResizeObserver(()=>{paint();light();}).observe(stageEl);
+  new MutationObserver(()=>{paint();light();}).observe(root,{attributes:true,attributeFilter:['data-theme','data-accent','style']});
   // phone address bars change the height while scrolling, so only rebuild when it matters
   addEventListener('resize',()=>{ if(innerWidth!==width||pinned) setup(); else queue(); });
   setup();
+})();
+
+/* Portrait: true colour while the pointer is on the person, grey again when it leaves */
+(()=>{
+  const card=$('.hx-card'); if(!card) return;
+  const img=$('.hx-front',card);
+  // a small copy of the cut-out tells us whether the pointer is on the person or the empty space around them
+  const map=document.createElement('canvas'); map.width=90; map.height=100;
+  const g=map.getContext('2d',{willReadFrequently:true});
+  let last=null;
+  const onPerson=p=>{
+    const b=card.getBoundingClientRect();
+    const x=(p.x-b.left)/b.width, y=(p.y-b.top)/b.height;
+    if(x<0||x>1||y<0||y>1) return false;
+    try{
+      g.clearRect(0,0,90,100); g.drawImage(img,0,0,90,100);
+      return g.getImageData(Math.min(89,x*90|0),Math.min(99,y*100|0),1,1).data[3]>40;
+    }catch(e){ return true; } // opened straight from disk: fall back to the photo's box
+  };
+  const update=()=>card.classList.toggle('in-color',!!last&&onPerson(last));
+  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; last={x:e.clientX,y:e.clientY}; update(); },{passive:true});
+  // touch screens have no hover: a tap shows the colour, a tap elsewhere or a scroll clears it
+  addEventListener('pointerdown',e=>{ if(e.pointerType!=='touch') return; card.classList.toggle('in-color',onPerson({x:e.clientX,y:e.clientY})); },{passive:true});
+  addEventListener('scroll',()=>{ if(last) setTimeout(update,80); else card.classList.remove('in-color'); },{passive:true});
+  document.documentElement.addEventListener('pointerleave',e=>{ if(e.pointerType==='touch') return; last=null; update(); });
 })();
